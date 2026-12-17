@@ -1,0 +1,81 @@
+{
+  "summary": {
+    "checked_at": "2026-12-17T10:28:10+00:00",
+    "files_read": 398,
+    "files_in_flight": 0,
+    "lines": 31874,
+    "header_lines": 389,
+    "blank_lines": 0,
+    "data_rows": 31485,
+    "inserted": 30817,
+    "duplicates": 227,
+    "conflicts": 100,
+    "quarantined": 341,
+    "events_in_table": 30817,
+    "scoreboard_total": 30689,
+    "events_counted_live": 30689,
+    "purchases_by_day": [
+      [
+        "2026-12-16",
+        1,
+        1,
+        "2458.68"
+      ],
+      [
+        "2026-12-17",
+        868,
+        1215,
+        "1884332.11"
+      ]
+    ]
+  },
+  "checks": [
+    {
+      "check": "every file the database read is on disk",
+      "ok": true,
+      "detail": "0 missing"
+    },
+    {
+      "check": "per-file outcome counts match",
+      "ok": true,
+      "detail": "0 files differ"
+    },
+    {
+      "check": "no event lost",
+      "ok": true,
+      "detail": "0 expected ids not stored"
+    },
+    {
+      "check": "no event stored that the files do not justify",
+      "ok": true,
+      "detail": "0 extra ids"
+    },
+    {
+      "check": "stored content equals the first copy received",
+      "ok": true,
+      "detail": "0 differ"
+    },
+    {
+      "check": "event ids unique in the table",
+      "ok": true,
+      "detail": "primary key"
+    },
+    {
+      "check": "scoreboard equals counts re-derived from the files",
+      "ok": true,
+      "detail": "0 minute x category cells differ"
+    },
+    {
+      "check": "scoreboard total equals events counted live",
+      "ok": true,
+      "detail": "scoreboard 30689 vs events 30689"
+    },
+    {
+      "check": "quarantine reasons match",
+      "ok": true,
+      "detail": "expected {'bad_quantity': 175, 'truncated_row': 78, 'bad_event_time': 88} stored {'bad_event_time': 88, 'bad_quantity': 175, 'truncated_row': 78}"
+    }
+  ],
+  "in_flight": [],
+  "pass": true
+}

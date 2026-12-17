@@ -1,0 +1,32 @@
+2026-12-17 13:30:34,936 INFO freshness_alert checking /opt/kloudkart/landing/stall every 10 s; limit 30 s; mail to data-oncall@kloudkart.example via mailpit:1025
+2026-12-17 13:31:25,014 INFO freshness_alert check worst_s=38.5 waiting=13 feed_silent_s=2.3
+2026-12-17 13:31:35,027 WARNING alert.freshness FIRE value=41.1 2 file(s) waiting, oldest events_000017_20261217T133131.csv (3.3 s); worst committed since last check 41.1 s; last commit 2026-12-17 13:31:32.096514+00:00
+2026-12-17 13:32:25,053 INFO freshness_alert check worst_s=5.4 waiting=1 feed_silent_s=2.4
+2026-12-17 13:32:45,076 WARNING alert.freshness CLEAR value=4.4 2 file(s) waiting, oldest events_000040_20261217T133240.csv (4.4 s); worst committed since last check 3.8 s; last commit 2026-12-17 13:32:40.308418+00:00
+2026-12-17 13:33:25,110 INFO freshness_alert check worst_s=4.7 waiting=1 feed_silent_s=2.3
+2026-12-17 13:34:25,154 INFO freshness_alert check worst_s=5.1 waiting=2 feed_silent_s=2.1
+2026-12-17 13:35:25,192 INFO freshness_alert check worst_s=4.0 waiting=1 feed_silent_s=2.4
+2026-12-17 13:36:25,235 INFO freshness_alert check worst_s=4.5 waiting=1 feed_silent_s=2.3
+2026-12-17 13:37:25,300 INFO freshness_alert check worst_s=5.1 waiting=2 feed_silent_s=2.1
+2026-12-17 13:38:25,331 INFO freshness_alert check worst_s=4.9 waiting=0 feed_silent_s=2.0
+2026-12-17 13:39:25,380 INFO freshness_alert check worst_s=4.7 waiting=0 feed_silent_s=1.9
+2026-12-17 13:40:25,436 INFO freshness_alert check worst_s=4.6 waiting=0 feed_silent_s=1.7
+2026-12-17 13:41:25,486 INFO freshness_alert check worst_s=4.5 waiting=0 feed_silent_s=1.6
+2026-12-17 13:42:25,605 INFO freshness_alert check worst_s=4.8 waiting=2 feed_silent_s=1.8
+2026-12-17 13:43:25,627 INFO freshness_alert check worst_s=4.3 waiting=0 feed_silent_s=1.7
+2026-12-17 13:44:25,685 INFO freshness_alert check worst_s=5.2 waiting=0 feed_silent_s=1.5
+2026-12-17 13:45:25,738 INFO freshness_alert check worst_s=5.1 waiting=0 feed_silent_s=1.4
+2026-12-17 13:46:25,794 INFO freshness_alert check worst_s=5.4 waiting=0 feed_silent_s=1.8
+2026-12-17 13:47:25,849 INFO freshness_alert check worst_s=5.4 waiting=0 feed_silent_s=1.6
+2026-12-17 13:48:25,903 INFO freshness_alert check worst_s=4.8 waiting=0 feed_silent_s=1.4
+2026-12-17 13:49:25,948 INFO freshness_alert check worst_s=4.8 waiting=0 feed_silent_s=1.3
+2026-12-17 13:50:26,010 INFO freshness_alert check worst_s=4.4 waiting=0 feed_silent_s=1.2
+2026-12-17 13:51:26,067 INFO freshness_alert check worst_s=4.2 waiting=1 feed_silent_s=1.0
+2026-12-17 13:52:26,139 INFO freshness_alert check worst_s=5.6 waiting=2 feed_silent_s=1.3
+2026-12-17 13:53:26,189 INFO freshness_alert check worst_s=4.2 waiting=1 feed_silent_s=1.2
+2026-12-17 13:54:26,233 INFO freshness_alert check worst_s=4.0 waiting=1 feed_silent_s=1.0
+2026-12-17 13:55:26,268 INFO freshness_alert check worst_s=3.8 waiting=1 feed_silent_s=0.8
+2026-12-17 13:56:26,327 INFO freshness_alert check worst_s=3.5 waiting=1 feed_silent_s=0.6
+2026-12-17 13:57:26,363 INFO freshness_alert check worst_s=0.0 waiting=0 feed_silent_s=42.6
+2026-12-17 13:58:26,417 INFO freshness_alert check worst_s=0.0 waiting=0 feed_silent_s=102.6
+2026-12-17 13:58:46,443 WARNING alert.feed_silent FIRE value=122.6 last file landed 122.6 s ago

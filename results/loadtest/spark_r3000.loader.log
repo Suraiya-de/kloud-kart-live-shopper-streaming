@@ -1,0 +1,104 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/17 11:48:22 INFO SparkContext: Running Spark version 4.1.3
+26/12/17 11:48:23 INFO SparkContext: OS info Linux, 6.18.33.2-microsoft-standard-WSL2, amd64
+26/12/17 11:48:23 INFO SparkContext: Java version 17.0.19+10
+26/12/17 11:48:23 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/17 11:48:23 INFO ResourceUtils: ==============================================================
+26/12/17 11:48:23 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/17 11:48:23 INFO ResourceUtils: ==============================================================
+26/12/17 11:48:23 INFO SparkContext: Submitted application: kloudkart-live-events
+26/12/17 11:48:23 INFO SecurityManager: Changing view acls to: spark
+26/12/17 11:48:23 INFO SecurityManager: Changing modify acls to: spark
+26/12/17 11:48:23 INFO SecurityManager: Changing view acls groups to: spark
+26/12/17 11:48:23 INFO SecurityManager: Changing modify acls groups to: spark
+26/12/17 11:48:23 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/17 11:48:24 INFO Utils: Successfully started service 'sparkDriver' on port 39515.
+26/12/17 11:48:24 INFO SparkEnv: Registering MapOutputTracker
+26/12/17 11:48:24 INFO SparkEnv: Registering BlockManagerMaster
+26/12/17 11:48:25 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/17 11:48:25 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/17 11:48:25 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/17 11:48:25 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-3f777a7f-3e7c-4211-9785-cac917757d4d
+26/12/17 11:48:25 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/17 11:48:25 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/17 11:48:25 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/17 11:48:25 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/17 11:48:25 INFO ResourceProfile: Limiting resource is cpu
+26/12/17 11:48:25 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/17 11:48:25 INFO SecurityManager: Changing view acls to: spark
+26/12/17 11:48:25 INFO SecurityManager: Changing modify acls to: spark
+26/12/17 11:48:25 INFO SecurityManager: Changing view acls groups to: spark
+26/12/17 11:48:25 INFO SecurityManager: Changing modify acls groups to: spark
+26/12/17 11:48:25 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/17 11:48:25 INFO Executor: Starting executor ID driver on host 8c248ef6b469
+26/12/17 11:48:25 INFO Executor: OS info Linux, 6.18.33.2-microsoft-standard-WSL2, amd64
+26/12/17 11:48:25 INFO Executor: Java version 17.0.19+10
+26/12/17 11:48:25 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/17 11:48:25 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@1decfc1b for default.
+26/12/17 11:48:25 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 43067.
+26/12/17 11:48:25 INFO NettyBlockTransferService: Server created on 8c248ef6b469:43067
+26/12/17 11:48:25 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/17 11:48:25 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 8c248ef6b469, 43067, None)
+26/12/17 11:48:25 INFO BlockManagerMasterEndpoint: Registering block manager 8c248ef6b469:43067 with 1048.8 MiB RAM, BlockManagerId(driver, 8c248ef6b469, 43067, None)
+26/12/17 11:48:26 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 8c248ef6b469, 43067, None)
+26/12/17 11:48:26 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 8c248ef6b469, 43067, None)
+2026-12-17 11:48:39,009 INFO py4j.java_gateway Callback Server Starting
+2026-12-17 11:48:39,010 INFO py4j.java_gateway Socket listening on ('127.0.0.1', 46745)
+26/12/17 11:48:39 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+2026-12-17 11:48:39,477 INFO stream_events started query_id=d6b2ad5d-a632-453f-bfb1-3a9c48acb01d checkpoint=/opt/kloudkart/checkpoints/loadtest source=loadtest
+2026-12-17 11:48:59,425 INFO py4j.clientserver Python Server ready to receive messages
+2026-12-17 11:48:59,425 INFO py4j.clientserver Received command c on object id p0
+2026-12-17 11:49:08,950 INFO stream_events batch {"batch_id": 0, "lines": 4580, "collect_s": 9.203, "total_s": 9.519, "skipped": false, "files": 57, "data_rows": 4525, "inserted": 4441, "duplicates": 25, "conflicts": 11, "quarantined": 48, "committed_at": "2026-12-17T11:49:08.929199+00:00"}
+26/12/17 11:49:09 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 24185 milliseconds
+2026-12-17 11:49:19,046 INFO py4j.clientserver Received command c on object id p0
+2026-12-17 11:49:28,270 INFO stream_events batch {"batch_id": 1, "lines": 40635, "collect_s": 6.594, "total_s": 9.224, "skipped": false, "files": 500, "data_rows": 40151, "inserted": 39299, "duplicates": 301, "conflicts": 128, "quarantined": 423, "committed_at": "2026-12-17T11:49:28.120208+00:00"}
+26/12/17 11:49:28 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 19145 milliseconds
+2026-12-17 11:49:34,547 INFO py4j.clientserver Received command c on object id p0
+2026-12-17 11:49:40,343 INFO stream_events batch {"batch_id": 2, "lines": 32814, "collect_s": 3.991, "total_s": 5.74, "skipped": false, "files": 405, "data_rows": 32414, "inserted": 31787, "duplicates": 183, "conflicts": 103, "quarantined": 341, "committed_at": "2026-12-17T11:49:40.214339+00:00"}
+26/12/17 11:49:40 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 12078 milliseconds
+2026-12-17 11:49:47,426 INFO py4j.clientserver Received command c on object id p0
+2026-12-17 11:49:54,415 INFO stream_events batch {"batch_id": 3, "lines": 41209, "collect_s": 4.695, "total_s": 6.989, "skipped": false, "files": 500, "data_rows": 40714, "inserted": 39890, "duplicates": 297, "conflicts": 134, "quarantined": 393, "committed_at": "2026-12-17T11:49:54.259420+00:00"}
+26/12/17 11:49:54 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 14051 milliseconds
+2026-12-17 11:50:01,230 INFO py4j.clientserver Received command c on object id p0
+2026-12-17 11:50:09,011 INFO stream_events batch {"batch_id": 4, "lines": 41486, "collect_s": 5.081, "total_s": 7.777, "skipped": false, "files": 500, "data_rows": 40991, "inserted": 40166, "duplicates": 254, "conflicts": 134, "quarantined": 437, "committed_at": "2026-12-17T11:50:08.874881+00:00"}
+26/12/17 11:50:09 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 14599 milliseconds
+2026-12-17 11:50:11,538 INFO py4j.clientserver Received command c on object id p0
+2026-12-17 11:50:13,672 INFO stream_events batch {"batch_id": 5, "lines": 12114, "collect_s": 1.442, "total_s": 2.133, "skipped": false, "files": 154, "data_rows": 11963, "inserted": 11727, "duplicates": 79, "conflicts": 51, "quarantined": 106, "committed_at": "2026-12-17T11:50:13.627373+00:00"}
+2026-12-17 11:50:21,964 INFO py4j.clientserver Received command c on object id p0
+2026-12-17 11:50:30,870 INFO stream_events batch {"batch_id": 6, "lines": 41125, "collect_s": 5.795, "total_s": 8.904, "skipped": false, "files": 500, "data_rows": 40633, "inserted": 39796, "duplicates": 269, "conflicts": 138, "quarantined": 430, "committed_at": "2026-12-17T11:50:30.735148+00:00"}
+26/12/17 11:50:30 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 17210 milliseconds
+2026-12-17 11:50:38,333 INFO py4j.clientserver Received command c on object id p0
+2026-12-17 11:50:45,470 INFO stream_events batch {"batch_id": 7, "lines": 41052, "collect_s": 4.806, "total_s": 7.135, "skipped": false, "files": 500, "data_rows": 40558, "inserted": 39769, "duplicates": 246, "conflicts": 138, "quarantined": 405, "committed_at": "2026-12-17T11:50:45.340779+00:00"}
+26/12/17 11:50:45 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 14600 milliseconds
+2026-12-17 11:50:50,475 INFO py4j.clientserver Received command c on object id p0
+2026-12-17 11:50:56,628 INFO stream_events batch {"batch_id": 8, "lines": 18905, "collect_s": 4.468, "total_s": 6.154, "skipped": false, "files": 234, "data_rows": 18675, "inserted": 18290, "duplicates": 149, "conflicts": 56, "quarantined": 180, "committed_at": "2026-12-17T11:50:56.552786+00:00"}
+26/12/17 11:50:56 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 11223 milliseconds
+2026-12-17 11:51:04,833 INFO py4j.clientserver Received command c on object id p0
+2026-12-17 11:51:13,808 INFO stream_events batch {"batch_id": 9, "lines": 40753, "collect_s": 5.995, "total_s": 8.973, "skipped": false, "files": 500, "data_rows": 40258, "inserted": 39471, "duplicates": 224, "conflicts": 141, "quarantined": 422, "committed_at": "2026-12-17T11:51:13.668460+00:00"}
+26/12/17 11:51:13 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 17113 milliseconds
+2026-12-17 11:51:20,270 INFO py4j.clientserver Received command c on object id p0
+2026-12-17 11:51:27,464 INFO stream_events batch {"batch_id": 10, "lines": 41617, "collect_s": 4.918, "total_s": 7.195, "skipped": false, "files": 500, "data_rows": 41125, "inserted": 40315, "duplicates": 252, "conflicts": 119, "quarantined": 439, "committed_at": "2026-12-17T11:51:27.254367+00:00"}
+26/12/17 11:51:27 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 13661 milliseconds
+2026-12-17 11:51:32,807 INFO py4j.clientserver Received command c on object id p0
+2026-12-17 11:51:39,385 INFO stream_events batch {"batch_id": 11, "lines": 40896, "collect_s": 3.94, "total_s": 6.575, "skipped": false, "files": 500, "data_rows": 40402, "inserted": 39564, "duplicates": 282, "conflicts": 122, "quarantined": 434, "committed_at": "2026-12-17T11:51:39.271728+00:00"}
+26/12/17 11:51:39 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 11910 milliseconds
+2026-12-17 11:51:46,196 INFO py4j.clientserver Received command c on object id p0
+2026-12-17 11:51:56,272 INFO stream_events batch {"batch_id": 12, "lines": 40925, "collect_s": 6.988, "total_s": 10.076, "skipped": false, "files": 500, "data_rows": 40440, "inserted": 39651, "duplicates": 227, "conflicts": 139, "quarantined": 423, "committed_at": "2026-12-17T11:51:56.128372+00:00"}
+26/12/17 11:51:56 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 16905 milliseconds
+2026-12-17 11:52:06,873 INFO py4j.clientserver Received command c on object id p0
+2026-12-17 11:52:16,701 INFO stream_events batch {"batch_id": 13, "lines": 41487, "collect_s": 6.726, "total_s": 9.824, "skipped": false, "files": 500, "data_rows": 41002, "inserted": 40195, "duplicates": 235, "conflicts": 151, "quarantined": 421, "committed_at": "2026-12-17T11:52:16.519989+00:00"}
+26/12/17 11:52:16 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 20461 milliseconds
+2026-12-17 11:52:23,932 INFO py4j.clientserver Received command c on object id p0
+2026-12-17 11:52:32,072 INFO stream_events batch {"batch_id": 14, "lines": 40334, "collect_s": 5.018, "total_s": 8.138, "skipped": false, "files": 500, "data_rows": 39843, "inserted": 39046, "duplicates": 271, "conflicts": 141, "quarantined": 385, "committed_at": "2026-12-17T11:52:31.947502+00:00"}
+26/12/17 11:52:32 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 15323 milliseconds
+2026-12-17 11:52:35,714 INFO py4j.clientserver Received command c on object id p0
+2026-12-17 11:52:39,248 INFO stream_events batch {"batch_id": 15, "lines": 14255, "collect_s": 1.977, "total_s": 3.532, "skipped": false, "files": 176, "data_rows": 14081, "inserted": 13785, "duplicates": 89, "conflicts": 53, "quarantined": 154, "committed_at": "2026-12-17T11:52:39.137794+00:00"}
+26/12/17 11:52:39 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 7204 milliseconds
+2026-12-17 11:52:43,052 INFO py4j.clientserver Received command c on object id p0
+2026-12-17 11:52:45,328 INFO stream_events batch {"batch_id": 16, "lines": 12397, "collect_s": 1.596, "total_s": 2.246, "skipped": false, "files": 150, "data_rows": 12248, "inserted": 11983, "duplicates": 89, "conflicts": 46, "quarantined": 130, "committed_at": "2026-12-17T11:52:45.284391+00:00"}
+26/12/17 11:52:45 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 6045 milliseconds
+2026-12-17 11:52:49,703 INFO stream_events STOP file found, stopping outside a write
+26/12/17 11:52:49 WARN DAGScheduler: Failed to cancel job group 4b569c0c-ede2-49c3-95e0-53f65de2fea6. Cannot find active jobs for it.
+26/12/17 11:52:49 WARN DAGScheduler: Failed to cancel job group 4b569c0c-ede2-49c3-95e0-53f65de2fea6. Cannot find active jobs for it.
+2026-12-17 11:52:49,727 INFO py4j.clientserver Closing down clientserver connection

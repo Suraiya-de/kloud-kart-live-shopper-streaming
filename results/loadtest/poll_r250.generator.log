@@ -1,0 +1,23 @@
+ Container spark-streaming-spark-run-0471dade7841 Creating 
+ Container spark-streaming-spark-run-0471dade7841 Created 
+cohort   : cohort_1
+landing  : /opt/kloudkart/landing/loadtest
+duration : 3 min, paced to ~250 events/s
+Ctrl-C to stop.
+
+  50 batches, 3992 rows, 250 events/s so far
+  100 batches, 7896 rows, 250 events/s so far
+  150 batches, 11858 rows, 250 events/s so far
+  200 batches, 15639 rows, 250 events/s so far
+  250 batches, 19498 rows, 250 events/s so far
+  300 batches, 23766 rows, 250 events/s so far
+  350 batches, 27712 rows, 250 events/s so far
+  400 batches, 31657 rows, 250 events/s so far
+  450 batches, 35615 rows, 250 events/s so far
+  500 batches, 39710 rows, 250 events/s so far
+  550 batches, 44116 rows, 250 events/s so far
+
+achieved 250 events/s against a target of 250, over 180.4s. Well short of the target means the generator itself is the bottleneck.
+
+563 file(s), 45105 row(s) written.
+Row counts are per file as written. What reaches your tables is your problem to account for.

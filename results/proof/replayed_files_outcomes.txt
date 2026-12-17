@@ -1,0 +1,5 @@
+ replayed_files | rows  | inserted | duplicates | conflicts | quarantined 
+----------------+-------+----------+------------+-----------+-------------
+            199 | 15928 |        0 |      15708 |        49 |         171
+(1 row)
+

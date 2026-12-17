@@ -1,0 +1,101 @@
+ Container spark-streaming-spark-run-bfb1c074f0e9 Creating 
+ Container spark-streaming-spark-run-bfb1c074f0e9 Created 
+cohort   : cohort_1
+landing  : /opt/kloudkart/landing/loadtest
+duration : 3 min, paced to ~2000 events/s
+Ctrl-C to stop.
+
+  50 batches, 3992 rows, 2,000 events/s so far
+  100 batches, 7896 rows, 2,000 events/s so far
+  150 batches, 11858 rows, 2,000 events/s so far
+  200 batches, 15639 rows, 2,000 events/s so far
+  250 batches, 19498 rows, 2,000 events/s so far
+  300 batches, 23766 rows, 2,000 events/s so far
+  350 batches, 27712 rows, 2,000 events/s so far
+  400 batches, 31657 rows, 2,000 events/s so far
+  450 batches, 35615 rows, 2,000 events/s so far
+  500 batches, 39710 rows, 2,000 events/s so far
+  550 batches, 44116 rows, 2,000 events/s so far
+  600 batches, 47910 rows, 2,000 events/s so far
+  650 batches, 51853 rows, 2,000 events/s so far
+  700 batches, 55725 rows, 2,000 events/s so far
+  750 batches, 59504 rows, 2,000 events/s so far
+  800 batches, 63369 rows, 2,000 events/s so far
+  850 batches, 67878 rows, 2,000 events/s so far
+  900 batches, 72088 rows, 2,000 events/s so far
+  950 batches, 76151 rows, 2,000 events/s so far
+  1000 batches, 80179 rows, 2,000 events/s so far
+  1050 batches, 83947 rows, 2,000 events/s so far
+  1100 batches, 87998 rows, 2,000 events/s so far
+  1150 batches, 92119 rows, 2,000 events/s so far
+  1200 batches, 95980 rows, 2,000 events/s so far
+  1250 batches, 100069 rows, 2,000 events/s so far
+  1300 batches, 103883 rows, 2,000 events/s so far
+  1350 batches, 108159 rows, 2,000 events/s so far
+  1400 batches, 112395 rows, 2,000 events/s so far
+  1450 batches, 116646 rows, 2,000 events/s so far
+  1500 batches, 121095 rows, 2,000 events/s so far
+  1550 batches, 125234 rows, 2,000 events/s so far
+  1600 batches, 129311 rows, 2,000 events/s so far
+  1650 batches, 133309 rows, 2,000 events/s so far
+  1700 batches, 137284 rows, 2,000 events/s so far
+  1750 batches, 141558 rows, 2,000 events/s so far
+  1800 batches, 145489 rows, 2,000 events/s so far
+  1850 batches, 149683 rows, 2,000 events/s so far
+  1900 batches, 153769 rows, 2,000 events/s so far
+  1950 batches, 157834 rows, 2,000 events/s so far
+  2000 batches, 161783 rows, 2,000 events/s so far
+  2050 batches, 165614 rows, 2,000 events/s so far
+  2100 batches, 169468 rows, 2,000 events/s so far
+  2150 batches, 173503 rows, 2,000 events/s so far
+  2200 batches, 177575 rows, 2,000 events/s so far
+  2250 batches, 181604 rows, 2,000 events/s so far
+  2300 batches, 185841 rows, 2,000 events/s so far
+  2350 batches, 190201 rows, 2,000 events/s so far
+  2400 batches, 194095 rows, 2,000 events/s so far
+  2450 batches, 198074 rows, 2,000 events/s so far
+  2500 batches, 202238 rows, 2,000 events/s so far
+  2550 batches, 206228 rows, 2,000 events/s so far
+  2600 batches, 210084 rows, 2,000 events/s so far
+  2650 batches, 214335 rows, 2,000 events/s so far
+  2700 batches, 218506 rows, 2,000 events/s so far
+  2750 batches, 222632 rows, 2,000 events/s so far
+  2800 batches, 226567 rows, 2,000 events/s so far
+  2850 batches, 230567 rows, 2,000 events/s so far
+  2900 batches, 234456 rows, 2,000 events/s so far
+  2950 batches, 238275 rows, 2,000 events/s so far
+  3000 batches, 242318 rows, 2,000 events/s so far
+  3050 batches, 246637 rows, 2,000 events/s so far
+  3100 batches, 250618 rows, 2,000 events/s so far
+  3150 batches, 254590 rows, 2,000 events/s so far
+  3200 batches, 258642 rows, 2,000 events/s so far
+  3250 batches, 262570 rows, 2,000 events/s so far
+  3300 batches, 266612 rows, 2,000 events/s so far
+  3350 batches, 270624 rows, 2,000 events/s so far
+  3400 batches, 274392 rows, 2,000 events/s so far
+  3450 batches, 278419 rows, 2,000 events/s so far
+  3500 batches, 282590 rows, 2,000 events/s so far
+  3550 batches, 286587 rows, 2,000 events/s so far
+  3600 batches, 290779 rows, 2,000 events/s so far
+  3650 batches, 294693 rows, 2,000 events/s so far
+  3700 batches, 298725 rows, 2,000 events/s so far
+  3750 batches, 302761 rows, 2,000 events/s so far
+  3800 batches, 306591 rows, 2,000 events/s so far
+  3850 batches, 310882 rows, 2,000 events/s so far
+  3900 batches, 314830 rows, 2,000 events/s so far
+  3950 batches, 319005 rows, 2,000 events/s so far
+  4000 batches, 323013 rows, 2,000 events/s so far
+  4050 batches, 327367 rows, 2,000 events/s so far
+  4100 batches, 331569 rows, 2,000 events/s so far
+  4150 batches, 335789 rows, 2,000 events/s so far
+  4200 batches, 340069 rows, 2,000 events/s so far
+  4250 batches, 344189 rows, 2,000 events/s so far
+  4300 batches, 348075 rows, 2,000 events/s so far
+  4350 batches, 352007 rows, 2,000 events/s so far
+  4400 batches, 355792 rows, 2,000 events/s so far
+  4450 batches, 359994 rows, 2,000 events/s so far
+
+achieved 2,000 events/s against a target of 2000, over 180.0s. Well short of the target means the generator itself is the bottleneck.
+
+4451 file(s), 360082 row(s) written.
+Row counts are per file as written. What reaches your tables is your problem to account for.

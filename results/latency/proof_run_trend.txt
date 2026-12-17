@@ -1,0 +1,9 @@
+normal operation (all files outside the outage window): files=333 p50=7.71 p95=16.81 max=25.43 over30=0
+median landed-to-queryable by files already in the folder (outage excluded):
+  files   1-50  n= 50 p50=  5.78 max= 25.43
+  files  51-100 n= 43 p50=  4.96 max=  9.06
+  files 151-200 n= 42 p50=  4.77 max= 10.66
+  files 201-250 n= 50 p50=  7.60 max= 17.95
+  files 251-300 n= 50 p50= 11.01 max= 19.47
+  files 301-350 n= 50 p50= 11.98 max= 22.96
+  files 351-400 n= 48 p50=  9.83 max= 15.13

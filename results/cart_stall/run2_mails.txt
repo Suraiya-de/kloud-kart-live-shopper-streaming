@@ -1,0 +1,27 @@
+Date: 2026-12-17T13:45:38.811Z
+To: sales-ops@kloudkart.example
+Subject: [Kloud Kart live] CART STALL Phones and Accessories: 2.9 purchases per 100 cart-adds (normal 21.5)
+
+In Phones and Accessories, shoppers added to cart 279 times in 13:38-13:43 UTC (Accra time) but bought only 8 times: 2.9 purchases per 100 cart-adds, against a normal 21.5 (the default: not enough history yet).
+Started: 13:45 UTC.
+
+Who acts: the sales/marketing lead running the category (Nana's team).
+First check, in this order:
+  1. Is a promotion live in this category, and is the discount what was advertised?
+  2. Can a shopper actually check out? Place a test order for one item in the category.
+  3. Are prices or delivery fees for the category showing correctly on the site?
+The numbers are current: this mail is held back whenever the live feed is behind.
+
+Detail: window 13:38-13:43 cart_adds=279 purchases=8 per100=2.9 normal=21.5 limit=10.8
+
+----------------------------------------------------------------------
+Date: 2026-12-17T13:58:39.356Z
+To: sales-ops@kloudkart.example
+Subject: [Kloud Kart live] RESOLVED Phones and Accessories: shoppers are buying again
+
+Phones and Accessories: 64 purchases per 283 cart-adds (22.6 per 100) in 13:51-13:56 UTC (Accra time); normal is 21.5 per 100.
+The stall lasted about 13 min.
+
+Detail: window 13:51-13:56 cart_adds=283 purchases=64 per100=22.6 normal=21.5 limit=17.2
+
+----------------------------------------------------------------------

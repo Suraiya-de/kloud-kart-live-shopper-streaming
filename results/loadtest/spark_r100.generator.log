@@ -1,0 +1,16 @@
+ Container spark-streaming-spark-run-16b86169959b Creating 
+ Container spark-streaming-spark-run-16b86169959b Created 
+cohort   : cohort_1
+landing  : /opt/kloudkart/landing/loadtest
+duration : 3 min, paced to ~100 events/s
+Ctrl-C to stop.
+
+  50 batches, 3992 rows, 100 events/s so far
+  100 batches, 7896 rows, 100 events/s so far
+  150 batches, 11858 rows, 100 events/s so far
+  200 batches, 15639 rows, 100 events/s so far
+
+achieved 100 events/s against a target of 100, over 180.3s. Well short of the target means the generator itself is the bottleneck.
+
+231 file(s), 18028 row(s) written.
+Row counts are per file as written. What reaches your tables is your problem to account for.

@@ -1,0 +1,207 @@
+{
+  "folder": "landing/baseline",
+  "files": 90,
+  "hidden_files_present": [],
+  "first_landed": "2026-12-17 09:45:49.871000+00:00",
+  "last_landed": "2026-12-17 09:49:17.526000+00:00",
+  "span_seconds": 207.7,
+  "lines_header": 86,
+  "lines_blank": 0,
+  "data_rows": 7009,
+  "data_rows_per_second_over_span": 33.75,
+  "rows_per_file": {
+    "min": 40,
+    "median": 80.5,
+    "max": 120
+  },
+  "files_with_header": 86,
+  "files_without_header": 4,
+  "files_with_extra_column_header": 0,
+  "fields_per_row": {
+    "4": 2,
+    "5": 2,
+    "6": 2,
+    "7": 2,
+    "8": 1,
+    "9": 2,
+    "11": 1,
+    "12": 6997
+  },
+  "quarantine_reasons": {
+    "bad_quantity": 47,
+    "truncated_row": 12,
+    "bad_event_time": 21
+  },
+  "distinct_event_ids_accepted": 4629,
+  "events_by_type": {
+    "view": 3927,
+    "cart_add": 577,
+    "purchase": 125
+  },
+  "events_without_customer_id": 1970,
+  "repeat_rows": {
+    "same content, same file": 25,
+    "same id, different content": 15,
+    "same content, other file": 2260
+  },
+  "exact_dup_rows_within_file": 29,
+  "conflict_examples": [
+    {
+      "event_id": "e-d2a624282fcc7",
+      "first_file": "events_000002_20261217T094549.csv",
+      "again_in": "events_000010_20261217T094613.csv"
+    },
+    {
+      "event_id": "e-eec9a5ac151de",
+      "first_file": "events_000006_20261217T094601.csv",
+      "again_in": "events_000014_20261217T094625.csv"
+    },
+    {
+      "event_id": "e-31b3c2c3aff53",
+      "first_file": "events_000005_20261217T094558.csv",
+      "again_in": "events_000014_20261217T094625.csv"
+    }
+  ],
+  "same_content_under_different_ids": 32,
+  "of_which_involving_a_quarantined_id": 0,
+  "flags_on_accepted_and_rejected_rows": {
+    "time_epoch_ms": 368,
+    "session_missing": 48,
+    "time_iso_offset": 913,
+    "time_minute_precision": 118,
+    "price_text_cleaned": 17,
+    "price_in_pesewas": 82,
+    "product_missing": 38,
+    "price_missing": 39,
+    "category_respelled": 38,
+    "city_trimmed": 5
+  },
+  "spellings": {
+    "event_type": {
+      "view": 2963,
+      "product_view": 1021,
+      "View": 998,
+      "PAGE_VIEW": 946,
+      "add_to_cart": 536,
+      "cart_add": 192,
+      "AddToCart": 159,
+      "purchase": 99,
+      "PURCHASE": 31,
+      "Purchase": 29,
+      "checkout": 29
+    },
+    "category": {
+      "Phones and Accessories": 2229,
+      "Appliances": 1613,
+      "Fashion": 1566,
+      "Groceries": 1559,
+      "fashion": 14,
+      "phones & accessories": 11,
+      "PHONES AND ACCESSORIES": 6,
+      "Phones and accessories": 4,
+      "Groceries ": 3
+    },
+    "currency": {
+      "GHS": 6916,
+      "GHp": 82
+    },
+    "city": {
+      "Accra": 1308,
+      "Cape Coast": 783,
+      "Tema": 759,
+      "Ho": 755,
+      "Takoradi": 702,
+      "Kumasi": 702,
+      "Lagos": 663,
+      "Sunyani": 661,
+      "Tamale": 659,
+      "Tema, Greater Accra": 3,
+      "Accra, Greater Accra": 1,
+      "Sunyani, Greater Accra": 1
+    },
+    "device": {
+      "android": 3520,
+      "ios": 1204,
+      "desktop": 1164,
+      "mobile_web": 1110
+    }
+  },
+  "unparseable_price_text": {
+    "N/A": 7,
+    "null": 13,
+    "<empty>": 19
+  },
+  "non_positive_quantity": {
+    "-1": 16,
+    "0": 13,
+    "-2": 18
+  },
+  "unparseable_event_time_text": {
+    "<empty>": 3,
+    "2026-13-45 99:99:99": 5,
+    "not_a_date": 7,
+    "0000-00-00 00:00:00": 6
+  },
+  "products_seen_20_plus_times": [
+    9001,
+    9002,
+    9003,
+    9004,
+    9005,
+    9006,
+    9007,
+    9008,
+    9009,
+    9010,
+    9011,
+    9012,
+    9013,
+    9014,
+    9015,
+    9016,
+    9017,
+    9018,
+    9019,
+    9020,
+    9021,
+    9022,
+    9023,
+    9024,
+    9025,
+    9026
+  ],
+  "products_seen_under_20_times": {
+    "50741": 2,
+    "51532": 1,
+    "52239": 2,
+    "53809": 1,
+    "53839": 2,
+    "55467": 1,
+    "55670": 1,
+    "56574": 2,
+    "56661": 2,
+    "59204": 2,
+    "59660": 1
+  },
+  "arrival_lag_bands_first_copies": {
+    "under 1 min": 4449,
+    "1-30 min": 158,
+    "over 2 h": 22
+  },
+  "arrival_lag_seconds": {
+    "p50": 14.0,
+    "p95": 26.0,
+    "max": 108000.9
+  },
+  "events_dated_before_their_landing_day": 19,
+  "purchases_dated_before_their_landing_day": 0,
+  "file_sequence_first_last": [
+    2,
+    91
+  ],
+  "file_sequence_gaps": [],
+  "mtime_minus_filename_stamp_seconds": {
+    "min": 0.0,
+    "max": 1.0
+  }
+}

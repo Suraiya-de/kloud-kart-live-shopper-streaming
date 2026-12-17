@@ -1,0 +1,19 @@
+ rows_in_table | distinct_event_ids | extra_copies | header_rows_loaded_as_data 
+---------------+--------------------+--------------+----------------------------
+          7005 |               4678 |         2327 |                          0
+(1 row)
+
+ event_type_lower |  n   
+------------------+------
+ view             | 3959
+ product_view     | 1021
+ page_view        |  946
+ add_to_cart      |  534
+ cart_add         |  192
+ purchase         |  159
+ addtocart        |  159
+ checkout         |   29
+                  |    6
+(9 rows)
+
+files_on_disk=90 data_lines=7009 header_lines=86 distinct_ids_in_files=4680

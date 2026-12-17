@@ -1,0 +1,42 @@
+2026-12-17T10:12:27.594Z lock session starts: LOCK live.scoreboard_minute for 25 s so the next batch blocks inside its transaction
+2026-12-17T10:12:40.065Z job transaction as seen by PostgreSQL just before the kill:
+ pid | application_name | state  | wait_event_type | wait_event | in_transaction_for |                query                 
+-----+------------------+--------+-----------------+------------+--------------------+--------------------------------------
+ 781 | kloudkart-live   | active | Lock            | relation   | 00:00:09.466459    |                                     +
+     |                  |        |                 |            |                    | INSERT INTO live.scoreboard_minute (+
+     |                  |        |                 |            |                    |     minute, category, 
+(1 row)
+
+2026-12-17 10:12:27,083 INFO stream_events batch {"batch_id": 54, "lines": 175, "collect_s": 0.223, "total_s": 0.273, "skipped": false, "files": 2, "data_rows": 173, "inserted": 171, "duplicates": 0, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-17T10:12:27.074154+00:00"}
+offsets: 54 55 commits: 53 54 2026-12-17T10:12:42.488Z KILL -9 the streaming job
+killed
+2026-12-17T10:12:54.420Z lock released (lock session ended)
+ pid | application_name | state 
+-----+------------------+-------
+(0 rows)
+
+               query_id               | batch_id |          started_at           |         committed_at          | files | inserted 
+--------------------------------------+----------+-------------------------------+-------------------------------+-------+----------
+ cfd482d6-4e93-4b9a-b0bf-1eefb047d869 |       54 | 2026-12-17 10:12:26.810538+00 | 2026-12-17 10:12:27.074154+00 |     2 |      171
+ cfd482d6-4e93-4b9a-b0bf-1eefb047d869 |       53 | 2026-12-17 10:12:22.098019+00 | 2026-12-17 10:12:22.244174+00 |     1 |       59
+ cfd482d6-4e93-4b9a-b0bf-1eefb047d869 |       52 | 2026-12-17 10:12:16.935709+00 | 2026-12-17 10:12:17.108476+00 |     2 |      103
+(3 rows)
+
+2026-12-17T10:12:58.697Z job left down for 60 s to let the freshness alert fire
+2026-12-17 10:13:13,981 WARNING freshness_alert freshness FIRE value=47.0 16 file(s) waiting, oldest events_000097_20261217T101226.csv (47.0 s); worst committed since last check 0.0 s; last commit 2026-12-17 10:12:27.074154+00:00
+2026-12-17T10:13:13.975Z [Kloud Kart live] FIRING freshness: Live shopper numbers are 47 s behind the feed (limit 30 s).
+2026-12-17T10:13:51.380Z RESTART: ./kk.sh start
+2026-12-17 10:12:17,117 INFO stream_events batch {"batch_id": 52, "lines": 108, "collect_s": 0.135, "total_s": 0.181, "skipped": false, "files": 2, "data_rows": 106, "inserted": 103, "duplicates": 0, "conflicts": 2, "quarantined": 1, "committed_at": "2026-12-17T10:12:17.108476+00:00"}
+2026-12-17 10:12:22,252 INFO stream_events batch {"batch_id": 53, "lines": 62, "collect_s": 0.113, "total_s": 0.154, "skipped": false, "files": 1, "data_rows": 61, "inserted": 59, "duplicates": 2, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-17T10:12:22.244174+00:00"}
+2026-12-17 10:12:27,083 INFO stream_events batch {"batch_id": 54, "lines": 175, "collect_s": 0.223, "total_s": 0.273, "skipped": false, "files": 2, "data_rows": 173, "inserted": 171, "duplicates": 0, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-17T10:12:27.074154+00:00"}
+2026-12-17 10:14:17,953 INFO stream_events started query_id=cfd482d6-4e93-4b9a-b0bf-1eefb047d869 checkpoint=/opt/kloudkart/checkpoints/live_events source=live
+2026-12-17 10:15:02,839 INFO stream_events batch {"batch_id": 55, "lines": 181, "collect_s": 11.506, "total_s": 11.691, "skipped": false, "files": 2, "data_rows": 179, "inserted": 171, "duplicates": 4, "conflicts": 0, "quarantined": 4, "committed_at": "2026-12-17T10:15:02.821062+00:00"}
+2026-12-17 10:15:25,231 INFO stream_events batch {"batch_id": 56, "lines": 4073, "collect_s": 8.023, "total_s": 8.878, "skipped": false, "files": 50, "data_rows": 4024, "inserted": 3944, "duplicates": 18, "conflicts": 21, "quarantined": 41, "committed_at": "2026-12-17T10:15:25.117655+00:00"}
+2026-12-17 10:15:31,249 INFO stream_events batch {"batch_id": 57, "lines": 608, "collect_s": 0.905, "total_s": 1.081, "skipped": false, "files": 8, "data_rows": 600, "inserted": 577, "duplicates": 15, "conflicts": 0, "quarantined": 8, "committed_at": "2026-12-17T10:15:31.214986+00:00"}
+2026-12-17 10:13:13,981 WARNING freshness_alert freshness FIRE value=47.0 16 file(s) waiting, oldest events_000097_20261217T101226.csv (47.0 s); worst committed since last check 0.0 s; last commit 2026-12-17 10:12:27.074154+00:00
+ alert_name |              at               | action | value_s |                                                                           detail                                                                            
+------------+-------------------------------+--------+---------+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+ freshness  | 2026-12-17 10:13:13.980793+00 | fire   |    47.0 | 16 file(s) waiting, oldest events_000097_20261217T101226.csv (47.0 s); worst committed since last check 0.0 s; last commit 2026-12-17 10:12:27.074154+00:00
+(1 row)
+
+2026-12-17 10:16:44,065 WARNING freshness_alert freshness CLEAR value=5.6 2 file(s) waiting, oldest events_000181_20261217T101640.csv (3.1 s); worst committed since last check 5.6 s; last commit 2026-12-17 10:16:41.913628+00:00

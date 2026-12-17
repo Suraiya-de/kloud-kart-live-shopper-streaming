@@ -1,0 +1,27 @@
+feed vs database reconciliation
+  checked_at             2026-12-17T12:56:27+00:00
+  files_read             400
+  files_in_flight        0
+  lines                  32048
+  header_lines           391
+  blank_lines            0
+  data_rows              31657
+  inserted               30987
+  duplicates             227
+  conflicts              100
+  quarantined            343
+  events_in_table        30987
+  scoreboard_total       30859
+  events_counted_live    30859
+  purchases_by_day       [['2026-12-16', 1, 1, '2458.68'], ['2026-12-17', 873, 1223, '1893495.81']]
+  rows balance: 31657 = 30987 inserted + 227 duplicates + 100 conflicts + 343 quarantined
+  [PASS] every file the database read is on disk  (0 missing)
+  [PASS] per-file outcome counts match  (0 files differ)
+  [PASS] no event lost  (0 expected ids not stored)
+  [PASS] no event stored that the files do not justify  (0 extra ids)
+  [PASS] stored content equals the first copy received  (0 differ)
+  [PASS] event ids unique in the table  (primary key)
+  [PASS] scoreboard equals counts re-derived from the files  (0 minute x category cells differ)
+  [PASS] scoreboard total equals events counted live  (scoreboard 30859 vs events 30859)
+  [PASS] quarantine reasons match  (expected {'bad_quantity': 175, 'truncated_row': 79, 'bad_event_time': 89} stored {'bad_event_time': 89, 'bad_quantity': 175, 'truncated_row': 79})
+RESULT: PASS

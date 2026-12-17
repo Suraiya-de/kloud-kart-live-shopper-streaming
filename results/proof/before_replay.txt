@@ -1,0 +1,9 @@
+events|30817
+purchases|869
+revenue_ghs|1886790.79
+scoreboard_views|25823
+scoreboard_cart_adds|4000
+scoreboard_purchases|866
+scoreboard_revenue|1881803.09
+files_read|398
+scoreboard_fingerprint|b4d7d7144c4f3baab1ad4a4f74f8753c

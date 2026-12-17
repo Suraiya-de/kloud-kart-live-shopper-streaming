@@ -1,0 +1,5 @@
+spark_normal: batches=31 files/batch=2 rows/batch=128 commit-to-commit=4.8s foreachBatch total=0.40s (Spark read + parse + collect 0.33s, PostgreSQL write ~0.08s) Spark overhead between batches (listing, planning, checkpoint)=4.4s
+spark_r1000: batches=31 files/batch=65 rows/batch=5229 commit-to-commit=4.8s foreachBatch total=1.26s (Spark read + parse + collect 0.79s, PostgreSQL write ~0.47s) Spark overhead between batches (listing, planning, checkpoint)=3.5s
+spark_r2000: batches=24 files/batch=173 rows/batch=14047 commit-to-commit=5.8s foreachBatch total=2.77s (Spark read + parse + collect 1.76s, PostgreSQL write ~1.00s) Spark overhead between batches (listing, planning, checkpoint)=3.1s
+spark_r3000: batches=15 files/batch=408 rows/batch=33023 commit-to-commit=13.2s foreachBatch total=6.76s (Spark read + parse + collect 4.50s, PostgreSQL write ~2.26s) Spark overhead between batches (listing, planning, checkpoint)=6.5s
+spark_r4000: batches=19 files/batch=442 rows/batch=35791 commit-to-commit=14.2s foreachBatch total=7.23s (Spark read + parse + collect 4.17s, PostgreSQL write ~3.06s) Spark overhead between batches (listing, planning, checkpoint)=7.0s

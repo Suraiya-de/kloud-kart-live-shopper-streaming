@@ -1,0 +1,6 @@
+# Python and SQL run inside the Linux containers; keep LF so they behave the same on every PC.
+*.py  text eol=lf
+*.sql text eol=lf
+*.yml text eol=lf
+# PowerShell scripts keep Windows line endings.
+*.ps1 text eol=crlf

@@ -1,0 +1,24 @@
+INSERT INTO live.scoreboard_5min_device (
+    window_start, device, category, views, cart_adds, purchases, purchase_units, revenue_ghs, updated_at
+)
+SELECT
+    date_bin('5 minutes', event_time, TIMESTAMPTZ '2000-01-01 00:00:00+00'),
+    COALESCE(device, 'unknown'),
+    category,
+    COUNT(*) FILTER (WHERE event_type = 'view'),
+    COUNT(*) FILTER (WHERE event_type = 'cart_add'),
+    COUNT(*) FILTER (WHERE event_type = 'purchase'),
+    COALESCE(SUM(quantity) FILTER (WHERE event_type = 'purchase'), 0),
+    COALESCE(SUM(quantity * unit_price_ghs) FILTER (WHERE event_type = 'purchase'), 0),
+    %(now)s
+FROM outcome
+WHERE outcome = 'inserted'
+  AND arrival_lag_s <= %(lag_limit)s
+GROUP BY 1, 2, 3
+ON CONFLICT (window_start, device, category) DO UPDATE SET
+    views = live.scoreboard_5min_device.views + EXCLUDED.views,
+    cart_adds = live.scoreboard_5min_device.cart_adds + EXCLUDED.cart_adds,
+    purchases = live.scoreboard_5min_device.purchases + EXCLUDED.purchases,
+    purchase_units = live.scoreboard_5min_device.purchase_units + EXCLUDED.purchase_units,
+    revenue_ghs = live.scoreboard_5min_device.revenue_ghs + EXCLUDED.revenue_ghs,
+    updated_at = EXCLUDED.updated_at

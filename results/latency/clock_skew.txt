@@ -1,0 +1,11 @@
+host-written mtime seen in container minus host mtime: +0.000 s; container clock minus host-written mtime at read: +1.301 s
+host-written mtime seen in container minus host mtime: +0.000 s; container clock minus host-written mtime at read: +1.294 s
+host-written mtime seen in container minus host mtime: +0.000 s; container clock minus host-written mtime at read: +1.283 s
+host-written mtime seen in container minus host mtime: +0.000 s; container clock minus host-written mtime at read: +0.850 s
+host-written mtime seen in container minus host mtime: +0.000 s; container clock minus host-written mtime at read: +0.902 s
+direct clock comparison (container clock read bracketed by two host clock reads):
+  container - host midpoint = +0.347 s  (uncertainty +/- 0.402 s)
+  container - host midpoint = +0.248 s  (uncertainty +/- 0.289 s)
+  container - host midpoint = +0.226 s  (uncertainty +/- 0.267 s)
+  container - host midpoint = +0.245 s  (uncertainty +/- 0.288 s)
+  container - host midpoint = +0.222 s  (uncertainty +/- 0.288 s)

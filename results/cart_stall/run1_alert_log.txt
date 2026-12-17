@@ -1,0 +1,2 @@
+cart_stall:Phones and Accessories|fire|2026-12-17 13:14:19.631054+00|0.7|window 13:07-13:12 cart_adds=282 purchases=2 per100=0.7 normal=21.5 limit=10.8
+cart_stall:Phones and Accessories|clear|2026-12-17 13:27:20.199332+00|22.6|window 13:20-13:25 cart_adds=296 purchases=67 per100=22.6 normal=12.2 limit=9.8

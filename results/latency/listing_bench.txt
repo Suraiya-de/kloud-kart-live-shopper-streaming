@@ -1,0 +1,10 @@
+path=/opt/kloudkart/landing
+  files=   500 list+stat median_ms=   646.9
+  files=  2000 list+stat median_ms=  2194.9
+  files=  8000 list+stat median_ms= 11410.1
+  files= 28800 list+stat median_ms= 35084.8
+path=/tmp
+  files=   500 list+stat median_ms=     2.2
+  files=  2000 list+stat median_ms=     7.0
+  files=  8000 list+stat median_ms=    28.3
+  files= 28800 list+stat median_ms=   147.2

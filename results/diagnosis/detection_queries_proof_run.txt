@@ -1,0 +1,87 @@
+F-01/F-02: what happened to every data line (reconciles top to bottom)
+ data_rows | inserted | duplicates | conflicts | quarantined | unexplained | header_lines | files_without_header | files 
+-----------+----------+------------+-----------+-------------+-------------+--------------+----------------------+-------
+     47413 |    30817 |      15935 |       149 |         512 |           0 |          586 |                   11 |   597
+(1 row)
+
+F-01: files that are pure re-sends (nothing new in them)
+ resent_files | rows_in_them 
+--------------+--------------
+          173 |        13663
+(1 row)
+
+F-04: rejected rows by reason
+     reason     | rows | distinct_lines 
+----------------+------+----------------
+ bad_quantity   |  268 |            172
+ bad_event_time |  128 |             88
+ truncated_row  |  116 |             78
+(3 rows)
+
+F-02: same id, different content (first version kept)
+ conflicting_rows | ids | where_stored_is_purchase 
+------------------+-----+--------------------------
+              149 | 100 |                        2
+(1 row)
+
+F-05..F-12: repairs and flags on stored events
+         flag          | events | purchases 
+-----------------------+--------+-----------
+ time_iso_offset       |   4011 |       108
+ time_epoch_ms         |   1690 |        42
+ time_minute_precision |    507 |        11
+ extra_column          |    469 |         7
+ price_in_pesewas      |    358 |        11
+ price_missing         |    198 |         7
+ price_not_a_number    |    157 |         5
+ category_respelled    |    151 |         3
+ session_missing       |    125 |         1
+ product_missing       |    122 |         3
+ city_trimmed          |     67 |         0
+(11 rows)
+
+F-05: event type spellings folded into three
+ event_type | source_event_type | events 
+------------+-------------------+--------
+ cart_add   | add_to_cart       |   2376
+ cart_add   | cart_add          |    854
+ cart_add   | AddToCart         |    790
+ purchase   | purchase          |    456
+ purchase   | PURCHASE          |    151
+ purchase   | Purchase          |    137
+ purchase   | checkout          |    125
+ view       | view              |  12803
+ view       | product_view      |   4400
+ view       | View              |   4391
+ view       | PAGE_VIEW         |   4334
+(11 rows)
+
+F-07: purchases whose revenue is unknown
+ source_price | purchases 
+--------------+-----------
+ GHS 240.00   |         1
+ null         |         4
+ <empty>      |         2
+(3 rows)
+
+F-10: product ids outside the catalogue (seen fewer than 20 times, all 5xxxx)
+ catalogue_products | rare_ids | events_with_rare_ids | lowest_rare_id 
+--------------------+----------+----------------------+----------------
+                 26 |       94 |                   94 |          50016
+(1 row)
+
+F-08: arrival delay (landing minus event time)
+      band      | events | purchases | dated_previous_day 
+----------------+--------+-----------+--------------------
+ 1: under 1 min |  29660 |       836 |                  0
+ 2: 1-30 min    |   1029 |        30 |                  0
+ 3: 30 min-2 h  |      2 |         0 |                  0
+ 4: over 2 h    |    126 |         3 |                 88
+(4 rows)
+
+Looked wrong, is not: guests, foreign city, quoted comma
+ events | without_customer_id | guest_purchases | lagos | city_with_region 
+--------+---------------------+-----------------+-------+------------------
+  30817 |               13021 |             361 |  3143 |               67
+(1 row)
+
