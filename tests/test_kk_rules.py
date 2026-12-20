@@ -5,11 +5,6 @@ cleaned and judged the way the data rules say (see data_findings.md).
 
 How to run them from the repo root:
     py -3.10 -m unittest discover -s tests -v
-
-How unittest works, for the reader: each method whose name starts with "test"
-is one test. It runs the code, then uses assert methods (assertEqual,
-assertIn, assertIsNone) to state what must be true. If an assertion is false
-the test fails and prints why.
 """
 import csv
 import datetime as dt
