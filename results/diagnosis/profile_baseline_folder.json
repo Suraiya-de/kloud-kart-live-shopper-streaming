@@ -2,13 +2,13 @@
   "folder": "/opt/kloudkart/landing/baseline",
   "files": 90,
   "hidden_files_present": [],
-  "first_landed": "2026-12-20 19:45:58.896000+00:00",
-  "last_landed": "2026-12-20 19:49:13.010000+00:00",
-  "span_seconds": 194.1,
+  "first_landed": "2026-12-20 20:06:42.104000+00:00",
+  "last_landed": "2026-12-20 20:09:55.596000+00:00",
+  "span_seconds": 193.5,
   "lines_header": 86,
   "lines_blank": 0,
   "data_rows": 7009,
-  "data_rows_per_second_over_span": 36.11,
+  "data_rows_per_second_over_span": 36.22,
   "rows_per_file": {
     "min": 40,
     "median": 80.5,
@@ -57,22 +57,22 @@
   "conflict_examples": [
     {
       "event_id": "e-d2a624282fcc7",
-      "first_file": "events_000002_20261220T194558.csv",
-      "again_in": "events_000010_20261220T194622.csv"
+      "first_file": "events_000002_20261220T200642.csv",
+      "again_in": "events_000010_20261220T200706.csv"
     },
     {
       "event_id": "e-eec9a5ac151de",
-      "first_file": "events_000006_20261220T194610.csv",
-      "again_in": "events_000014_20261220T194635.csv"
+      "first_file": "events_000006_20261220T200654.csv",
+      "again_in": "events_000014_20261220T200718.csv"
     },
     {
       "event_id": "e-31b3c2c3aff53",
-      "first_file": "events_000005_20261220T194607.csv",
-      "again_in": "events_000014_20261220T194635.csv"
+      "first_file": "events_000005_20261220T200651.csv",
+      "again_in": "events_000014_20261220T200718.csv"
     }
   ],
   "conflicts_whose_content_equals_another_accepted_event": 15,
-  "same_content_under_different_ids": 34,
+  "same_content_under_different_ids": 33,
   "of_which_involving_a_quarantined_id": 0,
   "flags_on_accepted_and_rejected_rows": {
     "time_epoch_ms": 368,
@@ -196,16 +196,16 @@
     "59660": 1
   },
   "arrival_lag_bands_first_copies": {
-    "under 1 min": 4450,
-    "1-30 min": 157,
+    "under 1 min": 4445,
+    "1-30 min": 162,
     "over 2 h": 22
   },
   "arrival_lag_seconds": {
-    "p50": 14.0,
-    "p95": 26.0,
-    "max": 108001.0
+    "p50": 13.6,
+    "p95": 25.5,
+    "max": 108000.2
   },
-  "events_dated_before_their_landing_day": 5,
+  "events_dated_before_their_landing_day": 4,
   "purchases_dated_before_their_landing_day": 0,
   "file_sequence_first_last": [
     2,
@@ -213,7 +213,7 @@
   ],
   "file_sequence_gaps": [],
   "mtime_minus_filename_stamp_seconds": {
-    "min": 0.0,
+    "min": 0.1,
     "max": 1.0
   }
 }
