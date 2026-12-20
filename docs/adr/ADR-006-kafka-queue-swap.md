@@ -1,7 +1,7 @@
 # ADR-006: Queue-source prototype and the cost of switching
 
 * Status: partially implemented; end-to-end queue run not verified
-* Date: 2026-12-17
+* Date: 2026-12-20
 * Related: `BRIEF.md` (queue stretch), `docker-compose.yml`, `event_generator.py`,
   `jobs/stream_events.py`, ADR-001, ADR-002, ADR-004
 
@@ -72,7 +72,7 @@ it can claim the brief's full queue guarantees.
 | Move to Kafka/Redpanda now | Not recommended: it adds broker operations, retention and offset management without solving a current volume problem. |
 | Revisit when the storefront needs durable buffering, multiple independent consumers, or a queue-based contract | Re-evaluate the source adapter, retention objective, reconciliation, and operational ownership together; the shared parser and sink can remain. |
 
-**Recommendation as of 2026-12-17:** do not switch Kloud Kart's production
+**Recommendation as of 2026-12-20:** do not switch Kloud Kart's production
 feed to a queue yet. Before any switch, run the topic ingestion and whole-feed
 replay, prove raw and scoreboard equality against an independent source
 reconciliation, configure and record retention, and adapt freshness alerts.
