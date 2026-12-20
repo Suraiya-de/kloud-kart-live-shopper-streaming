@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1880" height="1000" viewBox="0 0 1880 1000" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif">
+<title>The live schema - what the pipeline stores</title><defs>
+<marker id="m_data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E293B"/></marker>
+<marker id="m_control" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+<marker id="m_alert" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker>
+<marker id="m_sync" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="m_deploy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="m_telemetry" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0891B2"/></marker>
+<marker id="m_async" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker>
+<marker id="m_optional" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
+</defs>
+<rect width="1880" height="1000" fill="#FFFFFF"/>
+<text x="40.0" y="44.0" text-anchor="start" font-size="22" font-weight="700" fill="#1E293B">The live schema - what the pipeline stores</text>
+<text x="40.0" y="69.5" text-anchor="start" font-size="13" font-weight="400" fill="#64748B">One row per distinct event; every other table explains where a line went (PK = primary key)</text>
+<rect x="40" y="120" width="320" height="304" rx="10" fill="#FFFFFF" stroke="#336791" stroke-width="1.5"/>
+<path d="M40,168 V130 Q40,120 50,120 H350 Q360,120 360,130 V168 Z" fill="#EAF1F7" stroke="#336791" stroke-width="1.5"/>
+<text x="200.0" y="142.0" text-anchor="middle" font-size="14" font-weight="700" fill="#336791">live.batches</text>
+<text x="200.0" y="156.0" text-anchor="middle" font-size="11" font-weight="400" fill="#64748B">the ledger: one row per micro-batch</text>
+<text x="54" y="198" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ query_id        PK</text>
+<text x="54" y="216" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ batch_id        PK</text>
+<text x="54" y="234" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ loader</text>
+<text x="54" y="252" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ started_at</text>
+<text x="54" y="270" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ committed_at</text>
+<text x="54" y="288" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ files</text>
+<text x="54" y="306" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ data_rows</text>
+<text x="54" y="324" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ inserted</text>
+<text x="54" y="342" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ duplicates</text>
+<text x="54" y="360" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ conflicts</text>
+<text x="54" y="378" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ quarantined</text>
+<rect x="520" y="120" width="360" height="330" rx="10" fill="#FFFFFF" stroke="#336791" stroke-width="1.5"/>
+<path d="M520,168 V130 Q520,120 530,120 H870 Q880,120 880,130 V168 Z" fill="#EAF1F7" stroke="#336791" stroke-width="1.5"/>
+<text x="700.0" y="142.0" text-anchor="middle" font-size="14" font-weight="700" fill="#336791">live.ingested_files</text>
+<text x="700.0" y="156.0" text-anchor="middle" font-size="11" font-weight="400" fill="#64748B">one row per file per read</text>
+<text x="534" y="198" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ file_name       PK</text>
+<text x="534" y="216" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ query_id        PK</text>
+<text x="534" y="234" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ batch_id</text>
+<text x="534" y="252" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ landed_at</text>
+<text x="534" y="270" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ committed_at</text>
+<text x="534" y="288" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ header_lines</text>
+<text x="534" y="306" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ blank_lines</text>
+<text x="534" y="324" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ data_rows</text>
+<text x="534" y="342" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ inserted</text>
+<text x="534" y="360" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ duplicates</text>
+<text x="534" y="378" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ conflicts</text>
+<text x="534" y="396" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ quarantined</text>
+<text x="534" y="426" font-size="10" fill="#64748B">data_rows = inserted + duplicates</text>
+<text x="534" y="440" font-size="10" fill="#64748B">         + conflicts + quarantined</text>
+<rect x="1040" y="120" width="360" height="500" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+<path d="M1040,168 V130 Q1040,120 1050,120 H1390 Q1400,120 1400,130 V168 Z" fill="#E6F4F1" stroke="#0F766E" stroke-width="1.5"/>
+<text x="1220.0" y="142.0" text-anchor="middle" font-size="14" font-weight="700" fill="#0F766E">live.events</text>
+<text x="1220.0" y="156.0" text-anchor="middle" font-size="11" font-weight="400" fill="#64748B">one row per event_id (the duplicate guard)</text>
+<text x="1054" y="198" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ event_id        PK</text>
+<text x="1054" y="216" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ event_time</text>
+<text x="1054" y="234" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ event_date_accra</text>
+<text x="1054" y="252" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ event_type</text>
+<text x="1054" y="270" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ category</text>
+<text x="1054" y="288" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ session_id</text>
+<text x="1054" y="306" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ customer_id</text>
+<text x="1054" y="324" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ product_id</text>
+<text x="1054" y="342" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ quantity</text>
+<text x="1054" y="360" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ unit_price_ghs</text>
+<text x="1054" y="378" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ revenue_ghs</text>
+<text x="1054" y="396" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ device</text>
+<text x="1054" y="414" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ city</text>
+<text x="1054" y="432" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ arrival_lag_s</text>
+<text x="1054" y="450" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ counted_live</text>
+<text x="1054" y="468" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ dq_flags</text>
+<text x="1054" y="486" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ source_* (5 raw values)</text>
+<text x="1054" y="504" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ source_file</text>
+<text x="1054" y="522" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ landed_at</text>
+<text x="1054" y="540" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ query_id</text>
+<text x="1054" y="558" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ batch_id</text>
+<text x="1054" y="576" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ loaded_at</text>
+<rect x="520" y="540" width="360" height="264" rx="10" fill="#FFFFFF" stroke="#B91C1C" stroke-width="1.5"/>
+<path d="M520,588 V550 Q520,540 530,540 H870 Q880,540 880,550 V588 Z" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="700.0" y="562.0" text-anchor="middle" font-size="14" font-weight="700" fill="#B91C1C">live.quarantine</text>
+<text x="700.0" y="576.0" text-anchor="middle" font-size="11" font-weight="400" fill="#64748B">lines that could not be trusted</text>
+<text x="534" y="618" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ source_file     PK</text>
+<text x="534" y="636" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ line_md5        PK</text>
+<text x="534" y="654" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ line_occ        PK</text>
+<text x="534" y="672" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ reason</text>
+<text x="534" y="690" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ event_id</text>
+<text x="534" y="708" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ raw_line</text>
+<text x="534" y="726" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ landed_at</text>
+<text x="534" y="744" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ query_id</text>
+<text x="534" y="762" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ batch_id</text>
+<text x="534" y="780" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ quarantined_at</text>
+<rect x="1040" y="704" width="360" height="256" rx="10" fill="#FFFFFF" stroke="#B45309" stroke-width="1.5"/>
+<path d="M1040,752 V714 Q1040,704 1050,704 H1390 Q1400,704 1400,714 V752 Z" fill="#FEF6E7" stroke="#B45309" stroke-width="1.5"/>
+<text x="1220.0" y="726.0" text-anchor="middle" font-size="14" font-weight="700" fill="#B45309">live.event_conflicts</text>
+<text x="1220.0" y="740.0" text-anchor="middle" font-size="11" font-weight="400" fill="#64748B">same id, different content: first copy wins</text>
+<text x="1054" y="782" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ source_file     PK</text>
+<text x="1054" y="800" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ line_md5        PK</text>
+<text x="1054" y="818" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ line_occ        PK</text>
+<text x="1054" y="836" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ event_id</text>
+<text x="1054" y="854" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ raw_line</text>
+<text x="1054" y="872" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ landed_at</text>
+<text x="1054" y="890" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ query_id</text>
+<text x="1054" y="908" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ batch_id</text>
+<text x="1054" y="926" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ seen_at</text>
+<rect x="1560" y="248" width="300" height="232" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+<path d="M1560,296 V258 Q1560,248 1570,248 H1850 Q1860,248 1860,258 V296 Z" fill="#E6F4F1" stroke="#0F766E" stroke-width="1.5"/>
+<text x="1710.0" y="270.0" text-anchor="middle" font-size="14" font-weight="700" fill="#0F766E">live.scoreboard_minute</text>
+<text x="1710.0" y="284.0" text-anchor="middle" font-size="11" font-weight="400" fill="#64748B">minute x category, counted_live only</text>
+<text x="1574" y="326" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ minute          PK</text>
+<text x="1574" y="344" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ category        PK</text>
+<text x="1574" y="362" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ views</text>
+<text x="1574" y="380" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ cart_adds</text>
+<text x="1574" y="398" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ purchases</text>
+<text x="1574" y="416" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ purchase_units</text>
+<text x="1574" y="434" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ revenue_ghs</text>
+<text x="1574" y="452" font-size="11" fill="#1E293B" font-family="Consolas, Menlo, monospace">▸ updated_at</text>
+<rect x="40" y="880" width="272.0" height="52" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="52" y="898" font-size="11" font-weight="700" fill="#1E293B">Legend</text>
+<line x1="54" y1="916" x2="98" y2="916" stroke="#1E293B" stroke-width="2" marker-end="url(#m_data)"/>
+<text x="106" y="920" font-size="11" fill="#1E293B">Relationship (parent to child)</text>
+<text x="1840.0" y="982.0" text-anchor="end" font-size="10" font-weight="400" fill="#64748B">Columns from sql/01_schema.sql</text>
+<polyline points="360,196.0 440,196.0 440,202.5 520,202.5" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#m_data)"/>
+<rect x="404.8" y="126.5" width="70.4" height="27.0" fill="#FFFFFF" fill-opacity="0.92" rx="3"/>
+<text x="440.0" y="137.5" text-anchor="middle" font-size="10" font-weight="400" fill="#1E293B">1 : many</text>
+<text x="440.0" y="150.5" text-anchor="middle" font-size="10" font-weight="400" fill="#1E293B">committed in</text>
+<polyline points="880,202.5 960,202.5 960,245.0 1040,245.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#m_data)"/>
+<rect x="922.2" y="126.5" width="75.6" height="27.0" fill="#FFFFFF" fill-opacity="0.92" rx="3"/>
+<text x="960.0" y="137.5" text-anchor="middle" font-size="10" font-weight="400" fill="#1E293B">1 : many</text>
+<text x="960.0" y="150.5" text-anchor="middle" font-size="10" font-weight="400" fill="#1E293B">first copy of</text>
+<polyline points="700.0,450 700.0,540" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#m_data)"/>
+<rect x="731.8" y="482.5" width="96.4" height="27.0" fill="#FFFFFF" fill-opacity="0.92" rx="3"/>
+<text x="780.0" y="493.5" text-anchor="middle" font-size="10" font-weight="400" fill="#1E293B">1 : many</text>
+<text x="780.0" y="506.5" text-anchor="middle" font-size="10" font-weight="400" fill="#1E293B">rejected lines of</text>
+<polyline points="880,367.5 960,367.5 960,432 960,768 1040,768.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#m_data)"/>
+<rect x="904.0" y="646.5" width="112.0" height="27.0" fill="#FFFFFF" fill-opacity="0.92" rx="3"/>
+<text x="960.0" y="657.5" text-anchor="middle" font-size="10" font-weight="400" fill="#1E293B">1 : many</text>
+<text x="960.0" y="670.5" text-anchor="middle" font-size="10" font-weight="400" fill="#1E293B">conflicting lines of</text>
+<polyline points="1400,245.0 1480,245.0 1480,306.0 1560,306.0" fill="none" stroke="#1E293B" stroke-width="2" marker-end="url(#m_data)"/>
+<rect x="1444.8" y="198.5" width="70.4" height="27.0" fill="#FFFFFF" fill-opacity="0.92" rx="3"/>
+<text x="1480.0" y="209.5" text-anchor="middle" font-size="10" font-weight="400" fill="#1E293B">many : 1</text>
+<text x="1480.0" y="222.5" text-anchor="middle" font-size="10" font-weight="400" fill="#1E293B">counted into</text>
+</svg>

@@ -1,0 +1,55 @@
+# One micro-batch and where a crash can land. Build:
+#   python <skill>/scripts/archdiagram.py docs/architecture/micro-batch.yaml --out-dir docs/architecture --name micro-batch
+# Grid: lanes cx 200 | 560 | 920 | 1280 ; step rows cy 232 328 424 520 616 712 808
+canvas: {width: 1520, height: 1000}
+title: One micro-batch, and where a crash can land
+subtitle: Spark decides nothing that must survive a crash; the PostgreSQL transaction and its ledger row do
+credits: "Icons: Simple Icons (CC0)"
+
+elements:
+  - {id: lane_fs, type: group, x: 40, y: 112, w: 320, h: 768, color: "#94A3B8", fill: "#FFFFFF",
+     label: [{text: Landing folder, size: 13, weight: 700}]}
+  - {id: lane_spark, type: group, x: 400, y: 112, w: 320, h: 768, color: "#E25A1C", fill: "#FFFFFF", icon: "simpleicons:apachespark",
+     label: [{text: Spark driver, size: 13, weight: 700}]}
+  - {id: lane_ckpt, type: group, x: 760, y: 112, w: 320, h: 768, color: "#94A3B8", fill: "#FFFFFF",
+     label: [{text: Checkpoint, size: 13, weight: 700}]}
+  - {id: lane_pg, type: group, x: 1120, y: 112, w: 320, h: 768, color: "#336791", fill: "#FFFFFF", icon: "simpleicons:postgresql",
+     label: [{text: PostgreSQL, size: 13, weight: 700}]}
+
+  - {id: s1, type: box, x: 60, y: 200, w: 280, h: 64, color: "#64748B", fill: "#FFFFFF",
+     label: ["1  New feed files land", events_*.csv]}
+  - {id: s2, type: box, x: 420, y: 200, w: 280, h: 64, color: "#64748B", fill: "#FFFFFF",
+     label: ["2  List the new files", every 5 s trigger]}
+  - {id: s3, type: box, x: 780, y: 296, w: 280, h: 64, color: "#64748B", fill: "#FFFFFF",
+     label: ["3  Record offsets/N", batch N = these files]}
+  - {id: s4, type: box, x: 420, y: 392, w: 280, h: 64, color: "#64748B", fill: "#FFFFFF",
+     label: ["4  Parse every line", collect to the driver]}
+  - {id: s5, type: box, x: 1140, y: 488, w: 280, h: 64, color: "#336791", fill: "#FFFFFF",
+     label: ["5  BEGIN, insert ledger row", "row already there? ROLLBACK, skip"]}
+  - {id: s6, type: box, x: 1140, y: 584, w: 280, h: 64, color: "#336791", fill: "#FFFFFF",
+     label: ["6  COPY lines to a temp stage", classify each line]}
+  - {id: s7, type: box, x: 1140, y: 680, w: 280, h: 64, color: "#336791", fill: "#FFFFFF",
+     label: ["7  Insert new events only", "bump scoreboard, log rejects"]}
+  - {id: s8, type: box, x: 1140, y: 776, w: 280, h: 64, color: "#336791", fill: "#FFFFFF",
+     label: ["8  COMMIT", batch N now visible]}
+  - {id: s9, type: box, x: 780, y: 776, w: 280, h: 64, color: "#64748B", fill: "#FFFFFF",
+     label: ["9  Record commits/N", Spark considers N done]}
+
+  - {id: crashA, type: box, x: 420, y: 664, w: 280, h: 96, color: "#B91C1C", fill: "#FEF2F2",
+     label: ["Crash before COMMIT", "nothing is visible; Spark re-runs", "batch N on restart"]}
+  - {id: crashB, type: box, x: 420, y: 776, w: 280, h: 96, color: "#B91C1C", fill: "#FEF2F2",
+     label: ["Crash after COMMIT, before 9", "Spark re-runs batch N; the", "ledger row skips it"]}
+
+edges:
+  - {from: s1, to: s2}
+  - {from: s2, to: s3, fromSide: right, toSide: top}
+  - {from: s3, to: s4, fromSide: left, toSide: right, toSlot: 0.25}
+  - {from: s4, to: s5, fromSide: right, fromSlot: 0.75, toSide: left}
+  - {from: s5, to: s6, fromSide: bottom, toSide: top}
+  - {from: s6, to: s7, fromSide: bottom, toSide: top}
+  - {from: s7, to: s8, fromSide: bottom, toSide: top}
+  - {from: s8, to: s9, fromSide: left, toSide: right}
+  - {from: crashA, to: s7, kind: alert, fromSide: right, fromSlot: 0.25, toSide: left, toSlot: 0.5}
+  - {from: crashB, to: s9, kind: alert, fromSide: right, fromSlot: 0.5, toSide: left, toSlot: 0.5}
+
+legend: {x: 40, y: 904, labels: {data: Order of steps, alert: Crash windows}}

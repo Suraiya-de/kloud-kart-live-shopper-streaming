@@ -1,0 +1,36 @@
+# The live schema as an entity-relationship diagram (columns from sql/01_schema.sql). Build:
+#   python <skill>/scripts/archdiagram.py docs/architecture/tables.yaml --out-dir docs/architecture --name tables
+canvas: {width: 1880, height: 1000}
+title: The live schema - what the pipeline stores
+subtitle: One row per distinct event; every other table explains where a line went (PK = primary key)
+credits: "Columns from sql/01_schema.sql"
+
+elements:
+  - {id: batches, type: zone, x: 40, y: 120, w: 320, h: 304, title: live.batches, subtitle: "the ledger: one row per micro-batch",
+     color: "#336791", headerFill: "#EAF1F7",
+     items: ["query_id        PK", "batch_id        PK", loader, started_at, committed_at, files, data_rows, inserted, duplicates, conflicts, quarantined]}
+  - {id: files, type: zone, x: 520, y: 120, w: 360, h: 330, title: live.ingested_files, subtitle: "one row per file per read",
+     color: "#336791", headerFill: "#EAF1F7",
+     items: ["file_name       PK", "query_id        PK", batch_id, landed_at, committed_at, header_lines, blank_lines, data_rows, inserted, duplicates, conflicts, quarantined],
+     footer: ["data_rows = inserted + duplicates", "         + conflicts + quarantined"]}
+  - {id: events, type: zone, x: 1040, y: 120, w: 360, h: 500, title: live.events, subtitle: "one row per event_id (the duplicate guard)",
+     color: "#0F766E", headerFill: "#E6F4F1",
+     items: ["event_id        PK", event_time, event_date_accra, event_type, category, session_id, customer_id, product_id, quantity, unit_price_ghs, revenue_ghs, device, city, arrival_lag_s, counted_live, dq_flags, "source_* (5 raw values)", source_file, landed_at, query_id, batch_id, loaded_at]}
+  - {id: quarantine, type: zone, x: 520, y: 540, w: 360, h: 264, title: live.quarantine, subtitle: "lines that could not be trusted",
+     color: "#B91C1C", headerFill: "#FEF2F2",
+     items: ["source_file     PK", "line_md5        PK", "line_occ        PK", reason, event_id, raw_line, landed_at, query_id, batch_id, quarantined_at]}
+  - {id: conflicts, type: zone, x: 1040, y: 704, w: 360, h: 256, title: live.event_conflicts, subtitle: "same id, different content: first copy wins",
+     color: "#B45309", headerFill: "#FEF6E7",
+     items: ["source_file     PK", "line_md5        PK", "line_occ        PK", event_id, raw_line, landed_at, query_id, batch_id, seen_at]}
+  - {id: board, type: zone, x: 1560, y: 248, w: 300, h: 232, title: live.scoreboard_minute, subtitle: "minute x category, counted_live only",
+     color: "#0F766E", headerFill: "#E6F4F1",
+     items: ["minute          PK", "category        PK", views, cart_adds, purchases, purchase_units, revenue_ghs, updated_at]}
+
+edges:
+  - {from: batches, to: files, label: ["1 : many", committed in], labelAt: [440, 140], fromSide: right, fromSlot: 0.25, toSide: left, toSlot: 0.25}
+  - {from: files, to: events, label: ["1 : many", first copy of], labelAt: [960, 140], fromSide: right, fromSlot: 0.25, toSide: left, toSlot: 0.25}
+  - {from: files, to: quarantine, label: ["1 : many", rejected lines of], labelAt: [780, 496], fromSide: bottom, toSide: top}
+  - {from: files, to: conflicts, label: ["1 : many", conflicting lines of], labelAt: [960, 660], fromSide: right, fromSlot: 0.75, toSide: left, toSlot: 0.25, via: [[960, 432], [960, 768]]}
+  - {from: events, to: board, label: ["many : 1", counted into], labelAt: [1480, 212], fromSide: right, fromSlot: 0.25, toSide: left, toSlot: 0.25}
+
+legend: {x: 40, y: 880, labels: {data: Relationship (parent to child)}}

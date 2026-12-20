@@ -1,0 +1,50 @@
+# Kloud Kart data flow. Build:
+#   python <skill>/scripts/archdiagram.py docs/architecture/data-flow.yaml --out-dir docs/architecture --name data-flow
+# Grid: columns cx 96 | 312 | 600 | 840 | 1120 | 1672 ; main row cy 400 ; ops row cy 616
+canvas: {width: 1760, height: 912}
+title: Kloud Kart live shopper activity - data flow
+subtitle: Storefront CSV feed -> landing folder -> Spark micro-batches -> one PostgreSQL transaction each -> analyst queries, watched by two alerts
+credits: "Icons: Simple Icons (CC0)"
+
+elements:
+  - {id: compose, type: group, x: 472, y: 160, w: 1088, h: 584, color: "#2496ED", fill: "#F8FBFF",
+     icon: "simpleicons:docker", label: [{text: "Docker Compose - ordinary hardware, no cloud", size: 13, weight: 700}]}
+
+  - {id: gen, type: box, x: 24, y: 360, w: 144, h: 80, color: "#64748B", fill: "#FFFFFF",
+     label: [Storefront feed, event_generator.py, CSV file every ~3 s]}
+  - {id: landing, type: box, x: 232, y: 360, w: 160, h: 80, color: "#64748B", fill: "#FFFFFF",
+     label: [landing/live/, "events_*.csv", re-uploads arrive here too]}
+
+  - {id: spark, type: icon, icon: "simpleicons:apachespark", cx: 600, cy: 400, size: 48, labelPos: above,
+     label: [Spark job, "every 5 s · parse + normalise", reject marking]}
+  - {id: sink, type: box, x: 752, y: 360, w: 176, h: 80, color: "#64748B", fill: "#FFFFFF",
+     label: [kk_sink.write_batch, ledger check · classify, insert · bump scoreboard]}
+  - {id: pg, type: icon, icon: "simpleicons:postgresql", cx: 1120, cy: 400, size: 48, labelPos: above,
+     label: [PostgreSQL live schema, "events · quarantine · event_conflicts", "scoreboard_minute · ingested_files · batches"]}
+  - {id: analyst, type: box, x: 1608, y: 360, w: 128, h: 80, color: "#64748B", fill: "#FFFFFF",
+     label: [Analyst / Nana, views + SQL]}
+
+  - {id: ckpt, type: box, x: 512, y: 584, w: 176, h: 64, color: "#64748B", fill: "#FFFFFF",
+     label: [Checkpoint, files already read only]}
+  - {id: alerts, type: box, x: 1032, y: 584, w: 176, h: 64, color: "#B91C1C", fill: "#FFFFFF",
+     label: [Alert jobs, freshness · cart stall]}
+  - {id: mail, type: box, x: 1312, y: 584, w: 176, h: 64, color: "#B91C1C", fill: "#FFFFFF",
+     label: [Mailpit inbox, fire · repeat · clear]}
+  - {id: oncall, type: box, x: 1608, y: 584, w: 128, h: 64, color: "#64748B", fill: "#FFFFFF",
+     label: [On-call, sales team]}
+
+edges:
+  - {from: gen, to: landing, label: CSV, labelAt: [200, 388]}
+  - {from: landing, to: spark, label: new files, labelAt: [432, 388]}
+  - {from: spark, to: sink, label: batch rows, labelAt: [714, 388]}
+  - {from: sink, to: pg, label: 1 transaction, labelAt: [1024, 388]}
+  - {from: pg, to: analyst, label: views, labelAt: [1412, 388]}
+
+  - {from: spark, to: ckpt, kind: optional, fromSide: bottom, toSide: top, label: offsets, labelAt: [640, 500]}
+  - {from: pg, to: alerts, kind: control, fromSide: bottom, toSide: top, label: state, labelAt: [1152, 500]}
+  - {from: landing, to: alerts, kind: control, fromSide: bottom, toSide: left, via: [[312, 704], [960, 704], [960, 616]],
+     label: file landing time, labelAt: [640, 688]}
+  - {from: alerts, to: mail, kind: alert, label: email, labelAt: [1260, 604]}
+  - {from: mail, to: oncall, kind: alert}
+
+legend: {x: 40, y: 776, labels: {data: Event data, control: Reads state, alert: Alert mail, optional: Spark restart position}}
