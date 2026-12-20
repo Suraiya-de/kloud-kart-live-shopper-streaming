@@ -14,13 +14,12 @@ without purchases while the sale was still on.
 **It tells you when to act.** Two kinds of email go out on their own:
 
 * **To your sales team:** "shoppers in this category are adding to cart but not buying",
-  with three things to check first (promotion live and priced right, checkout working,
-  prices and delivery fees). It compares each category with its own normal rate and writes
-  once, not every minute. In two simulated stalls it warned about 7 minutes after
+  with three things to check first. It compares each category with its own normal rate and
+  writes once, not every minute. In two simulated stalls it warned about 7 minutes after
   purchases stopped.
 * **To the on-call engineer:** "the live numbers are more than 30 seconds behind", or "the
-  storefront has stopped sending". In a rehearsed failure the warning arrived 28 seconds
-  after the system was stopped, and the all-clear followed once it caught up.
+  storefront has stopped sending". In a rehearsed failure it warned 28 seconds after the
+  system was stopped, and sent an all-clear once it caught up.
 
 ## Can a re-upload like last month's double your numbers? **No.**
 
@@ -36,23 +35,21 @@ Today the storefront sends about 26 actions a second (2.4 times that in a flash 
 engine we built on, a large-scale processing tool, kept within 30 seconds up to about 115
 times today's volume, which covers your tripling plus a flash sale. A much simpler loader we
 also built, with the same safeguards, kept within 30 seconds up to about 300 times today's
-volume on about a seventh of the memory. Both run on ordinary hardware. **Our decision:**
-keep the larger engine, which is the easier route to a message queue later; the simpler
-loader stays tested as a fallback, one command away, with no change to your reports.
+volume on about a seventh of the memory. **Our decision:** keep the larger engine, the
+easier route to a message queue later. The simpler loader stays tested as a fallback, one
+command away, with no change to your reports.
 
-## What we found in the feed, in money terms
+## What we found in the feed
 
-Eleven purchases priced in pesewas instead of cedis would have nearly tripled revenue. One
-in seven purchases is labelled "checkout" and would have been missed. Some lines show
-negative quantities. All are corrected or set aside with a reason, and every row is
-accounted for.
+Eleven purchases priced in pesewas instead of cedis would have nearly tripled revenue, and
+one in seven purchases is labelled "checkout" and would have been missed. Every problem is
+corrected or set aside with a reason, and every row is accounted for.
 
 ## What I couldn't verify
 
 * All timings come from one laptop; re-run the test on your production machine (about an
   hour and a half).
-* The longest run was 20 minutes. Behaviour over days, including disk space, is planned
-  for (old files are moved aside daily) but not observed.
+* The longest run was 20 minutes. Behaviour over days, including disk space, is not observed.
 * Reading from a message queue is built but never run end to end, so "easier route" is an
   expectation, not a result.
 * The sales warning was tested on a full stop in purchases. A milder slowdown, such as a

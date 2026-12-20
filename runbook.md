@@ -2,9 +2,26 @@
 
 For the teammate on call who has never seen this code. Every command runs
 from the repository folder in **PowerShell**, with Docker Desktop running.
-Settings such as the database are environment variables, e.g.
-`$env:DB_NAME = 'kloudkart_demo'` (clear with `Remove-Item Env:DB_NAME`). Commands are the `.\kk.ps1` launcher; `.\kk.ps1 help`
-lists them all.
+Commands are the `.\kk.ps1` launcher; `.\kk.ps1 help` lists them all.
+
+**If PowerShell says "running scripts is disabled":** run
+`Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` once in that window,
+then try again.
+
+**Rehearsing or testing? Use a separate database first.** The launcher works on
+whatever three environment variables say, and the defaults are the live ones
+(`DB_NAME` from `.env`, `SOURCE_DIR=live`, `CHECKPOINT=live_events`). To practise
+without touching live data, set all three in your window before any command:
+
+```powershell
+$env:DB_NAME = 'kloudkart_demo'; $env:SOURCE_DIR = 'demo'; $env:CHECKPOINT = 'demo'
+.\kk.ps1 db-init        # creates the demo database; then continue with section 1
+# when finished:  Remove-Item Env:DB_NAME, Env:SOURCE_DIR, Env:CHECKPOINT
+```
+
+`reset-data` and `retire-checkpoint` are for these test names only: never run
+`reset-data` against the live settings. Every other command in this runbook reads
+the same three variables, so the commands below work unchanged on a demo name.
 
 What it is: shopper events land as CSV files in `landing/live/`. A Spark job
 picks them up every 5 seconds and writes them to PostgreSQL (schema `live`).
@@ -17,8 +34,8 @@ more than 30 seconds behind the feed.
 
 ```powershell
 Copy-Item .env.example .env      # first time only, then edit .env in Notepad:
-                                #   POSTGRES_PASSWORD= and PGPASSWORD= : the same long random password
-                                #   LANDING_DIR=spark_landing  CHECKPOINT_DIR=spark_checkpoints
+                                 #   POSTGRES_PASSWORD= and PGPASSWORD= : the same long random password
+                                 #   LANDING_DIR=spark_landing  CHECKPOINT_DIR=spark_checkpoints
                                  # Never commit .env.
 .\kk.ps1 up                       # PostgreSQL, Spark container, Mailpit inbox
 .\kk.ps1 db-init                  # creates or updates tables and views; safe to repeat
@@ -26,13 +43,17 @@ Copy-Item .env.example .env      # first time only, then edit .env in Notepad:
 .\kk.ps1 alert-start              # the freshness checker
 .\kk.ps1 cart-alert-start         # the cart-stall alert (sales team)
 .\kk.ps1 status                   # see section 3
+.\kk.ps1 feed --minutes 3         # rehearsal only: a fake feed; run it in a second
+                                 # window, it blocks until the 3 minutes are over
 ```
 
-The job takes about 20 seconds to start and up to 90 seconds to commit its
-first batch. The alert inbox is http://localhost:8025.
+In production the storefront writes the files, so you do not run `feed`. The job
+takes about 20 seconds to start and usually commits its first batch within 30
+seconds (allow up to 90). The alert inbox is http://localhost:8025.
 
 The landing folder and the checkpoint live in Docker volumes, not in folders
-you can open on your machine (a Windows shared folder is too slow: listing a
+you can open on your machine (the `landing/` and `checkpoints/` folders inside the
+repository are not used when `.env` names volumes; a Windows shared folder is too slow: listing a
 day of files takes 22 s there). Look at them with `.\kk.ps1 ls` (newest feed
 files) and `.\kk.ps1 cat-log <name>` (logs).
 
@@ -46,8 +67,9 @@ files) and `.\kk.ps1 cat-log <name>` (logs).
 | Stop the checker | `.\kk.ps1 alert-stop` | Yes, but nobody is told if the numbers go stale. Restart it straight after. |
 
 A Spark start takes 20-30 s before its first batch; with files waiting, the
-freshness alert can fire once and clear about a minute later (seen 13:31,
-cart-stall demo run 2). Say so in the channel before a planned restart.
+freshness alert can fire once and clear after the backlog drains (in the
+Drill 1 rehearsal on 2026-12-20 it fired 28 s after the kill and cleared 2.0
+minutes after the restart). Say so in the channel before a planned restart.
 
 ## 3. Healthy or stuck?
 
@@ -58,9 +80,18 @@ Run `.\kk.ps1 status`. It prints whether the job process is running, then
 |---|---|---|
 | `job:` line | `RUNNING` | `NOT RUNNING`: go to section 6 |
 | `seconds_since_last_commit` while the feed is running | under 15 | over 30 and rising |
-| `p95_s` (landed-to-queryable, last 15 min) | under 30 (normally 3 to 10) | over 30 |
+| `p95_s` (landed-to-queryable, last 15 min) | under 30 (normally 3 to 10; see the note below) | over 30 for several minutes |
 | last batches | `committed_at` every ~5 s, `inserted` > 0 most batches | no new rows, or `committed_at` empty |
 | `.\kk.ps1 log` | a `batch {...}` line every ~5 s | a Python traceback, `query failed`, or nothing new |
+
+Note: for a few minutes after a restart, `p95_s` and the worst file can briefly
+read over 30 while the backlog drains, even though nothing is wrong. Judge by
+`seconds_since_last_commit` (is it coming back down?) and by new `batch` lines.
+
+`.\kk.ps1 log` follows the job log live and never returns: press Ctrl+C to leave
+it (the job keeps running). For a one-off read use `.\kk.ps1 cat-log`, which
+prints the whole job log (named after the checkpoint, for example
+`live_events.log`); other logs are named, e.g. `.\kk.ps1 cat-log freshness_alert.log`.
 
 Note: with no feed running (no new files), no batches run. That is normal;
 the `feed_silent` alert covers it (section 5).
@@ -119,10 +150,13 @@ true` in the log). Either way: nothing lost, nothing counted twice.
 1. Confirm it is dead: `.\kk.ps1 status` shows `NOT RUNNING`. Note the time.
 2. Do **not** delete or edit anything under `checkpoints/`. Do not touch
    `landing/`.
-3. `.\kk.ps1 start`. The first batch can take up to 90 s (cold start).
-4. `.\kk.ps1 log` and look for the first `batch` line after the `started`
-   line: it is either the interrupted batch redone (`"skipped": false`) or the
-   already-committed batch skipped (`"skipped": true`).
+3. `.\kk.ps1 start`. The first batch usually takes 15-30 s (allow up to 90).
+4. `.\kk.ps1 cat-log` and look for the first `batch` line after the `started`
+   line (press Ctrl+C if you use `log` instead). It is one of three things:
+   the interrupted batch redone (`"skipped": false`, same batch id as the one
+   that was in flight); the already-committed batch skipped (`"skipped": true`);
+   or simply the next batch id with `"skipped": false`, which means the kill
+   landed between batches and nothing was in flight. All three are correct.
 5. `.\kk.ps1 status`: `seconds_since_last_commit` back under 15.
 6. Prove it: `.\kk.ps1 reconcile --json /opt/kloudkart/checkpoints/_logs/reconcile_after_drill1.json`.
    Every line must say `PASS` and the last line `RESULT: PASS`. This
@@ -181,7 +215,8 @@ Prove the switch (keep the outputs for the post-mortem):
    and the same on the new table. Equal before restart.
 9. After 5 minutes running: the new table equals a fresh aggregation of
    `live.events WHERE counted_live` at the new grain, in both directions
-   (`EXCEPT` returns 0 rows each way).
+   (`EXCEPT` returns 0 rows each way). A worked example, with its output, is
+   `results/drill2_rehearsal/prove_switch.sql` and `prove_switch_output.txt`.
 10. The first batch after the restart in `live.batches` is the next number
     (same checkpoint) or batch 0 of a new `query_id` (new checkpoint); no file
     in `live.ingested_files` has `inserted > 0` on two reads.
@@ -232,3 +267,15 @@ checks pass, rebuild the scoreboard from the events (safe while running):
 Data engineer on call first. If PostgreSQL itself is down or the disk is
 full, the infrastructure owner. Nana's operations team is told whenever the
 scoreboard is behind (section 4).
+
+## 10. Test record
+
+On 2026-12-20 an independent reader (an AI assistant that had seen only this
+file and `.\kk.ps1 help`, not the code) followed it cold on a separate demo
+database: start, healthy-or-stuck check, kill and recovery (Drill 1), then stop.
+Recovery worked as written and `reconcile` ended `RESULT: PASS` (9 of 9). The run
+found gaps that are now fixed above: how to start a feed, how to rehearse on a
+separate database, the execution-policy message, how to leave `.\kk.ps1 log`, the
+default log name, a first-batch time that was too pessimistic, the case where the
+kill landed between batches, and a pointer to a worked Drill 2 proof. It was not
+tested by a person unfamiliar with the project.
