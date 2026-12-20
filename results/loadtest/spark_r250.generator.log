@@ -1,5 +1,5 @@
- Container spark-streaming-spark-run-3633815ad28e Creating 
- Container spark-streaming-spark-run-3633815ad28e Created 
+ Container spark-streaming-spark-run-d5291da00824 Creating 
+ Container spark-streaming-spark-run-d5291da00824 Created 
 cohort   : cohort_1
 landing  : /opt/kloudkart/landing/loadtest
 duration : 3 min, paced to ~250 events/s

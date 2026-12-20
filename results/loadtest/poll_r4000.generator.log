@@ -1,5 +1,5 @@
- Container spark-streaming-spark-run-6d44dd048df4 Creating 
- Container spark-streaming-spark-run-6d44dd048df4 Created 
+ Container spark-streaming-spark-run-8833e8e333ab Creating 
+ Container spark-streaming-spark-run-8833e8e333ab Created 
 cohort   : cohort_1
 landing  : /opt/kloudkart/landing/loadtest
 duration : 3 min, paced to ~4000 events/s
@@ -122,7 +122,7 @@ Ctrl-C to stop.
   5750 batches, 465128 rows, 4,000 events/s so far
   5800 batches, 469547 rows, 4,000 events/s so far
   5850 batches, 473851 rows, 4,000 events/s so far
-  5900 batches, 477775 rows, 4,000 events/s so far
+  5900 batches, 477775 rows, 3,999 events/s so far
   5950 batches, 481970 rows, 4,000 events/s so far
   6000 batches, 486102 rows, 4,000 events/s so far
   6050 batches, 489996 rows, 4,000 events/s so far

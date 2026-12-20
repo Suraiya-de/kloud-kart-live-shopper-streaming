@@ -1,123 +1,127 @@
 WARNING: Using incubator modules: jdk.incubator.vector
 Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
-26/12/17 12:28:10 INFO SparkContext: Running Spark version 4.1.3
-26/12/17 12:28:10 INFO SparkContext: OS info Linux, 6.18.33.2-microsoft-standard-WSL2, amd64
-26/12/17 12:28:10 INFO SparkContext: Java version 17.0.19+10
-26/12/17 12:28:10 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
-26/12/17 12:28:10 INFO ResourceUtils: ==============================================================
-26/12/17 12:28:10 INFO ResourceUtils: No custom resources configured for spark.driver.
-26/12/17 12:28:10 INFO ResourceUtils: ==============================================================
-26/12/17 12:28:10 INFO SparkContext: Submitted application: kloudkart-live-events
-26/12/17 12:28:10 INFO SecurityManager: Changing view acls to: spark
-26/12/17 12:28:10 INFO SecurityManager: Changing modify acls to: spark
-26/12/17 12:28:10 INFO SecurityManager: Changing view acls groups to: spark
-26/12/17 12:28:10 INFO SecurityManager: Changing modify acls groups to: spark
-26/12/17 12:28:10 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
-26/12/17 12:28:11 INFO Utils: Successfully started service 'sparkDriver' on port 46279.
-26/12/17 12:28:11 INFO SparkEnv: Registering MapOutputTracker
-26/12/17 12:28:11 INFO SparkEnv: Registering BlockManagerMaster
-26/12/17 12:28:11 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
-26/12/17 12:28:11 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
-26/12/17 12:28:11 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
-26/12/17 12:28:11 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-927444ad-86eb-4532-9255-263cbdf4144d
-26/12/17 12:28:11 INFO SparkEnv: Registering OutputCommitCoordinator
-26/12/17 12:28:11 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
-26/12/17 12:28:11 INFO Utils: Successfully started service 'SparkUI' on port 4040.
-26/12/17 12:28:12 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
-26/12/17 12:28:12 INFO ResourceProfile: Limiting resource is cpu
-26/12/17 12:28:12 INFO ResourceProfileManager: Added ResourceProfile id: 0
-26/12/17 12:28:12 INFO SecurityManager: Changing view acls to: spark
-26/12/17 12:28:12 INFO SecurityManager: Changing modify acls to: spark
-26/12/17 12:28:12 INFO SecurityManager: Changing view acls groups to: spark
-26/12/17 12:28:12 INFO SecurityManager: Changing modify acls groups to: spark
-26/12/17 12:28:12 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
-26/12/17 12:28:12 INFO Executor: Starting executor ID driver on host 8c248ef6b469
-26/12/17 12:28:12 INFO Executor: OS info Linux, 6.18.33.2-microsoft-standard-WSL2, amd64
-26/12/17 12:28:12 INFO Executor: Java version 17.0.19+10
-26/12/17 12:28:12 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
-26/12/17 12:28:12 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@712434e1 for default.
-26/12/17 12:28:12 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 46587.
-26/12/17 12:28:12 INFO NettyBlockTransferService: Server created on 8c248ef6b469:46587
-26/12/17 12:28:12 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
-26/12/17 12:28:12 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 8c248ef6b469, 46587, None)
-26/12/17 12:28:12 INFO BlockManagerMasterEndpoint: Registering block manager 8c248ef6b469:46587 with 1048.8 MiB RAM, BlockManagerId(driver, 8c248ef6b469, 46587, None)
-26/12/17 12:28:12 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 8c248ef6b469, 46587, None)
-26/12/17 12:28:12 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 8c248ef6b469, 46587, None)
-2026-12-17 12:28:26,144 INFO py4j.java_gateway Callback Server Starting
-2026-12-17 12:28:26,145 INFO py4j.java_gateway Socket listening on ('127.0.0.1', 46049)
-26/12/17 12:28:26 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
-2026-12-17 12:28:26,874 INFO stream_events started query_id=356b265b-5dae-4391-9850-ffde0b4c6797 checkpoint=/opt/kloudkart/checkpoints/loadtest source=loadtest
-2026-12-17 12:28:41,655 INFO py4j.clientserver Python Server ready to receive messages
-2026-12-17 12:28:41,656 INFO py4j.clientserver Received command c on object id p0
-2026-12-17 12:28:51,153 INFO stream_events batch {"batch_id": 0, "lines": 356, "collect_s": 9.373, "total_s": 9.487, "skipped": false, "files": 2, "data_rows": 354, "inserted": 353, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-17T12:28:51.135949+00:00"}
-26/12/17 12:28:51 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 16686 milliseconds
-2026-12-17 12:28:53,066 INFO py4j.clientserver Received command c on object id p0
-2026-12-17 12:28:54,654 INFO stream_events batch {"batch_id": 1, "lines": 1229, "collect_s": 1.502, "total_s": 1.585, "skipped": false, "files": 6, "data_rows": 1224, "inserted": 1205, "duplicates": 3, "conflicts": 3, "quarantined": 13, "committed_at": "2026-12-17T12:28:54.623149+00:00"}
-2026-12-17 12:28:55,865 INFO py4j.clientserver Received command c on object id p0
-2026-12-17 12:28:56,269 INFO stream_events batch {"batch_id": 2, "lines": 262, "collect_s": 0.369, "total_s": 0.402, "skipped": false, "files": 1, "data_rows": 261, "inserted": 257, "duplicates": 0, "conflicts": 0, "quarantined": 4, "committed_at": "2026-12-17T12:28:56.256399+00:00"}
-2026-12-17 12:29:00,644 INFO py4j.clientserver Received command c on object id p0
-2026-12-17 12:29:01,065 INFO stream_events batch {"batch_id": 3, "lines": 161, "collect_s": 0.392, "total_s": 0.419, "skipped": false, "files": 1, "data_rows": 160, "inserted": 158, "duplicates": 0, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-17T12:29:01.058850+00:00"}
-2026-12-17 12:29:05,383 INFO py4j.clientserver Received command c on object id p0
-2026-12-17 12:29:05,735 INFO stream_events batch {"batch_id": 4, "lines": 408, "collect_s": 0.276, "total_s": 0.349, "skipped": false, "files": 2, "data_rows": 406, "inserted": 399, "duplicates": 0, "conflicts": 0, "quarantined": 7, "committed_at": "2026-12-17T12:29:05.689105+00:00"}
-2026-12-17 12:29:10,444 INFO py4j.clientserver Received command c on object id p0
-2026-12-17 12:29:11,067 INFO stream_events batch {"batch_id": 5, "lines": 473, "collect_s": 0.514, "total_s": 0.618, "skipped": false, "files": 2, "data_rows": 471, "inserted": 464, "duplicates": 2, "conflicts": 0, "quarantined": 5, "committed_at": "2026-12-17T12:29:11.054261+00:00"}
-2026-12-17 12:29:15,472 INFO py4j.clientserver Received command c on object id p0
-2026-12-17 12:29:15,774 INFO stream_events batch {"batch_id": 6, "lines": 203, "collect_s": 0.261, "total_s": 0.3, "skipped": false, "files": 1, "data_rows": 202, "inserted": 199, "duplicates": 0, "conflicts": 0, "quarantined": 3, "committed_at": "2026-12-17T12:29:15.763842+00:00"}
-2026-12-17 12:29:20,577 INFO py4j.clientserver Received command c on object id p0
-2026-12-17 12:29:20,990 INFO stream_events batch {"batch_id": 7, "lines": 389, "collect_s": 0.359, "total_s": 0.413, "skipped": false, "files": 2, "data_rows": 387, "inserted": 376, "duplicates": 1, "conflicts": 0, "quarantined": 10, "committed_at": "2026-12-17T12:29:20.976152+00:00"}
-2026-12-17 12:29:25,292 INFO py4j.clientserver Received command c on object id p0
-2026-12-17 12:29:25,893 INFO stream_events batch {"batch_id": 8, "lines": 282, "collect_s": 0.54, "total_s": 0.598, "skipped": false, "files": 2, "data_rows": 280, "inserted": 270, "duplicates": 4, "conflicts": 0, "quarantined": 6, "committed_at": "2026-12-17T12:29:25.880836+00:00"}
-2026-12-17 12:29:30,539 INFO py4j.clientserver Received command c on object id p0
-2026-12-17 12:29:31,343 INFO stream_events batch {"batch_id": 9, "lines": 225, "collect_s": 0.601, "total_s": 0.801, "skipped": false, "files": 1, "data_rows": 224, "inserted": 217, "duplicates": 0, "conflicts": 3, "quarantined": 4, "committed_at": "2026-12-17T12:29:31.298211+00:00"}
-2026-12-17 12:29:35,365 INFO py4j.clientserver Received command c on object id p0
-2026-12-17 12:29:35,798 INFO stream_events batch {"batch_id": 10, "lines": 365, "collect_s": 0.388, "total_s": 0.431, "skipped": false, "files": 2, "data_rows": 363, "inserted": 356, "duplicates": 4, "conflicts": 0, "quarantined": 3, "committed_at": "2026-12-17T12:29:35.786164+00:00"}
-2026-12-17 12:29:40,739 INFO py4j.clientserver Received command c on object id p0
-2026-12-17 12:29:41,282 INFO stream_events batch {"batch_id": 11, "lines": 361, "collect_s": 0.421, "total_s": 0.541, "skipped": false, "files": 2, "data_rows": 359, "inserted": 352, "duplicates": 3, "conflicts": 0, "quarantined": 4, "committed_at": "2026-12-17T12:29:41.272991+00:00"}
-2026-12-17 12:29:46,043 INFO py4j.clientserver Received command c on object id p0
-2026-12-17 12:29:46,756 INFO stream_events batch {"batch_id": 12, "lines": 230, "collect_s": 0.52, "total_s": 0.619, "skipped": false, "files": 1, "data_rows": 229, "inserted": 224, "duplicates": 0, "conflicts": 3, "quarantined": 2, "committed_at": "2026-12-17T12:29:46.746272+00:00"}
-2026-12-17 12:29:50,442 INFO py4j.clientserver Received command c on object id p0
-2026-12-17 12:29:51,238 INFO stream_events batch {"batch_id": 13, "lines": 470, "collect_s": 0.703, "total_s": 0.791, "skipped": false, "files": 2, "data_rows": 469, "inserted": 465, "duplicates": 0, "conflicts": 0, "quarantined": 4, "committed_at": "2026-12-17T12:29:51.209174+00:00"}
-2026-12-17 12:29:55,446 INFO py4j.clientserver Received command c on object id p0
-2026-12-17 12:29:55,939 INFO stream_events batch {"batch_id": 14, "lines": 326, "collect_s": 0.408, "total_s": 0.49, "skipped": false, "files": 2, "data_rows": 324, "inserted": 317, "duplicates": 0, "conflicts": 4, "quarantined": 3, "committed_at": "2026-12-17T12:29:55.909545+00:00"}
-2026-12-17 12:30:00,581 INFO py4j.clientserver Received command c on object id p0
-2026-12-17 12:30:00,894 INFO stream_events batch {"batch_id": 15, "lines": 135, "collect_s": 0.223, "total_s": 0.26, "skipped": false, "files": 1, "data_rows": 134, "inserted": 133, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-17T12:30:00.882023+00:00"}
-2026-12-17 12:30:05,447 INFO py4j.clientserver Received command c on object id p0
-2026-12-17 12:30:06,058 INFO stream_events batch {"batch_id": 16, "lines": 432, "collect_s": 0.504, "total_s": 0.608, "skipped": false, "files": 2, "data_rows": 430, "inserted": 423, "duplicates": 1, "conflicts": 0, "quarantined": 6, "committed_at": "2026-12-17T12:30:06.048358+00:00"}
-2026-12-17 12:30:11,172 INFO py4j.clientserver Received command c on object id p0
-2026-12-17 12:30:11,676 INFO stream_events batch {"batch_id": 17, "lines": 330, "collect_s": 0.419, "total_s": 0.49, "skipped": false, "files": 2, "data_rows": 328, "inserted": 325, "duplicates": 0, "conflicts": 0, "quarantined": 3, "committed_at": "2026-12-17T12:30:11.667564+00:00"}
-2026-12-17 12:30:15,935 INFO py4j.clientserver Received command c on object id p0
-2026-12-17 12:30:16,196 INFO stream_events batch {"batch_id": 18, "lines": 112, "collect_s": 0.24, "total_s": 0.259, "skipped": false, "files": 1, "data_rows": 111, "inserted": 111, "duplicates": 0, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-17T12:30:16.191931+00:00"}
-2026-12-17 12:30:20,678 INFO py4j.clientserver Received command c on object id p0
-2026-12-17 12:30:21,249 INFO stream_events batch {"batch_id": 19, "lines": 291, "collect_s": 0.441, "total_s": 0.563, "skipped": false, "files": 2, "data_rows": 289, "inserted": 286, "duplicates": 1, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-17T12:30:21.227385+00:00"}
-2026-12-17 12:30:25,684 INFO py4j.clientserver Received command c on object id p0
-2026-12-17 12:30:26,433 INFO stream_events batch {"batch_id": 20, "lines": 383, "collect_s": 0.471, "total_s": 0.741, "skipped": false, "files": 2, "data_rows": 381, "inserted": 371, "duplicates": 6, "conflicts": 2, "quarantined": 2, "committed_at": "2026-12-17T12:30:26.395140+00:00"}
-2026-12-17 12:30:30,283 INFO py4j.clientserver Received command c on object id p0
-2026-12-17 12:30:30,448 INFO stream_events batch {"batch_id": 21, "lines": 169, "collect_s": 0.075, "total_s": 0.163, "skipped": false, "files": 1, "data_rows": 168, "inserted": 167, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-17T12:30:30.432401+00:00"}
-2026-12-17 12:30:35,250 INFO py4j.clientserver Received command c on object id p0
-2026-12-17 12:30:35,393 INFO stream_events batch {"batch_id": 22, "lines": 423, "collect_s": 0.103, "total_s": 0.141, "skipped": false, "files": 2, "data_rows": 421, "inserted": 418, "duplicates": 1, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-17T12:30:35.386026+00:00"}
-2026-12-17 12:30:40,294 INFO py4j.clientserver Received command c on object id p0
-2026-12-17 12:30:40,783 INFO stream_events batch {"batch_id": 23, "lines": 275, "collect_s": 0.389, "total_s": 0.487, "skipped": false, "files": 1, "data_rows": 274, "inserted": 271, "duplicates": 0, "conflicts": 0, "quarantined": 3, "committed_at": "2026-12-17T12:30:40.772868+00:00"}
-2026-12-17 12:30:45,242 INFO py4j.clientserver Received command c on object id p0
-2026-12-17 12:30:45,400 INFO stream_events batch {"batch_id": 24, "lines": 417, "collect_s": 0.122, "total_s": 0.157, "skipped": false, "files": 2, "data_rows": 415, "inserted": 411, "duplicates": 0, "conflicts": 1, "quarantined": 3, "committed_at": "2026-12-17T12:30:45.393500+00:00"}
-2026-12-17 12:30:50,464 INFO py4j.clientserver Received command c on object id p0
-2026-12-17 12:30:51,188 INFO stream_events batch {"batch_id": 25, "lines": 446, "collect_s": 0.52, "total_s": 0.721, "skipped": false, "files": 2, "data_rows": 444, "inserted": 437, "duplicates": 4, "conflicts": 1, "quarantined": 2, "committed_at": "2026-12-17T12:30:51.116559+00:00"}
-2026-12-17 12:30:55,934 INFO py4j.clientserver Received command c on object id p0
-2026-12-17 12:30:56,300 INFO stream_events batch {"batch_id": 26, "lines": 141, "collect_s": 0.279, "total_s": 0.363, "skipped": false, "files": 1, "data_rows": 140, "inserted": 138, "duplicates": 0, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-17T12:30:56.285696+00:00"}
-2026-12-17 12:31:00,527 INFO py4j.clientserver Received command c on object id p0
-2026-12-17 12:31:01,054 INFO stream_events batch {"batch_id": 27, "lines": 361, "collect_s": 0.424, "total_s": 0.525, "skipped": false, "files": 2, "data_rows": 359, "inserted": 354, "duplicates": 0, "conflicts": 0, "quarantined": 5, "committed_at": "2026-12-17T12:31:01.034544+00:00"}
-2026-12-17 12:31:05,899 INFO py4j.clientserver Received command c on object id p0
-2026-12-17 12:31:06,637 INFO stream_events batch {"batch_id": 28, "lines": 418, "collect_s": 0.449, "total_s": 0.735, "skipped": false, "files": 2, "data_rows": 416, "inserted": 408, "duplicates": 0, "conflicts": 0, "quarantined": 8, "committed_at": "2026-12-17T12:31:06.576036+00:00"}
-2026-12-17 12:31:11,071 INFO py4j.clientserver Received command c on object id p0
-2026-12-17 12:31:11,624 INFO stream_events batch {"batch_id": 29, "lines": 214, "collect_s": 0.414, "total_s": 0.551, "skipped": false, "files": 1, "data_rows": 213, "inserted": 212, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-17T12:31:11.563498+00:00"}
-2026-12-17 12:31:15,748 INFO py4j.clientserver Received command c on object id p0
-2026-12-17 12:31:16,347 INFO stream_events batch {"batch_id": 30, "lines": 360, "collect_s": 0.431, "total_s": 0.596, "skipped": false, "files": 2, "data_rows": 358, "inserted": 357, "duplicates": 1, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-17T12:31:16.318678+00:00"}
-2026-12-17 12:31:20,456 INFO py4j.clientserver Received command c on object id p0
-2026-12-17 12:31:21,030 INFO stream_events batch {"batch_id": 31, "lines": 377, "collect_s": 0.386, "total_s": 0.573, "skipped": false, "files": 2, "data_rows": 375, "inserted": 371, "duplicates": 0, "conflicts": 2, "quarantined": 2, "committed_at": "2026-12-17T12:31:20.970453+00:00"}
-2026-12-17 12:31:25,624 INFO py4j.clientserver Received command c on object id p0
-2026-12-17 12:31:25,814 INFO stream_events batch {"batch_id": 32, "lines": 262, "collect_s": 0.136, "total_s": 0.188, "skipped": false, "files": 1, "data_rows": 261, "inserted": 257, "duplicates": 0, "conflicts": 0, "quarantined": 4, "committed_at": "2026-12-17T12:31:25.804238+00:00"}
-2026-12-17 12:31:30,266 INFO py4j.clientserver Received command c on object id p0
-2026-12-17 12:31:30,481 INFO stream_events batch {"batch_id": 33, "lines": 299, "collect_s": 0.169, "total_s": 0.213, "skipped": false, "files": 2, "data_rows": 297, "inserted": 294, "duplicates": 0, "conflicts": 0, "quarantined": 3, "committed_at": "2026-12-17T12:31:30.474681+00:00"}
-2026-12-17 12:31:36,770 INFO stream_events STOP file found, stopping outside a write
-26/12/17 12:31:36 WARN DAGScheduler: Failed to cancel job group 4b7b8b27-576e-4b1a-9bdf-76bd285ad193. Cannot find active jobs for it.
-26/12/17 12:31:36 WARN DAGScheduler: Failed to cancel job group 4b7b8b27-576e-4b1a-9bdf-76bd285ad193. Cannot find active jobs for it.
-2026-12-17 12:31:36,797 INFO py4j.clientserver Closing down clientserver connection
+26/12/20 17:45:26 INFO SparkContext: Running Spark version 4.1.3
+26/12/20 17:45:26 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/20 17:45:26 INFO SparkContext: Java version 17.0.19+10
+26/12/20 17:45:26 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/20 17:45:26 INFO ResourceUtils: ==============================================================
+26/12/20 17:45:26 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/20 17:45:26 INFO ResourceUtils: ==============================================================
+26/12/20 17:45:26 INFO SparkContext: Submitted application: kloudkart-live-events
+26/12/20 17:45:26 INFO SecurityManager: Changing view acls to: spark
+26/12/20 17:45:26 INFO SecurityManager: Changing modify acls to: spark
+26/12/20 17:45:26 INFO SecurityManager: Changing view acls groups to: spark
+26/12/20 17:45:26 INFO SecurityManager: Changing modify acls groups to: spark
+26/12/20 17:45:26 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/20 17:45:26 INFO Utils: Successfully started service 'sparkDriver' on port 36655.
+26/12/20 17:45:26 INFO SparkEnv: Registering MapOutputTracker
+26/12/20 17:45:26 INFO SparkEnv: Registering BlockManagerMaster
+26/12/20 17:45:26 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/20 17:45:26 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/20 17:45:27 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/20 17:45:27 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-1dac173c-e6da-45bc-83a8-d412bc5bd644
+26/12/20 17:45:27 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/20 17:45:27 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/20 17:45:27 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/20 17:45:27 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/20 17:45:27 INFO ResourceProfile: Limiting resource is cpu
+26/12/20 17:45:27 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/20 17:45:27 INFO SecurityManager: Changing view acls to: spark
+26/12/20 17:45:27 INFO SecurityManager: Changing modify acls to: spark
+26/12/20 17:45:27 INFO SecurityManager: Changing view acls groups to: spark
+26/12/20 17:45:27 INFO SecurityManager: Changing modify acls groups to: spark
+26/12/20 17:45:27 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/20 17:45:27 INFO Executor: Starting executor ID driver on host aafccbfd8246
+26/12/20 17:45:27 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/20 17:45:27 INFO Executor: Java version 17.0.19+10
+26/12/20 17:45:27 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/20 17:45:27 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@3e4b5960 for default.
+26/12/20 17:45:27 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 41047.
+26/12/20 17:45:27 INFO NettyBlockTransferService: Server created on aafccbfd8246:41047
+26/12/20 17:45:27 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/20 17:45:27 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, aafccbfd8246, 41047, None)
+26/12/20 17:45:27 INFO BlockManagerMasterEndpoint: Registering block manager aafccbfd8246:41047 with 1048.8 MiB RAM, BlockManagerId(driver, aafccbfd8246, 41047, None)
+26/12/20 17:45:27 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, aafccbfd8246, 41047, None)
+26/12/20 17:45:27 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, aafccbfd8246, 41047, None)
+2026-12-20 17:45:34,417 INFO py4j.java_gateway Callback Server Starting
+2026-12-20 17:45:34,417 INFO py4j.java_gateway Socket listening on ('127.0.0.1', 41489)
+26/12/20 17:45:34 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+2026-12-20 17:45:34,713 INFO stream_events started query_id=da519b1c-73f8-458d-a7a8-308f3b2f353b checkpoint=/opt/kloudkart/checkpoints/loadtest source=loadtest
+2026-12-20 17:45:42,420 INFO py4j.clientserver Python Server ready to receive messages
+2026-12-20 17:45:42,420 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 17:45:45,903 INFO stream_events batch {"batch_id": 0, "lines": 356, "collect_s": 3.432, "total_s": 3.479, "skipped": false, "files": 2, "data_rows": 354, "inserted": 353, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T17:45:45.890101+00:00"}
+26/12/20 17:45:46 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 6107 milliseconds
+2026-12-20 17:45:46,669 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 17:45:47,199 INFO stream_events batch {"batch_id": 1, "lines": 391, "collect_s": 0.487, "total_s": 0.527, "skipped": false, "files": 2, "data_rows": 389, "inserted": 387, "duplicates": 0, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T17:45:47.188210+00:00"}
+2026-12-20 17:45:50,365 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 17:45:50,550 INFO stream_events batch {"batch_id": 2, "lines": 247, "collect_s": 0.132, "total_s": 0.184, "skipped": false, "files": 1, "data_rows": 246, "inserted": 242, "duplicates": 0, "conflicts": 0, "quarantined": 4, "committed_at": "2026-12-20T17:45:50.510332+00:00"}
+2026-12-20 17:45:55,492 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 17:45:55,918 INFO stream_events batch {"batch_id": 3, "lines": 375, "collect_s": 0.386, "total_s": 0.424, "skipped": false, "files": 2, "data_rows": 374, "inserted": 363, "duplicates": 3, "conflicts": 3, "quarantined": 5, "committed_at": "2026-12-20T17:45:55.905172+00:00"}
+2026-12-20 17:46:00,265 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 17:46:00,406 INFO stream_events batch {"batch_id": 4, "lines": 216, "collect_s": 0.118, "total_s": 0.139, "skipped": false, "files": 1, "data_rows": 215, "inserted": 213, "duplicates": 0, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T17:46:00.397417+00:00"}
+2026-12-20 17:46:05,385 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 17:46:05,699 INFO stream_events batch {"batch_id": 5, "lines": 423, "collect_s": 0.276, "total_s": 0.313, "skipped": false, "files": 2, "data_rows": 421, "inserted": 415, "duplicates": 0, "conflicts": 0, "quarantined": 6, "committed_at": "2026-12-20T17:46:05.681686+00:00"}
+2026-12-20 17:46:10,282 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 17:46:10,517 INFO stream_events batch {"batch_id": 6, "lines": 408, "collect_s": 0.181, "total_s": 0.234, "skipped": false, "files": 2, "data_rows": 406, "inserted": 399, "duplicates": 0, "conflicts": 0, "quarantined": 7, "committed_at": "2026-12-20T17:46:10.506172+00:00"}
+2026-12-20 17:46:15,384 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 17:46:15,505 INFO stream_events batch {"batch_id": 7, "lines": 234, "collect_s": 0.1, "total_s": 0.119, "skipped": false, "files": 1, "data_rows": 233, "inserted": 230, "duplicates": 0, "conflicts": 0, "quarantined": 3, "committed_at": "2026-12-20T17:46:15.498929+00:00"}
+2026-12-20 17:46:20,216 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 17:46:20,388 INFO stream_events batch {"batch_id": 8, "lines": 442, "collect_s": 0.135, "total_s": 0.171, "skipped": false, "files": 2, "data_rows": 440, "inserted": 433, "duplicates": 2, "conflicts": 0, "quarantined": 5, "committed_at": "2026-12-20T17:46:20.378463+00:00"}
+2026-12-20 17:46:25,335 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 17:46:25,499 INFO stream_events batch {"batch_id": 9, "lines": 389, "collect_s": 0.133, "total_s": 0.16, "skipped": false, "files": 2, "data_rows": 387, "inserted": 376, "duplicates": 1, "conflicts": 0, "quarantined": 10, "committed_at": "2026-12-20T17:46:25.490996+00:00"}
+2026-12-20 17:46:30,264 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 17:46:30,382 INFO stream_events batch {"batch_id": 10, "lines": 157, "collect_s": 0.097, "total_s": 0.116, "skipped": false, "files": 1, "data_rows": 156, "inserted": 153, "duplicates": 0, "conflicts": 0, "quarantined": 3, "committed_at": "2026-12-20T17:46:30.376606+00:00"}
+2026-12-20 17:46:35,352 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 17:46:35,502 INFO stream_events batch {"batch_id": 11, "lines": 350, "collect_s": 0.125, "total_s": 0.148, "skipped": false, "files": 2, "data_rows": 348, "inserted": 334, "duplicates": 4, "conflicts": 3, "quarantined": 7, "committed_at": "2026-12-20T17:46:35.494712+00:00"}
+2026-12-20 17:46:40,188 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 17:46:40,322 INFO stream_events batch {"batch_id": 12, "lines": 365, "collect_s": 0.099, "total_s": 0.132, "skipped": false, "files": 2, "data_rows": 363, "inserted": 356, "duplicates": 4, "conflicts": 0, "quarantined": 3, "committed_at": "2026-12-20T17:46:40.314384+00:00"}
+2026-12-20 17:46:45,298 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 17:46:45,473 INFO stream_events batch {"batch_id": 13, "lines": 168, "collect_s": 0.134, "total_s": 0.171, "skipped": false, "files": 1, "data_rows": 167, "inserted": 165, "duplicates": 0, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T17:46:45.463906+00:00"}
+2026-12-20 17:46:50,169 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 17:46:50,317 INFO stream_events batch {"batch_id": 14, "lines": 423, "collect_s": 0.119, "total_s": 0.146, "skipped": false, "files": 2, "data_rows": 421, "inserted": 411, "duplicates": 3, "conflicts": 3, "quarantined": 4, "committed_at": "2026-12-20T17:46:50.308428+00:00"}
+2026-12-20 17:46:55,241 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 17:46:55,410 INFO stream_events batch {"batch_id": 15, "lines": 246, "collect_s": 0.132, "total_s": 0.164, "skipped": false, "files": 1, "data_rows": 246, "inserted": 245, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T17:46:55.404527+00:00"}
+2026-12-20 17:47:00,194 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 17:47:00,338 INFO stream_events batch {"batch_id": 16, "lines": 361, "collect_s": 0.089, "total_s": 0.142, "skipped": false, "files": 2, "data_rows": 359, "inserted": 352, "duplicates": 0, "conflicts": 3, "quarantined": 4, "committed_at": "2026-12-20T17:47:00.314604+00:00"}
+2026-12-20 17:47:05,254 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 17:47:05,472 INFO stream_events batch {"batch_id": 17, "lines": 324, "collect_s": 0.131, "total_s": 0.215, "skipped": false, "files": 2, "data_rows": 322, "inserted": 318, "duplicates": 0, "conflicts": 1, "quarantined": 3, "committed_at": "2026-12-20T17:47:05.463586+00:00"}
+2026-12-20 17:47:10,211 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 17:47:10,306 INFO stream_events batch {"batch_id": 18, "lines": 242, "collect_s": 0.065, "total_s": 0.093, "skipped": false, "files": 1, "data_rows": 241, "inserted": 237, "duplicates": 0, "conflicts": 0, "quarantined": 4, "committed_at": "2026-12-20T17:47:10.297944+00:00"}
+2026-12-20 17:47:15,199 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 17:47:15,418 INFO stream_events batch {"batch_id": 19, "lines": 310, "collect_s": 0.168, "total_s": 0.217, "skipped": false, "files": 2, "data_rows": 308, "inserted": 303, "duplicates": 1, "conflicts": 0, "quarantined": 4, "committed_at": "2026-12-20T17:47:15.409355+00:00"}
+2026-12-20 17:47:20,203 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 17:47:20,316 INFO stream_events batch {"batch_id": 20, "lines": 322, "collect_s": 0.079, "total_s": 0.112, "skipped": false, "files": 2, "data_rows": 320, "inserted": 319, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T17:47:20.307665+00:00"}
+2026-12-20 17:47:25,433 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 17:47:25,560 INFO stream_events batch {"batch_id": 21, "lines": 184, "collect_s": 0.102, "total_s": 0.123, "skipped": false, "files": 1, "data_rows": 183, "inserted": 181, "duplicates": 1, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T17:47:25.553385+00:00"}
+2026-12-20 17:47:30,160 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 17:47:30,284 INFO stream_events batch {"batch_id": 22, "lines": 277, "collect_s": 0.092, "total_s": 0.123, "skipped": false, "files": 2, "data_rows": 275, "inserted": 269, "duplicates": 3, "conflicts": 2, "quarantined": 1, "committed_at": "2026-12-20T17:47:30.274998+00:00"}
+2026-12-20 17:47:35,170 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 17:47:35,344 INFO stream_events batch {"batch_id": 23, "lines": 382, "collect_s": 0.112, "total_s": 0.173, "skipped": false, "files": 2, "data_rows": 380, "inserted": 374, "duplicates": 3, "conflicts": 0, "quarantined": 3, "committed_at": "2026-12-20T17:47:35.333503+00:00"}
+2026-12-20 17:47:40,159 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 17:47:40,273 INFO stream_events batch {"batch_id": 24, "lines": 208, "collect_s": 0.077, "total_s": 0.113, "skipped": false, "files": 1, "data_rows": 207, "inserted": 205, "duplicates": 1, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T17:47:40.262574+00:00"}
+2026-12-20 17:47:45,175 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 17:47:45,393 INFO stream_events batch {"batch_id": 25, "lines": 490, "collect_s": 0.166, "total_s": 0.216, "skipped": false, "files": 2, "data_rows": 488, "inserted": 484, "duplicates": 0, "conflicts": 0, "quarantined": 4, "committed_at": "2026-12-20T17:47:45.384253+00:00"}
+2026-12-20 17:47:50,169 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 17:47:50,306 INFO stream_events batch {"batch_id": 26, "lines": 417, "collect_s": 0.099, "total_s": 0.136, "skipped": false, "files": 2, "data_rows": 415, "inserted": 411, "duplicates": 0, "conflicts": 1, "quarantined": 3, "committed_at": "2026-12-20T17:47:50.298295+00:00"}
+2026-12-20 17:47:55,187 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 17:47:55,329 INFO stream_events batch {"batch_id": 27, "lines": 234, "collect_s": 0.103, "total_s": 0.14, "skipped": false, "files": 1, "data_rows": 233, "inserted": 228, "duplicates": 4, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T17:47:55.318969+00:00"}
+2026-12-20 17:48:00,179 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 17:48:00,276 INFO stream_events batch {"batch_id": 28, "lines": 353, "collect_s": 0.067, "total_s": 0.095, "skipped": false, "files": 2, "data_rows": 351, "inserted": 347, "duplicates": 0, "conflicts": 1, "quarantined": 3, "committed_at": "2026-12-20T17:48:00.267361+00:00"}
+2026-12-20 17:48:05,168 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 17:48:05,310 INFO stream_events batch {"batch_id": 29, "lines": 361, "collect_s": 0.091, "total_s": 0.14, "skipped": false, "files": 2, "data_rows": 359, "inserted": 354, "duplicates": 0, "conflicts": 0, "quarantined": 5, "committed_at": "2026-12-20T17:48:05.300328+00:00"}
+2026-12-20 17:48:10,178 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 17:48:10,272 INFO stream_events batch {"batch_id": 30, "lines": 262, "collect_s": 0.068, "total_s": 0.092, "skipped": false, "files": 1, "data_rows": 261, "inserted": 258, "duplicates": 0, "conflicts": 0, "quarantined": 3, "committed_at": "2026-12-20T17:48:10.264440+00:00"}
+2026-12-20 17:48:15,181 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 17:48:15,326 INFO stream_events batch {"batch_id": 31, "lines": 370, "collect_s": 0.099, "total_s": 0.143, "skipped": false, "files": 2, "data_rows": 368, "inserted": 362, "duplicates": 0, "conflicts": 0, "quarantined": 6, "committed_at": "2026-12-20T17:48:15.317434+00:00"}
+2026-12-20 17:48:20,172 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 17:48:20,278 INFO stream_events batch {"batch_id": 32, "lines": 360, "collect_s": 0.076, "total_s": 0.104, "skipped": false, "files": 2, "data_rows": 358, "inserted": 357, "duplicates": 1, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T17:48:20.270425+00:00"}
+2026-12-20 17:48:25,155 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 17:48:25,256 INFO stream_events batch {"batch_id": 33, "lines": 184, "collect_s": 0.068, "total_s": 0.099, "skipped": false, "files": 1, "data_rows": 183, "inserted": 180, "duplicates": 0, "conflicts": 2, "quarantined": 1, "committed_at": "2026-12-20T17:48:25.247290+00:00"}
+2026-12-20 17:48:30,184 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 17:48:30,285 INFO stream_events batch {"batch_id": 34, "lines": 455, "collect_s": 0.065, "total_s": 0.099, "skipped": false, "files": 2, "data_rows": 453, "inserted": 448, "duplicates": 0, "conflicts": 0, "quarantined": 5, "committed_at": "2026-12-20T17:48:30.275977+00:00"}
+2026-12-20 17:48:35,177 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 17:48:35,301 INFO stream_events batch {"batch_id": 35, "lines": 299, "collect_s": 0.076, "total_s": 0.123, "skipped": false, "files": 2, "data_rows": 297, "inserted": 294, "duplicates": 0, "conflicts": 0, "quarantined": 3, "committed_at": "2026-12-20T17:48:35.291460+00:00"}
+2026-12-20 17:48:40,146 INFO stream_events STOP file found, stopping outside a write
+26/12/20 17:48:40 WARN DAGScheduler: Failed to cancel job group 517748f9-459c-4404-ab49-72ade5570bfe. Cannot find active jobs for it.
+26/12/20 17:48:40 WARN DAGScheduler: Failed to cancel job group 517748f9-459c-4404-ab49-72ade5570bfe. Cannot find active jobs for it.
+2026-12-20 17:48:40,159 INFO py4j.clientserver Closing down clientserver connection
