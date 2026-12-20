@@ -199,8 +199,9 @@ def measure(conn, args) -> dict[str, dict]:
             if w_carts >= args.min_cart_adds:
                 break
         # A function defined inside another function (a "nested" function).
-        # It can see `cat` and `stalls` from the code around it.
-        def stalled(m):
+        # It can see `stalls` from the code around it; `cat=cat` freezes this loop pass's
+        # category into the function so it can never pick up a later pass's value.
+        def stalled(m, cat=cat):
             """Say whether minute `m` fell inside a stall of this category.
 
             Input: m, a minute (date and time). Output: True or False.
