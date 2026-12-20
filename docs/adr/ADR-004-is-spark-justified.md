@@ -1,6 +1,6 @@
 # ADR-004: Is Spark justified at this volume?
 
-* Status: accepted. Verdict: Spark is not justified on volume. Owner's decision (2026-12-17): **keep Spark** in production; the simple loader stays built and proven as the fallback
+* Status: accepted. Verdict: Spark is not justified on volume. Owner's decision (2026-12-20): **keep Spark** in production; the simple loader stays built and proven as the fallback
 * Date: 2026-12-20
 * Related: latency_report.md, `results/loadtest/` (steps.jsonl, spark_batch_breakdown.txt, reconcile_poll_flash.txt), `jobs/stream_events.py`, `jobs/poll_loader.py`, `loadtest\run_ladder.ps1`
 
@@ -109,7 +109,7 @@ at every rate measured; more moving parts for whoever is on call.
 ## Consequences
 
 * The Spark job stays delivered and working (it meets the bar with 75 times headroom), and is the documented default in `run_all.ps1` and the runbook because the brief asks for it.
-* The verdict was put to the owner, who chose to **keep Spark** (2026-12-17). It meets the bar with 75 times headroom, and the reasons in "What Spark buys" (the queue swap, one engine for batch and streaming) outweigh the running cost at this size. The simple loader stays as a tested fallback: switching is one command each way (`.\kk.ps1 stop` then `.\kk.ps1 poll-start`), the tables do not change, and both read the same folder.
+* The verdict was put to the owner, who chose to **keep Spark** (2026-12-20). It meets the bar with 75 times headroom, and the reasons in "What Spark buys" (the queue swap, one engine for batch and streaming) outweigh the running cost at this size. The simple loader stays as a tested fallback: switching is one command each way (`.\kk.ps1 stop` then `.\kk.ps1 poll-start`), the tables do not change, and both read the same folder.
 * Two parsers now exist (Spark's in `kk_parse.py`, Python's in `kk_rules.py`). Keeping both in step is enforced by reconcile, which fails if they disagree. If Spark is retired, `kk_parse.py` goes with it.
 
 ## Cost if wrong

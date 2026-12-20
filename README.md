@@ -71,14 +71,14 @@ tested on Windows; the containers provide the pipeline's runtime dependencies.
 
 Settings are environment variables: `$env:DB_NAME`, `$env:SOURCE_DIR` (default `live`), `$env:CHECKPOINT` (default `live_events`), `$env:COHORT` (default `cohort_1`). Clear one with `Remove-Item Env:DB_NAME`.
 
-The raw logs in `results/` were produced with the earlier bash version of these scripts (`kk.sh`, `run_all.sh`), replaced on 17 December by the PowerShell scripts with the same commands.
+The logs from the 19 and 20 December runs and drills in `results/` (`run_all`, `drill1_rehearsal`, `drill2_rehearsal`, `cart_stall`) were produced with these PowerShell scripts. The older `results/baseline` and `results/loadtest` folders were produced with the earlier bash version (`kk.sh`, `run_all.sh`), which the PowerShell scripts replaced with the same commands.
 
 ## Other commands that produced the results
 
 ```powershell
 .\loadtest\run_ladder.ps1            # load test, both loaders (results/loadtest/); needs Python
 .\loadtest\run_ladder.ps1 -SkipDone  # resume an interrupted ladder
-python jobs\cart_stall_sizing.py 0.2148 48.95  # alert sizing (results/cart_stall/sizing.txt)
+python jobs\cart_stall_sizing.py 0.2172 50.1  # alert sizing (results/cart_stall/sizing.txt)
 .\kk.ps1 sql-file sql\90_diagnosis_queries.sql
 .\kk.ps1 sql-file sql\92_impact_if_uncaught.sql
 .\kk.ps1 sql-file sql\91_latency_summary.sql -v "from='2026-12-19 21:56:00+00'" -v "to='2026-12-19 22:19:00+00'"

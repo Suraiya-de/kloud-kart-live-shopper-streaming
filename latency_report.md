@@ -198,11 +198,13 @@ Including the first 60 s, Spark's worst file in a step was 25.0 s (normal),
 plan the query and run its first batch; files that land meanwhile wait.
 So **a restart of the Spark job can briefly exceed 30 s**, even at normal
 volume when a backlog has built up. The freshness alert needs two checks over
-30 s ten seconds apart before it mails, and that is not always enough: in the
-cart-stall demo (run 2) a cold start at 13:30:37 put files 41 s behind and the
-alert mailed at 13:31:35, clearing 70 s later
-(`results/cart_stall/mailpit_inbox_demos.txt`). Expect one short page per cold
-start with files waiting; runbook section 2 says to warn the channel first. The poll loader's worst first-minute file
+30 s ten seconds apart before it mails. In the Drill 1 rehearsal (section 1) the
+files that landed during the outage and restart were up to 81.9 s late; the alert
+mailed 28 s after the kill and cleared 2.0 minutes after the restart
+(`results/drill1_rehearsal/mailpit_inbox.txt`). In the two full runs the slowest file
+after the first minute was 6.6 s and 5.5 s, and in the two cart-stall runs the
+freshness alert did not fire. Expect one short
+page per cold start with files waiting; runbook section 2 says to warn the channel first. The poll loader's worst first-minute file
 was 4.3 s at the normal feed.
 
 ## Did 30 seconds hold?
@@ -220,6 +222,6 @@ was 4.3 s at the normal feed.
 ## What I couldn't verify
 
 * **PostgreSQL's own CPU and memory** were not measured: only the Spark container was sampled. The database does the duplicate check and scoreboard work for both loaders, so it is part of the cost at high rates.
-* **A full day of files** was not run. Listing cost at one day's file count was measured on its own (147 ms on a volume) and archiving keeps the folder small, but latency after 24 hours of continuous running is not measured.
+* **A full day of files** was not run. Listing cost at one day's file count was measured on its own (75 ms on a volume) and archiving keeps the folder small, but latency after 24 hours of continuous running is not measured.
 * **Other hardware.** Every number is from this one laptop. A server with faster disks and more cores will differ, in both directions for Spark (more cores help it; the start-up cost stays).
 * **Each step lasted 3 minutes.** Slow drift over hours (memory, checkpoint growth) is not measured beyond the 20-minute full run (section 1b).
