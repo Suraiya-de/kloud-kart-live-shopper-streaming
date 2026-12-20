@@ -138,6 +138,8 @@ $HELP = [ordered]@{
     'db-init'            = 'create or update every table and view (creates DB_NAME first if needed)'
     'start'              = 'start the streaming job in the background'
     'stop'               = 'stop the job between batches (waits up to 60 s, then kills)'
+    'naive-start'        = 'comparison only: start the naive baseline job (jobs/baseline_naive.py)'
+    'naive-stop'         = 'stop the naive baseline job'
     'kill'               = 'kill the job immediately (what Drill 1 does)'
     'status'             = 'is it running, when did it last commit, how fresh is it'
     'log'                = 'follow the job log (Ctrl+C to leave; the job keeps running)'
@@ -206,6 +208,15 @@ switch ($cmd) {
             "--trigger-seconds '$TRIGGER_SECONDS' $($rest -join ' ') >> '$LOGS/$CHECKPOINT.log' 2>&1")
         Write-Host 'started; .\kk.ps1 log to follow it'
     }
+    # naive-start / naive-stop: the baseline comparison job (loadtest\run_baseline.ps1).
+    # It reads the same folder and checkpoint settings as the real job and logs to baseline_naive.log.
+    'naive-start' {
+        Invoke-Spark mkdir -p "$LANDING/$SOURCE_DIR" $LOGS
+        Start-InSpark ("spark-submit --master 'local[2]' --conf spark.ui.showConsoleProgress=false " +
+            "/opt/kloudkart/jobs/baseline_naive.py '$LANDING/$SOURCE_DIR' '$CKPT/$CHECKPOINT' > '$LOGS/baseline_naive.log' 2>&1")
+        Write-Host 'naive job started'
+    }
+    'naive-stop' { Invoke-Spark pkill -f 'baseline_naive.py'; Write-Host 'naive job stopped' }
     # stop: ask the job to stop politely, between batches (no half-written data).
     'stop' {
         if (-not (Test-Job)) { Write-Host 'not running'; exit 0 }
