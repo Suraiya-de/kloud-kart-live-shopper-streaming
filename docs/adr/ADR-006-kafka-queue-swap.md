@@ -2,7 +2,7 @@
 
 * Status: partially implemented; end-to-end queue run not verified
 * Date: 2026-12-20
-* Related: `BRIEF.md` (queue stretch), `docker-compose.yml`, `event_generator.py`,
+* Related: the lab brief (queue stretch), `docker-compose.yml`, `event_generator.py`,
   `jobs/stream_events.py`, ADR-001, ADR-002, ADR-004
 
 ## Context
