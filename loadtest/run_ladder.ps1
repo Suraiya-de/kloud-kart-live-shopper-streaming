@@ -23,13 +23,9 @@
 #   .\loadtest\run_ladder.ps1 -Loader spark
 #   .\loadtest\run_ladder.ps1 -SkipDone       # resume: skip steps already in steps.jsonl
 
-# Options: -Loader picks which loader(s) to test. [ValidateSet(...)] rejects
-# any value other than the three listed. [switch]$SkipDone is an on/off flag.
 param([ValidateSet('both', 'spark', 'poll')][string]$Loader = 'both', [switch]$SkipDone)
-# Continue = show errors but keep going to the next step.
-$ErrorActionPreference = 'Continue'
-# Go to the repo root: $PSScriptRoot is this script's folder (loadtest\) and
-# Split-Path -Parent gives the folder above it.
+# Stop: a failed step aborts the whole ladder instead of being recorded as a normal result.
+$ErrorActionPreference = 'Stop'
 Set-Location (Split-Path $PSScriptRoot -Parent)
 # Length of every step, in minutes.
 $Minutes = 3
