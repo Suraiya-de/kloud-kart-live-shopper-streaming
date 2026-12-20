@@ -13,8 +13,9 @@ the opposite guarantee in the database: every row exactly once, raw events and
 scoreboard alike, after a crash in the middle of a write (Drill 1).
 
 The naive design (Spark's JDBC writer appending each batch) was run as the
-baseline: with the afternoon re-upload it stored 7,005 rows for 4,678 distinct
-events, 2,327 extra copies (`results/baseline/naive_counts.txt`). A crash
+baseline (`loadtest\run_baseline.ps1`, 20 December 2026): with a re-upload of 30
+files it stored 7,005 rows for 4,678 distinct events, 2,327 extra copies
+(`results/baseline/naive_counts.txt`). A crash
 between the write and the checkpoint would add another copy of the batch on
 top.
 

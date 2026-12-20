@@ -71,13 +71,14 @@ tested on Windows; the containers provide the pipeline's runtime dependencies.
 
 Settings are environment variables: `$env:DB_NAME`, `$env:SOURCE_DIR` (default `live`), `$env:CHECKPOINT` (default `live_events`), `$env:COHORT` (default `cohort_1`). Clear one with `Remove-Item Env:DB_NAME`.
 
-The logs from the 19 and 20 December runs and drills in `results/` (`run_all`, `drill1_rehearsal`, `drill2_rehearsal`, `cart_stall`) were produced with these PowerShell scripts. The older `results/baseline` and `results/loadtest` folders were produced with the earlier bash version (`kk.sh`, `run_all.sh`), which the PowerShell scripts replaced with the same commands.
+Every folder in `results/` (`run_all`, `drill1_rehearsal`, `drill2_rehearsal`, `cart_stall`, `loadtest`, `baseline`) was produced on 19 and 20 December 2026 with these PowerShell scripts.
 
 ## Other commands that produced the results
 
 ```powershell
 .\loadtest\run_ladder.ps1            # load test, both loaders (results/loadtest/); needs Python
 .\loadtest\run_ladder.ps1 -SkipDone  # resume an interrupted ladder
+.\loadtest\run_baseline.ps1         # the naive design and a re-upload (results/baseline/); about 6 minutes
 python jobs\cart_stall_sizing.py 0.2172 50.1  # alert sizing (results/cart_stall/sizing.txt)
 .\kk.ps1 sql-file sql\90_diagnosis_queries.sql
 .\kk.ps1 sql-file sql\92_impact_if_uncaught.sql
