@@ -1,1 +1,2 @@
+events|board_purchases|board_fingerprint
 30869|870|91c72cdda0602b975b3f4ff2d7b9b4f2

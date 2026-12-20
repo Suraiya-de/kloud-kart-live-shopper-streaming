@@ -9,7 +9,7 @@ Start with **docs/memo.md** (the client answer), then **docs/architecture.md**.
 
 ## Run everything with one command
 
-Needs Docker Desktop on Windows. All commands are PowerShell.
+Needs Docker Desktop on Windows. All commands are PowerShell. The PowerShell scripts were run only on Windows; on macOS or Linux they would need PowerShell 7 (`pwsh`) and are untested there.
 
 ```powershell
 Copy-Item .env.example .env
@@ -71,7 +71,7 @@ tested on Windows; the containers provide the pipeline's runtime dependencies.
 
 Settings are environment variables: `$env:DB_NAME`, `$env:SOURCE_DIR` (default `live`), `$env:CHECKPOINT` (default `live_events`), `$env:COHORT` (default `cohort_1`). Clear one with `Remove-Item Env:DB_NAME`.
 
-Every folder in `results/` (`run_all`, `drill1_rehearsal`, `drill2_rehearsal`, `cart_stall`, `loadtest`, `baseline`) was produced on 19 and 20 December 2026 with these PowerShell scripts.
+Every folder in `results/` (`run_all`, `drill1_rehearsal`, `drill2_rehearsal`, `cart_stall`, `loadtest`, `baseline`) was produced on 19 and 20 December 2026 with these PowerShell scripts, and so is `results/diagnosis/profile_baseline_folder.json` (written by `run_baseline.ps1`).
 
 ## Other commands that produced the results
 

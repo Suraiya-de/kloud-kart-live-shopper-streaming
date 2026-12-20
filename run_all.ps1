@@ -119,6 +119,7 @@ function Wait-Drain([int]$initialCount, [int]$expectedNewFiles) {
 # md5 shrinks that to a short code). If any scoreboard number changed, the
 # fingerprint would change. It is taken before and after the re-upload to
 # prove that re-sending files changes nothing. ('' inside the text is one quote.)
+$FINGERPRINT_HEADER = 'events|board_purchases|board_fingerprint'
 $FINGERPRINT = 'SELECT (SELECT COUNT(*) FROM live.events) AS events, (SELECT SUM(purchases) FROM live.scoreboard_minute) AS board_purchases, (SELECT md5(string_agg(minute || category || views || cart_adds || purchases || revenue_ghs, '','' ORDER BY minute, category)) FROM live.scoreboard_minute) AS board_fingerprint'
 
 # try { ... } finally { ... }: the finally block ALWAYS runs, even after an
@@ -195,14 +196,14 @@ try {
     Say 're-upload half of the feed'
     $filesBeforeReplay = Get-OnDisk
     $ingestedBeforeReplay = Get-IngestedFileCount
-    Get-Value $FINGERPRINT | Save-Text "$out\before_replay.txt" | Out-Null
+    @($FINGERPRINT_HEADER; Get-Value $FINGERPRINT) | Save-Text "$out\before_replay.txt" | Out-Null
     .\kk.ps1 replay *>&1 | Save-Text "$out\replay.log" | Out-Null
     if ($LASTEXITCODE -ne 0) { throw "Replay generator failed (exit $LASTEXITCODE)" }
     $newReplayFiles = (Get-OnDisk) - $filesBeforeReplay
     if ($newReplayFiles -le 0) { throw 'Replay produced no files' }
     if (-not (Wait-Drain $ingestedBeforeReplay $newReplayFiles)) { throw 'Replay files did not drain before timeout' }
     # Fingerprint again, then reconcile again (same PASS check as before).
-    Get-Value $FINGERPRINT | Save-Text "$out\after_replay.txt" | Out-Null
+    @($FINGERPRINT_HEADER; Get-Value $FINGERPRINT) | Save-Text "$out\after_replay.txt" | Out-Null
     $replayReconcile = .\kk.ps1 reconcile --json "/opt/kloudkart/checkpoints/_logs/reconcile_${SourceDir}_replay.json"
     $replayExitCode = $LASTEXITCODE
     $replayReconcile | Save-Text "$out\reconcile_after_replay.txt" | Out-Null
@@ -212,7 +213,7 @@ try {
     # The key proof: the before and after fingerprints must be identical.
     # If not, the duplicate protection failed, so exit with code 1.
     $before = Get-Content "$out\before_replay.txt"; $after = Get-Content "$out\after_replay.txt"
-    if ("$before" -eq "$after") { Say "re-upload changed nothing: $after" }
+    if ("$before" -eq "$after") { Say "re-upload changed nothing: $($after[-1])" }
     else { Say "re-upload CHANGED the numbers: before $before after $after"; exit 1 }
 
     # Step 8: latency summary (sql\91_latency_summary.sql). '-infinity' and
