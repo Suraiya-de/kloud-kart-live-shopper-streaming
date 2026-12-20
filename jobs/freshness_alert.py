@@ -144,7 +144,7 @@ class Alert:
         ] + ([
             "",
             "Who acts: the data engineer on call for the live pipeline.",
-            "First step: .\kk.ps1 status   (is the job running? when did it last commit?)",
+            r"First step: .\kk.ps1 status   (is the job running? when did it last commit?)",
             f"Then follow {RUNBOOK}.",
             "Until resolved, tell Nana's team the live scoreboard is behind by the figure above.",
         ] if action != "clear" else [

@@ -18,11 +18,10 @@ import sys
 import threading
 import time
 
-from pyspark.sql import DataFrame, SparkSession
-from pyspark.sql import functions as F
-
 import kk_parse
 import kk_sink
+from pyspark.sql import DataFrame, SparkSession
+from pyspark.sql import functions as F
 
 log = logging.getLogger("stream_events")
 

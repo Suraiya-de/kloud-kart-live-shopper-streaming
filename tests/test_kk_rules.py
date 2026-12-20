@@ -11,7 +11,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "jobs"))
 
 import kk_rules
 
-
 UTC = dt.timezone.utc
 LANDED = dt.datetime(2026, 12, 17, 10, 0, 5, tzinfo=UTC)
 EVENT_ID = "e-0000000000001"

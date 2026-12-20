@@ -1,5 +1,5 @@
 -- Landed-to-queryable for one run, per file, for latency_report.md.
--- Usage: .\kk.ps1 sql-file sql\91_latency_summary.sql -v "from='2026-12-17 10:07:00+00'" -v "to='2026-12-17 10:30:00+00'"
+-- Usage: .\kk.ps1 sql-file sql\91_latency_summary.sql -v "from='2026-12-19 21:56:00+00'" -v "to='2026-12-19 22:19:00+00'"
 
 WITH run_files AS (
     SELECT DISTINCT ON (file_name)

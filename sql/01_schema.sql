@@ -1,5 +1,5 @@
 -- Tables written by the streaming job (jobs/stream_events.py) and the plain-Python
--- comparison loader (simple/poll_loader.py). Both write through jobs/kk_sink.py.
+-- comparison loader (jobs/poll_loader.py). Both write through jobs/kk_sink.py.
 -- Idempotent: safe to run on an existing database.
 
 CREATE SCHEMA IF NOT EXISTS live;

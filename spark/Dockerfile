@@ -34,7 +34,7 @@ RUN set -eux; cd /opt/spark/jars; \
 
 # psycopg lets a foreachBatch function run SQL (e.g. INSERT ... ON CONFLICT)
 # that the plain JDBC writer can't express.
-RUN pip install --no-cache-dir "psycopg[binary]==3.3.6"
+RUN pip install --no-cache-dir --default-timeout=120 --retries 10 "psycopg[binary]==3.3.6"
 
 RUN mkdir -p /opt/kloudkart/landing /opt/kloudkart/checkpoints /opt/kloudkart/jobs \
     && chown -R spark:spark /opt/kloudkart

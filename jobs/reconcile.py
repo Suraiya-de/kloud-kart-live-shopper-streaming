@@ -1,4 +1,4 @@
-"""Proves raw events and scoreboard counts against the feed files, row by row.
+r"""Proves raw events and scoreboard counts against the feed files, row by row.
 
 Re-derives, from the files on disk and kk_rules.py alone, what every table
 should hold, then compares with one consistent snapshot of the database. Only
@@ -17,10 +17,9 @@ import os
 import sys
 from decimal import ROUND_HALF_UP, Decimal
 
-import psycopg
-
 import kk_rules
 import kk_sink
+import psycopg
 
 
 def _lag_seconds(landed: dt.datetime, event_time: dt.datetime) -> int:

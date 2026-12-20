@@ -72,7 +72,7 @@ try {
     }
     if (-not $dbReady) { throw 'PostgreSQL did not become ready within 120 seconds' }
     .\kk.ps1 db-init
-    if ($LASTEXITCODE -ne 0) { throw "Database initialization failed (exit $LASTEXITCODE)" }
+    if ($LASTEXITCODE -ne 0) { throw "Database initialisation failed (exit $LASTEXITCODE)" }
 
     if ((Get-OnDisk) -gt 0) {
         if ($Reset) {

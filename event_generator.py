@@ -72,15 +72,14 @@ from __future__ import annotations
 
 import argparse
 import csv
+import datetime as dt
 import io
 import json
-import os
 import random
 import shutil
 import signal
 import sys
 import time
-import datetime as dt
 from pathlib import Path
 
 HEADER = ["event_id", "event_time", "session_id", "customer_id", "product_id",

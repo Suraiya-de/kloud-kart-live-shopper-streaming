@@ -1,8 +1,0 @@
-plain-price rows per product: distinct prices per catalogue product
-  catalogue products with more than one plain price: 0 {}
-pesewas rows: 357; after /100 equal the product's usual price: 353
-cleaned-text rows: 90; equal the product's usual price: 0
-  cleaned-text raw values: Counter({'GHS 240.00': 49, '1,240.00': 41})
-unknown product ids (>=50000): plain prices seen: 89 products
-  rows by (category, event_type): {('Appliances', 'view'): 21, ('Phones and Accessories', 'view'): 21, ('Groceries', 'view'): 13, ('Fashion', 'view'): 25, ('Phones and Accessories', 'cart_add'): 6, ('Groceries', 'purchase'): 1, ('Appliances', 'cart_add'): 1, ('Groceries', 'cart_add'): 6, ('Fashion', 'cart_add'): 1, ('Phones and Accessories', 'purchase'): 1}
-  examples: [(51532, {Decimal('6083.35'): 1}), (53809, {Decimal('1033.50'): 1}), (59660, {Decimal('42.09'): 1}), (55467, {Decimal('5647.11'): 1}), (59204, {Decimal('293.61'): 1})]

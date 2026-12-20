@@ -3,7 +3,7 @@
 Reads the files exactly as they landed, independent of the pipeline, and
 counts every defect class the diagnosis ranks. Output: one JSON document.
 
-    python3 jobs/profile_feed.py --landing data/feed_normal --out results/diagnosis/profile_normal.json
+    python3 jobs/profile_feed.py --landing <folder of feed files> --out results/diagnosis/profile_e2e_run.json
 """
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ import statistics
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import kk_rules  # noqa: E402
+import kk_rules
 
 LATE_BANDS = [(0, 60, "under 1 min"), (60, 1800, "1-30 min"), (1800, 7200, "30 min-2 h"),
               (7200, 10**9, "over 2 h")]

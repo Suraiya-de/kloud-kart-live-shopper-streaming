@@ -28,7 +28,6 @@ import sys
 import time
 
 import psycopg
-
 from freshness_alert import Alert, _now, send
 
 log = logging.getLogger("cart_stall_alert")

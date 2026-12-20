@@ -1,4 +1,4 @@
-"""Moves feed files out of the landing folder once they are loaded and old.
+r"""Moves feed files out of the landing folder once they are loaded and old.
 
 Spark lists the whole landing folder every trigger, and that listing grows
 with the folder: 147 ms for a day of files in a Docker volume, 4.4 s for a

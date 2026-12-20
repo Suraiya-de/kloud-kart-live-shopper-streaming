@@ -21,7 +21,7 @@
 
 services:
   db:
-    image: postgres:16
+    image: postgres:16.15
     container_name: kloudkart_analytics
     environment:
       POSTGRES_DB:       ${POSTGRES_DB:-kloudkart}
