@@ -1,14 +1,14 @@
 {
-  "folder": "landing/baseline",
+  "folder": "/opt/kloudkart/landing/baseline",
   "files": 90,
   "hidden_files_present": [],
-  "first_landed": "2026-12-17 09:45:49.871000+00:00",
-  "last_landed": "2026-12-17 09:49:17.526000+00:00",
-  "span_seconds": 207.7,
+  "first_landed": "2026-12-20 19:45:58.896000+00:00",
+  "last_landed": "2026-12-20 19:49:13.010000+00:00",
+  "span_seconds": 194.1,
   "lines_header": 86,
   "lines_blank": 0,
   "data_rows": 7009,
-  "data_rows_per_second_over_span": 33.75,
+  "data_rows_per_second_over_span": 36.11,
   "rows_per_file": {
     "min": 40,
     "median": 80.5,
@@ -45,34 +45,44 @@
     "same content, other file": 2260
   },
   "exact_dup_rows_within_file": 29,
+  "repeat_rows_same_content_by_type": {
+    "cart_add": 301,
+    "view": 1926,
+    "purchase": 58
+  },
+  "conflict_rows_by_type": {
+    "view": 13,
+    "purchase": 2
+  },
   "conflict_examples": [
     {
       "event_id": "e-d2a624282fcc7",
-      "first_file": "events_000002_20261217T094549.csv",
-      "again_in": "events_000010_20261217T094613.csv"
+      "first_file": "events_000002_20261220T194558.csv",
+      "again_in": "events_000010_20261220T194622.csv"
     },
     {
       "event_id": "e-eec9a5ac151de",
-      "first_file": "events_000006_20261217T094601.csv",
-      "again_in": "events_000014_20261217T094625.csv"
+      "first_file": "events_000006_20261220T194610.csv",
+      "again_in": "events_000014_20261220T194635.csv"
     },
     {
       "event_id": "e-31b3c2c3aff53",
-      "first_file": "events_000005_20261217T094558.csv",
-      "again_in": "events_000014_20261217T094625.csv"
+      "first_file": "events_000005_20261220T194607.csv",
+      "again_in": "events_000014_20261220T194635.csv"
     }
   ],
-  "same_content_under_different_ids": 32,
+  "conflicts_whose_content_equals_another_accepted_event": 15,
+  "same_content_under_different_ids": 34,
   "of_which_involving_a_quarantined_id": 0,
   "flags_on_accepted_and_rejected_rows": {
     "time_epoch_ms": 368,
     "session_missing": 48,
     "time_iso_offset": 913,
     "time_minute_precision": 118,
-    "price_text_cleaned": 17,
+    "price_not_a_number": 37,
+    "price_missing": 56,
     "price_in_pesewas": 82,
     "product_missing": 38,
-    "price_missing": 39,
     "category_respelled": 38,
     "city_trimmed": 5
   },
@@ -127,7 +137,9 @@
     }
   },
   "unparseable_price_text": {
+    "1,240.00": 9,
     "N/A": 7,
+    "GHS 240.00": 8,
     "null": 13,
     "<empty>": 19
   },
@@ -184,16 +196,16 @@
     "59660": 1
   },
   "arrival_lag_bands_first_copies": {
-    "under 1 min": 4449,
-    "1-30 min": 158,
+    "under 1 min": 4450,
+    "1-30 min": 157,
     "over 2 h": 22
   },
   "arrival_lag_seconds": {
     "p50": 14.0,
     "p95": 26.0,
-    "max": 108000.9
+    "max": 108001.0
   },
-  "events_dated_before_their_landing_day": 19,
+  "events_dated_before_their_landing_day": 5,
   "purchases_dated_before_their_landing_day": 0,
   "file_sequence_first_last": [
     2,

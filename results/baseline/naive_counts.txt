@@ -3,6 +3,7 @@
           7005 |               4678 |         2327 |                          0
 (1 row)
 
+
  event_type_lower |  n   
 ------------------+------
  view             | 3959
@@ -15,5 +16,6 @@
  checkout         |   29
                   |    6
 (9 rows)
+
 
 files_on_disk=90 data_lines=7009 header_lines=86 distinct_ids_in_files=4680
