@@ -81,7 +81,7 @@ minute 8 to minute 16. Both ran on 20 December 2026 on the machine in
 
 The two runs agree: detection 6.9-7.0 minutes after purchases stop, all-clear 12-13 minutes after they resume, one mail each way.
 
-**An earlier flaw, found before these runs.** In a development run on 17 December (not repeated), "normal" sank from 21.5 to 10.4 as the stalled minutes entered the 3-hour history, so a stall of a few hours would have become the new normal and the alert would have cleared while shoppers still were not buying. The fix is the `live.alert_log.window_start` column: minutes from the window that fired until the clear are left out of "normal". The two runs above ran with the fix.
+**An earlier flaw, found before these runs.** In an earlier development run, before the 19-20 December runs (not repeated), "normal" sank from 21.5 to 10.4 as the stalled minutes entered the 3-hour history, so a stall of a few hours would have become the new normal and the alert would have cleared while shoppers still were not buying. The fix is the `live.alert_log.window_start` column: minutes from the window that fired until the clear are left out of "normal". The two runs above ran with the fix.
 
 **Limitation of this proof:** the runs had only 8-9 minutes of feed before the stall, so "normal" was the default 21.5 in both runs. They show that a stall fires and clears and that stalled minutes no longer drag normal down; they do not show a "normal" learned from hours of history.
 

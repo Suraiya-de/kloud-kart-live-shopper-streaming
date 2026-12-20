@@ -40,10 +40,10 @@ UTC = dt.timezone.utc
 # Regular expressions ("regex"), compiled once so they run fast. A regex is a
 # pattern for text: ^ is the start, $ the end, \d one digit, {4} exactly four
 # of them, [+-] a plus or a minus, ? makes the part before it optional.
-_RE_PLAIN = re.compile(r"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$")  # 2026-12-17 10:00:00
+_RE_PLAIN = re.compile(r"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$")  # 2026-12-19 10:00:00
 _RE_ISO = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$")  # ...T10:00:00+00:00
 _RE_EPOCH = re.compile(r"^\d{12,13}$")  # milliseconds since 1 Jan 1970
-_RE_DMY = re.compile(r"^\d{2}/\d{2}/\d{4} \d{2}:\d{2}$")  # 17/12/2026 10:00
+_RE_DMY = re.compile(r"^\d{2}/\d{2}/\d{4} \d{2}:\d{2}$")  # 19/12/2026 10:00
 _RE_INT = re.compile(r"^-?\d+$")  # a whole number, maybe negative
 _RE_PRICE = re.compile(r"^[0-9]+(\.[0-9]+)?$")  # a plain number such as 240 or 240.50
 _RE_ID = re.compile(r"^e-[0-9a-f]{13}$")  # "e-" then 13 hex digits
@@ -63,8 +63,8 @@ def _strip(s):
 def parse_time(t: str | None) -> tuple[dt.datetime | None, str | None]:
     """Reads the event time, which arrives in four different shapes.
 
-    Goes in: the time text, e.g. "2026-12-17 10:00:00", "17/12/2026 10:00",
-    "2026-12-17T11:00:00+01:00", "1797501600000", or None.
+    Goes in: the time text, e.g. "2026-12-19 10:00:00", "19/12/2026 10:00",
+    "2026-12-19T11:00:00+01:00", "1797674400000", or None.
     Comes out: a pair (time, note). The time is in UTC, or None if it could
     not be read. The note is a data-quality flag such as "time_epoch_ms", or
     None for the plain shape. A tuple is just a fixed pair of values.
@@ -269,7 +269,7 @@ def stage_row(source_file: str, landed: dt.datetime, line: str, parsed: dict) ->
     Side effects: none.
     """
     def ts(x):
-        """Turns a datetime into ISO text ("2026-12-17T10:00:00+00:00"), or None."""
+        """Turns a datetime into ISO text ("2026-12-19T10:00:00+00:00"), or None."""
         return x.isoformat() if x is not None else None
 
     def s(x):

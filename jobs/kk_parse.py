@@ -71,7 +71,7 @@ def _lookup(key: Column, mapping: dict) -> Column:
 
 
 def _ts_text(c: Column) -> Column:
-    """Turns a timestamp Column into text, e.g. "2026-12-17 10:00:05.123000+00:00".
+    """Turns a timestamp Column into text, e.g. "2026-12-19 10:00:05.123000+00:00".
 
     Why it exists: every staged value travels as text (see kk_sink.py), and
     PostgreSQL converts it back to a real timestamp. This fixes one format.
@@ -119,15 +119,15 @@ def parse(lines: DataFrame) -> DataFrame:
     # fires when the regex says the text has that shape, then converts it.
     # (rlike = "matches this regex"; \d means a digit; {4} means exactly four.)
     event_time = F.coalesce(
-        # shape 1: 2026-12-17 10:00:00
+        # shape 1: 2026-12-19 10:00:00
         F.when(t.rlike(r"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$"),
                F.try_to_timestamp(t, F.lit("yyyy-MM-dd HH:mm:ss"))),
-        # shape 2: 2026-12-17T10:00:00+00:00 (ISO with a time-zone offset)
+        # shape 2: 2026-12-19T10:00:00+00:00 (ISO with a time-zone offset)
         F.when(t.rlike(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$"),
                F.try_to_timestamp(t, F.lit("yyyy-MM-dd'T'HH:mm:ssXXX"))),
         # shape 3: 12 or 13 digits, milliseconds since 1 January 1970 (epoch)
         F.when(t.rlike(r"^\d{12,13}$"), F.timestamp_millis(t.try_cast("long"))),
-        # shape 4: 17/12/2026 10:00 (day first, no seconds)
+        # shape 4: 19/12/2026 10:00 (day first, no seconds)
         F.when(t.rlike(r"^\d{2}/\d{2}/\d{4} \d{2}:\d{2}$"),
                F.try_to_timestamp(t, F.lit("dd/MM/yyyy HH:mm"))),
     )
