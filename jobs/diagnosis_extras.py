@@ -167,8 +167,6 @@ def main() -> int:
     dup_groups = {k: v for k, v in groups.items() if len(v) > 1}
     # Count those groups by event type (v[0][1] is the type of the first member).
     by_type = collections.Counter(v[0][1] for v in dup_groups.values())
-    # All ids that sit in some duplicate group ("_" marks a value we do not need).
-    in_groups = {eid for v in dup_groups.values() for eid, _, _ in v}
     print(f"content groups with >1 accepted id: {len(dup_groups)}")
     print(f"  by event type: {dict(by_type)}")
     print(f"  involving a minute-precision timestamp: "

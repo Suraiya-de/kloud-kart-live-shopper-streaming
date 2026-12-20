@@ -301,8 +301,8 @@ class CartStall(Alert):
                   if m else "n/a")
         if action == "clear":
             subject = f"[Kloud Kart live] RESOLVED {self.category}: shoppers are buying again"
-            body = [f"{self.category}: {m['purchases']} purchases per {m['cart_adds']} cart-adds "
-                    f"({m['per100']} per 100) in {window}; normal is {m['normal']} per 100.",
+            body = [(f"{self.category}: {m['purchases']} purchases per {m['cart_adds']} cart-adds "
+                     f"({m['per100']} per 100) in {window}; normal is {m['normal']} per 100."),
                     f"The stall lasted about {lasted}."]
         else:
             # "fire" and "repeat" share one layout; a repeat starts "STILL".
@@ -310,9 +310,9 @@ class CartStall(Alert):
             subject = (f"[Kloud Kart live] {head}CART STALL {self.category}: "
                        f"{m['per100']} purchases per 100 cart-adds (normal {m['normal']})")
             body = [
-                f"In {self.category}, shoppers added to cart {m['cart_adds']} times in {window} "
-                f"but bought only {m['purchases']} times: {m['per100']} purchases per 100 cart-adds, "
-                f"against a normal {m['normal']} ({m['normal_src']}).",
+                (f"In {self.category}, shoppers added to cart {m['cart_adds']} times in {window} "
+                 f"but bought only {m['purchases']} times: {m['per100']} purchases per 100 cart-adds, "
+                 f"against a normal {m['normal']} ({m['normal_src']})."),
                 f"Started: {since:%H:%M} UTC" + (f", {lasted} ago." if action == "repeat" else "."),
                 "",
                 "Who acts: the sales/marketing lead running the category (Nana's team).",

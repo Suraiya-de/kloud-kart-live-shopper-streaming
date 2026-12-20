@@ -1,0 +1,4 @@
+# Lint settings. The Spark container runs Python 3.10, so datetime.UTC (3.11+) is not allowed
+# and datetime.timezone.utc is the right spelling.
+target-version = "py310"
+line-length = 120

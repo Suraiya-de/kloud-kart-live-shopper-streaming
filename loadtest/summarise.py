@@ -85,7 +85,8 @@ def main() -> None:
     a = ap.parse_args()
 
     # Read the generator's own log. errors="replace" avoids a crash on odd characters.
-    gen = open(f"{a.prefix}.generator.log", encoding="utf-8", errors="replace").read()
+    with open(f"{a.prefix}.generator.log", encoding="utf-8", errors="replace") as gen_file:
+        gen = gen_file.read()
     # Regular expressions (regex) pick numbers out of the generator's last lines.
     # \d means "a digit", + means "one or more", and each (...) is a capture group
     # (a piece we want back). The first pattern matches, e.g. "achieved 1,987 events/s
@@ -120,24 +121,25 @@ def main() -> None:
     # Each line of the .stats file is a sample of the container, like
     # "spark 37.5% 1.2GiB / 4GiB ...". line.split() cuts it at spaces.
     cpu, mem = [], []      # CPU percentages, and memory in MiB
-    for line in open(f"{a.prefix}.stats", encoding="utf-8", errors="replace"):
-        parts = line.split()
-        if len(parts) >= 3 and parts[1].endswith("%"):
-            cpu.append(float(parts[1].rstrip("%")))
-            # Regex: a number followed by GiB or MiB. Convert GiB to MiB (x 1024).
-            m = re.match(r"([\d.]+)(GiB|MiB)", parts[2])
-            if m:
-                mem.append(float(m.group(1)) * (1024 if m.group(2) == "GiB" else 1))
+    with open(f"{a.prefix}.stats", encoding="utf-8", errors="replace") as stats_file:
+        for line in stats_file:
+            parts = line.split()
+            if len(parts) >= 3 and parts[1].endswith("%"):
+                cpu.append(float(parts[1].rstrip("%")))
+                # Regex: a number followed by GiB or MiB. Convert GiB to MiB (x 1024).
+                m = re.match(r"([\d.]+)(GiB|MiB)", parts[2])
+                if m:
+                    mem.append(float(m.group(1)) * (1024 if m.group(2) == "GiB" else 1))
 
     # Ask Docker for the Spark container's id, then for its limits (CPUs in
     # billionths of a CPU, memory in bytes). subprocess.run runs another program;
     # capture_output/text=True hand back its output as text.
     spark_id = subprocess.run(["docker", "compose", "ps", "-q", "spark"],
-                              capture_output=True, text=True).stdout.strip()
+                              capture_output=True, text=True, check=False).stdout.strip()
     limits = subprocess.run(
         ["docker", "inspect", spark_id, "--format",
          "{{.HostConfig.NanoCpus}} {{.HostConfig.Memory}}"],
-        capture_output=True, text=True).stdout.split()
+        capture_output=True, text=True, check=False).stdout.split()
     # Did the 30-second freshness promise hold? Only if every committed file was
     # loaded (drained == "yes") and even the slowest steady-state file was <= 30 s.
     held = (a.drained == "yes" and bool(steady) and max(steady) <= 30.0)
