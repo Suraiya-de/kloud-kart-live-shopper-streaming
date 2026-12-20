@@ -9,9 +9,11 @@ results/loadtest/spark_batch_breakdown.txt).
 How to run it (from the repository root):
 
     python loadtest/batch_breakdown.py spark_normal spark_r1000 spark_r2000 spark_r3000 spark_r4000
+    python loadtest/batch_breakdown.py --dir results/loadtest spark_r1000    # --dir is the default
 
 What the numbers mean, per step, averaged over the batches after the first minute
-(the first minute is left out because it includes the engine starting up):
+(the first minute is left out because it includes the engine starting up; it is measured from
+the first batch's commit time, not from the start of the feed, so the cut-off is approximate):
   files/batch, rows/batch   how much work one micro-batch carries
   commit-to-commit          time between two batches being saved to PostgreSQL
   foreachBatch total        time inside the batch code itself (total_s in the log)
@@ -20,12 +22,12 @@ What the numbers mean, per step, averaged over the batches after the first minut
   Spark overhead            commit-to-commit minus foreachBatch total: waiting for the
                             next 5 s trigger, listing the folder, planning, checkpointing
 """
+import argparse
 import datetime as dt
 import itertools
 import json
 import re
 import statistics
-import sys
 
 # Matches the JSON part of a log line such as:  ... stream_events batch {"batch_id": 3, ...}
 BATCH_LINE = re.compile(r"stream_events batch (\{.*\})")
@@ -52,20 +54,19 @@ def load_batches(path: str) -> list[dict]:
     return batches
 
 
-def summarise(step: str) -> str:
+def summarise(step: str, results_dir: str = "results/loadtest") -> str:
     """Return the one-line breakdown for one step, for example "spark_r2000".
 
-    Drops batches committed in the first 60 seconds, then averages the rest.
-    Returns a short message instead if too few batches remain to average.
+    Drops batches committed in the first 60 seconds after the first batch's commit, then
+    averages the rest. Returns a short message instead if too few batches remain to average.
     """
-    batches = load_batches(f"results/loadtest/{step}.loader.log")
+    batches = load_batches(f"{results_dir}/{step}.loader.log")
     if not batches:
         return f"{step}: no batches found"
     start = batches[0]["committed"]
     steady = [b for b in batches if (b["committed"] - start).total_seconds() > 60]
     if len(steady) < 3:
         return f"{step}: fewer than 3 batches after the first minute"
-    # Gaps between consecutive commits, in seconds (a list comprehension over pairs).
     gaps = [(b["committed"] - a["committed"]).total_seconds()
             for a, b in itertools.pairwise(steady)]
     mean = statistics.fmean
@@ -80,5 +81,9 @@ def summarise(step: str) -> str:
 
 
 if __name__ == "__main__":
-    for name in sys.argv[1:]:
-        print(summarise(name))
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("steps", nargs="+", help="step labels, e.g. spark_r2000")
+    ap.add_argument("--dir", default="results/loadtest", help="folder holding <step>.loader.log")
+    args = ap.parse_args()
+    for name in args.steps:
+        print(summarise(name, args.dir))
