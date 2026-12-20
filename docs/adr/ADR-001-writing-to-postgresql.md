@@ -1,7 +1,7 @@
 # ADR-001: How the stream writes to PostgreSQL
 
 * Status: accepted
-* Date: 2026-12-17
+* Date: 2026-12-20
 * Related: ADR-002 (duplicate safety), ADR-003 (late data), docs/architecture.md, jobs/kk_sink.py
 
 ## Context

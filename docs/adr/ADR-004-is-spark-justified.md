@@ -1,7 +1,7 @@
 # ADR-004: Is Spark justified at this volume?
 
 * Status: accepted. Verdict: Spark is not justified on volume. Owner's decision (2026-12-17): **keep Spark** in production; the simple loader stays built and proven as the fallback
-* Date: 2026-12-17
+* Date: 2026-12-20
 * Related: latency_report.md, `results/loadtest/` (steps.jsonl, spark_batch_breakdown.txt, reconcile_poll_flash.txt), `jobs/stream_events.py`, `jobs/poll_loader.py`, `loadtest\run_ladder.ps1`
 
 Every number below was measured on one laptop: Intel i7-10510U (4 cores / 8

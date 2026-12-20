@@ -1,7 +1,7 @@
 # ADR-003: How late data is handled
 
 * Status: accepted
-* Date: 2026-12-17
+* Date: 2026-12-20
 * Related: ADR-002, data_findings.md F-08, `results/diagnosis/profile_e2e_run.json`
 
 ## Context

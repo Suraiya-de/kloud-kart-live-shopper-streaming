@@ -1,7 +1,7 @@
 # ADR-005: The freshness alert
 
 * Status: accepted
-* Date: 2026-12-17
+* Date: 2026-12-20
 * Related: jobs/freshness_alert.py, runbook.md sections 4-5, `results/drill1_rehearsal/timeline.txt`
 
 ## Context

@@ -1,7 +1,7 @@
 # ADR-002: How raw events and scoreboard counts stay duplicate-safe
 
 * Status: accepted
-* Date: 2026-12-17
+* Date: 2026-12-20
 * Related: ADR-001 (one transaction per batch), ADR-003 (late data), data_findings.md F-01, F-02, `results/run_all/e2e/`
 
 ## Context
