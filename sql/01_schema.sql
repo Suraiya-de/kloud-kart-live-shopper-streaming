@@ -294,7 +294,7 @@ CREATE TABLE IF NOT EXISTS live.alert_log (
 );
 
 -- Cart-stall alert: start of the window that made it fire, so its "normal"
--- can leave out the stalled minutes (ADR-007). Added after first release,
+-- can leave out the stalled minutes (docs/improvement-cart-stall-alert.md). Added after first release,
 -- hence ALTER, so db-init upgrades an existing database in place.
 -- ALTER TABLE changes a table that already exists. IF NOT EXISTS means it
 -- does nothing if the column is already there.

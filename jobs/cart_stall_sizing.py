@@ -8,7 +8,7 @@ that means per day for 4 categories at the measured cart-add rate.
 Where it sits: this is an offline calculator. It is not part of the running
 pipeline. Nothing calls it and it touches no database. A person runs it once
 to justify the sizes (--min-cart-adds, fire ratio) used by cart_stall_alert.py,
-and the result is argued in docs/adr/ADR-007-cart-stall-alert.md.
+and the result is argued in docs/improvement-cart-stall-alert.md.
 
 How to run it (both arguments are optional):
 

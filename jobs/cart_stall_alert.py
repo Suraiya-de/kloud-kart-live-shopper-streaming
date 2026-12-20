@@ -14,7 +14,7 @@ Reads only the live scoreboard, once a minute, per category:
   clear    now >= 80 % of normal for 5 minutes (the gap stops it flapping)
   repeat   once an hour at most while it stays stalled
 
-Sizes are argued in docs/adr/ADR-007-cart-stall-alert.md from the measured
+Sizes are argued in docs/improvement-cart-stall-alert.md from the measured
 funnel. Checks are skipped while the freshness alert is firing: a pipeline
 that is behind shows missing minutes, and those are a different problem.
 

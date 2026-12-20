@@ -95,7 +95,7 @@ python jobs\cart_stall_sizing.py 0.2148 48.95  # alert sizing (results/cart_stal
 | 5. Freshness alert | `jobs/freshness_alert.py`, `docs/adr/ADR-005-freshness-alert.md`, `results/drill1_rehearsal/` |
 | 6. Runbook and post-mortem | `runbook.md`, `postmortem.md`, `results/drill1_rehearsal/`; Drill 2 rehearsed 2026-12-20: `results/drill2_rehearsal/README.md` |
 | 7. Memo to Nana | `docs/memo.md` |
-| 8. Improvement: cart-stall alert | `jobs/cart_stall_alert.py`, `docs/adr/ADR-007-cart-stall-alert.md`, `results/cart_stall/` |
+| 8. Improvement: cart-stall alert | `jobs/cart_stall_alert.py`, `docs/improvement-cart-stall-alert.md`, `results/cart_stall/` |
 | Parser regression tests | `tests/test_kk_rules.py` |
 | Queue path decision (prototype; end-to-end proof pending) | `docs/adr/ADR-006-kafka-queue-swap.md` |
 | Architecture diagrams | `docs/architecture.md` |

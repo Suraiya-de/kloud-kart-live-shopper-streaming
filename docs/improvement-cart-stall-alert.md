@@ -1,4 +1,4 @@
-# ADR-007: The cart-stall alert (improvement beyond the brief)
+# Improvement beyond the brief: the cart-stall alert
 
 * Status: accepted (improvement chosen by the owner, 2026-12-17)
 * Date: 2026-12-17

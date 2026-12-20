@@ -98,7 +98,7 @@ Who acts: the sales lead for that category, not the engineer. First checks are i
 mail (promotion live and priced right; a test checkout; prices and delivery fees).
 The engineer's only check: `.\kk.ps1 status`. If the freshness alert is also firing,
 the numbers are behind, but the cart-stall check pauses itself while that is true.
-Start or stop it: `.\kk.ps1 cart-alert-start` / `cart-alert-stop`. Design: ADR-007.
+Start or stop it: `.\kk.ps1 cart-alert-start` / `cart-alert-stop`. Design: docs/improvement-cart-stall-alert.md.
 
 ## 5. The feed_silent alert fired
 
