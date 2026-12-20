@@ -1,0 +1,7 @@
+2026-12-20T11:46:57Z containers up
+2026-12-20T11:47:24Z start job and alerts
+2026-12-20T11:47:46Z feed 20 min
+2026-12-20T12:07:55Z re-upload half of the feed
+2026-12-20T12:09:24Z re-upload changed nothing: 30987|871|b782e5ce601c23e6e3c9479ab3d89ebd
+2026-12-20T12:09:24Z latency
+2026-12-20T12:09:27Z done; job and alerts keep running (.\kk.ps1 stop, alert-stop, cart-alert-stop)

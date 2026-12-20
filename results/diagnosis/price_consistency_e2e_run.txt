@@ -1,0 +1,6 @@
+﻿plain-price rows per product: distinct prices per catalogue product
+  catalogue products with more than one plain price: 0 {}
+pesewas rows: 353; after /100 equal the product's usual price: 353
+cleaned-text rows: 89; equal the product's usual price: 0
+  cleaned-text raw values: Counter({'GHS 240.00': 48, '1,240.00': 41})
+unknown product ids (>=50016): plain prices seen: 89 products

@@ -2,7 +2,7 @@
 
 * Status: accepted
 * Date: 2026-12-17
-* Related: jobs/freshness_alert.py, runbook.md sections 4-5, `results/alert/`, `results/drill1_rehearsal/timeline.txt`
+* Related: jobs/freshness_alert.py, runbook.md sections 4-5, `results/drill1_rehearsal/timeline.txt`
 
 ## Context
 
@@ -35,10 +35,10 @@ again.
 
 ## Evidence
 
-During the Drill 1 rehearsal (`results/drill1_rehearsal/timeline.txt`,
-`results/alert/drill1_rehearsal_mails.txt`): job killed 10:12:42; FIRING mail
-10:13:14 (47 s behind, 16 files waiting); job restarted 10:13:51; backlog
-committed by 10:15:25; RESOLVED mail 10:16:44 ("after 3.5 min"). Two mails in
+During the Drill 1 rehearsal on 2026-12-20 (`results/drill1_rehearsal/timeline.txt`,
+`alert_log.txt`, `mailpit_inbox.txt`): job killed 10:51:21; FIRING mail
+10:51:49 (43 s behind, 15 files waiting); job restarted 10:52:14; backlog
+committed by 10:52:31; RESOLVED mail 10:53:49 ("after 2.0 min"). Two mails in
 total for the whole incident.
 
 ## Alternatives considered

@@ -60,7 +60,7 @@ What each costs to run at today's volume (normal-feed step):
 | Start-up before the first batch | 20-30 s (JVM, planning) | under 1 s |
 | Worst file in the first minute after a start | 25.0 s (38.7 s at 2,000/s) | 4.2 s |
 | Code specific to it | `stream_events.py` + `kk_parse.py` (Spark parsing) | `poll_loader.py` (reuses `kk_rules.py`) |
-| Proven duplicate-safe | reconcile 9/9 after feed and after a re-upload (`results/proof/`) | reconcile 9/9 on its flash step (`results/loadtest/reconcile_poll_flash.txt`) |
+| Proven duplicate-safe | reconcile 9/9 after feed and after a re-upload (`results/run_all/e2e/`) | reconcile 9/9 on its flash step (`results/loadtest/reconcile_poll_flash.txt`) |
 
 Why Spark is the slower one here (`spark_batch_breakdown.txt`): at 3,000/s a
 batch cycle took 13.2 s, of which the PostgreSQL write was 2.3 s, Spark's

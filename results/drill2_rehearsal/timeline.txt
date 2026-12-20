@@ -1,0 +1,60 @@
+﻿2026-12-20T10:57:50.623Z drill 2 rehearsal begins (database kloudkart_drill2, folder drill2, checkpoint drill2); old scoreboard = by minute and category
+2026-12-20T10:58:04.123Z job and feed started (7 minutes); the old version is serving the scoreboard
+2026-12-20T11:00:34.144Z PREPARE (job still running): step 1, new table sql/04_scoreboard_5min_device.sql, db-init
+2026-12-20T11:00:36.300Z PREPARE: step 2, jobs/kk_sink.py _BUMP_SCOREBOARD now increments live.scoreboard_5min_device (takes effect on restart)
+ jobs/kk_sink.py | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
+2026-12-20T11:00:36.770Z SWITCH step 4: .\kk.ps1 stop
+2026-12-20T11:00:39.138Z stop: 
+--- last batch at the switch
+               query_id               | last_batch |          last_commit          
+--------------------------------------+------------+-------------------------------
+ 595e9dad-7ce9-4d55-8562-b46320e0f425 |         29 | 2026-12-20 11:00:35.553993+00
+(1 row)
+
+
+--- old scoreboard totals (by minute) at the switch
+ views | cart_adds | purchases | revenue_ghs 
+-------+-----------+-----------+-------------
+  3304 |       484 |       110 |   250823.88
+(1 row)
+
+
+2026-12-20T11:00:39.955Z SWITCH step 5: back-fill the new table from live.events (job is stopped)
+--- new scoreboard totals (by 5 minutes and device) right after the back-fill
+ views | cart_adds | purchases | revenue_ghs 
+-------+-----------+-----------+-------------
+  3304 |       484 |       110 |   250823.88
+(1 row)
+
+
+2026-12-20T11:00:40.714Z SWITCH step 6: checkpoint decision = KEEP (only the SQL changed; Spark query unchanged)
+2026-12-20T11:00:40.761Z SWITCH step 7: .\kk.ps1 start
+2026-12-20T11:01:06.883Z first batch committed by the new version
+--- job log after restart
+
+2026-12-20 11:00:35,569 INFO stream_events batch {"batch_id": 29, "lines": 176, "collect_s": 0.179, "total_s": 0.261, 
+"skipped": false, "files": 2, "data_rows": 174, "inserted": 169, "duplicates": 0, "conflicts": 1, "quarantined": 4, 
+"committed_at": "2026-12-20T11:00:35.553993+00:00"}
+2026-12-20 11:00:55,662 INFO stream_events started query_id=595e9dad-7ce9-4d55-8562-b46320e0f425 
+checkpoint=/opt/kloudkart/checkpoints/drill2 source=drill2
+2026-12-20 11:01:06,097 INFO stream_events batch {"batch_id": 30, "lines": 540, "collect_s": 5.664, "total_s": 5.738, 
+"skipped": false, "files": 7, "data_rows": 533, "inserted": 525, "duplicates": 4, "conflicts": 0, "quarantined": 4, 
+"committed_at": "2026-12-20T11:01:06.084237+00:00"}
+2026-12-20 11:01:07,232 INFO stream_events batch {"batch_id": 31, "lines": 196, "collect_s": 0.337, "total_s": 0.382, 
+"skipped": false, "files": 3, "data_rows": 193, "inserted": 188, "duplicates": 0, "conflicts": 0, "quarantined": 5, 
+"committed_at": "2026-12-20T11:01:07.208754+00:00"}
+
+
+
+2026-12-20T11:05:07.817Z feed finished
+2026-12-20T11:06:07.832Z PROVE: step 8-10 (prove_switch.sql)
+--- old table frozen at the switch, new table kept counting (old vs new totals)
+ old_purchases | new_purchases | events_purchases 
+---------------+---------------+------------------
+           110 |           322 |              322
+(1 row)
+
+
+2026-12-20T11:06:11.947Z reverted: jobs/kk_sink.py restored, temporary sql/04 removed; git diff on jobs: 
+2026-12-20T11:06:11.950Z drill 2 rehearsal complete; job stopped

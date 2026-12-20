@@ -1,13 +1,13 @@
 # Memo: live shopper numbers for Kloud Kart
 
-**To:** Nana Adjei, Head of Operations · **From:** Data engineering, cohort_1 · **Date:** 17 December 2026
+**To:** Nana Adjei, Head of Operations · **From:** Data engineering, cohort_1 · **Date:** 20 December 2026
 
 ## What you asked for, and the answer
 
 **You can now see what shoppers are doing within seconds, not the next morning.** Views,
 cart-adds, purchases and revenue by category appear in the live scoreboard a median of
-about 3 seconds after the storefront sends them, and never more than 10 seconds in our
-full 20-minute test run, against your 30-second target. Had this been running during last month's
+about 3 seconds after the storefront sends them, and the slowest took 14.4 seconds in our
+full 20-minute test run (6.6 seconds once the system had been running for a minute; 7.9 seconds in a repeat run), against your 30-second target. Had this been running during last month's
 phone-accessories sale, your team would have seen carts rising without purchases while the
 sale was still on.
 
@@ -19,7 +19,7 @@ sale was still on.
   priced as advertised, can a shopper actually check out, are prices and delivery fees
   right). This is the warning that was missing last month.
 * **To the on-call engineer:** "the live numbers are more than 30 seconds behind," or
-  "the storefront has stopped sending." In a rehearsed failure the warning arrived 32
+  "the storefront has stopped sending." In a rehearsed failure the warning arrived 28
   seconds after the system was stopped, and the all-clear followed when it caught up.
   Nobody needs to watch a screen.
 
@@ -48,7 +48,7 @@ that, switching takes one command and changes nothing in your reports.
 
 ## What we found in the feed, in money terms
 
-The raw feed has problems that would have misled you if taken at face value. Ten
+The raw feed has problems that would have misled you if taken at face value. Eleven
 purchases priced in pesewas instead of cedis would have nearly tripled revenue. One in
 seven purchases arrives labelled "checkout" and would have been missed. Some lines show
 negative quantities. All of these are now corrected or set aside with a reason, and every

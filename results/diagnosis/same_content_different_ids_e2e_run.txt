@@ -1,0 +1,6 @@
+﻿content groups with >1 accepted id: 151
+  by event type: {'view': 151}
+  involving a minute-precision timestamp: 8
+  with no session id: 0
+  where one id was also seen on a rejected line (re-send of a rejected original): 1
+    [('e-ff4966080a10c', 'view', '2026-12-19 22:12:51+00:00'), ('e-044fa9f9a0171', 'view', '2026-12-19 22:12:51+00:00')]

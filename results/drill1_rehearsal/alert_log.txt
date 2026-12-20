@@ -1,0 +1,6 @@
+﻿ alert_name |              at               | action | value_s |                                                                           detail                                                                            | window_start 
+------------+-------------------------------+--------+---------+-------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------
+ freshness  | 2026-12-20 10:51:49.704242+00 | fire   |    42.6 | 15 file(s) waiting, oldest events_000057_20261220T105107.csv (42.6 s); worst committed since last check 0.0 s; last commit 2026-12-20 10:51:05.242836+00:00 | 
+ freshness  | 2026-12-20 10:53:49.788629+00 | clear  |     5.0 | 2 file(s) waiting, oldest events_000110_20261220T105346.csv (3.3 s); worst committed since last check 5.0 s; last commit 2026-12-20 10:53:45.415361+00:00   | 
+(2 rows)
+

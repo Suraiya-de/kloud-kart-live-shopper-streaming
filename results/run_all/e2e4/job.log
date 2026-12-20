@@ -1,0 +1,567 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/20 11:47:32 INFO SparkContext: Running Spark version 4.1.3
+26/12/20 11:47:32 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/20 11:47:32 INFO SparkContext: Java version 17.0.19+10
+26/12/20 11:47:32 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/20 11:47:32 INFO ResourceUtils: ==============================================================
+26/12/20 11:47:32 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/20 11:47:32 INFO ResourceUtils: ==============================================================
+26/12/20 11:47:32 INFO SparkContext: Submitted application: kloudkart-live-events
+26/12/20 11:47:32 INFO SecurityManager: Changing view acls to: spark
+26/12/20 11:47:32 INFO SecurityManager: Changing modify acls to: spark
+26/12/20 11:47:32 INFO SecurityManager: Changing view acls groups to: spark
+26/12/20 11:47:32 INFO SecurityManager: Changing modify acls groups to: spark
+26/12/20 11:47:32 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/20 11:47:33 INFO Utils: Successfully started service 'sparkDriver' on port 34427.
+26/12/20 11:47:33 INFO SparkEnv: Registering MapOutputTracker
+26/12/20 11:47:33 INFO SparkEnv: Registering BlockManagerMaster
+26/12/20 11:47:33 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/20 11:47:33 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/20 11:47:33 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/20 11:47:33 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-744dffe8-65fb-4155-bc53-acf16c26983b
+26/12/20 11:47:33 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/20 11:47:33 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/20 11:47:34 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/20 11:47:34 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/20 11:47:34 INFO ResourceProfile: Limiting resource is cpu
+26/12/20 11:47:34 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/20 11:47:34 INFO SecurityManager: Changing view acls to: spark
+26/12/20 11:47:34 INFO SecurityManager: Changing modify acls to: spark
+26/12/20 11:47:34 INFO SecurityManager: Changing view acls groups to: spark
+26/12/20 11:47:34 INFO SecurityManager: Changing modify acls groups to: spark
+26/12/20 11:47:34 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/20 11:47:34 INFO Executor: Starting executor ID driver on host aafccbfd8246
+26/12/20 11:47:34 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/20 11:47:34 INFO Executor: Java version 17.0.19+10
+26/12/20 11:47:34 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/20 11:47:34 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@1e88c43f for default.
+26/12/20 11:47:34 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 38091.
+26/12/20 11:47:34 INFO NettyBlockTransferService: Server created on aafccbfd8246:38091
+26/12/20 11:47:34 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/20 11:47:34 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, aafccbfd8246, 38091, None)
+26/12/20 11:47:34 INFO BlockManagerMasterEndpoint: Registering block manager aafccbfd8246:38091 with 1048.8 MiB RAM, BlockManagerId(driver, aafccbfd8246, 38091, None)
+26/12/20 11:47:34 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, aafccbfd8246, 38091, None)
+26/12/20 11:47:34 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, aafccbfd8246, 38091, None)
+2026-12-20 11:47:44,113 INFO py4j.java_gateway Callback Server Starting
+2026-12-20 11:47:44,113 INFO py4j.java_gateway Socket listening on ('127.0.0.1', 33709)
+26/12/20 11:47:44 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+2026-12-20 11:47:44,431 INFO stream_events started query_id=ef69e907-bb08-4225-9ef3-b1a5a3f513c4 checkpoint=/opt/kloudkart/checkpoints/e2e4 source=e2e4
+2026-12-20 11:47:53,920 INFO py4j.clientserver Python Server ready to receive messages
+2026-12-20 11:47:53,921 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:47:57,570 INFO stream_events batch {"batch_id": 0, "lines": 107, "collect_s": 3.601, "total_s": 3.644, "skipped": false, "files": 1, "data_rows": 106, "inserted": 106, "duplicates": 0, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T11:47:57.559696+00:00"}
+26/12/20 11:47:57 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 7824 milliseconds
+2026-12-20 11:47:58,525 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:47:58,799 INFO stream_events batch {"batch_id": 1, "lines": 159, "collect_s": 0.223, "total_s": 0.273, "skipped": false, "files": 2, "data_rows": 157, "inserted": 156, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T11:47:58.761700+00:00"}
+2026-12-20 11:48:00,479 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:48:00,749 INFO stream_events batch {"batch_id": 2, "lines": 82, "collect_s": 0.213, "total_s": 0.245, "skipped": false, "files": 1, "data_rows": 81, "inserted": 81, "duplicates": 0, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T11:48:00.738468+00:00"}
+2026-12-20 11:48:05,403 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:48:05,670 INFO stream_events batch {"batch_id": 3, "lines": 159, "collect_s": 0.234, "total_s": 0.265, "skipped": false, "files": 2, "data_rows": 157, "inserted": 153, "duplicates": 2, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T11:48:05.660341+00:00"}
+2026-12-20 11:48:10,524 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:48:10,753 INFO stream_events batch {"batch_id": 4, "lines": 54, "collect_s": 0.201, "total_s": 0.228, "skipped": false, "files": 1, "data_rows": 53, "inserted": 52, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T11:48:10.743607+00:00"}
+2026-12-20 11:48:15,301 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:48:15,587 INFO stream_events batch {"batch_id": 5, "lines": 197, "collect_s": 0.23, "total_s": 0.284, "skipped": false, "files": 2, "data_rows": 195, "inserted": 190, "duplicates": 3, "conflicts": 1, "quarantined": 1, "committed_at": "2026-12-20T11:48:15.571971+00:00"}
+2026-12-20 11:48:20,402 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:48:20,932 INFO stream_events batch {"batch_id": 6, "lines": 144, "collect_s": 0.451, "total_s": 0.526, "skipped": false, "files": 2, "data_rows": 142, "inserted": 142, "duplicates": 0, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T11:48:20.919386+00:00"}
+2026-12-20 11:48:25,285 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:48:25,434 INFO stream_events batch {"batch_id": 7, "lines": 47, "collect_s": 0.129, "total_s": 0.147, "skipped": false, "files": 1, "data_rows": 46, "inserted": 44, "duplicates": 0, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T11:48:25.426230+00:00"}
+2026-12-20 11:48:30,307 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:48:30,503 INFO stream_events batch {"batch_id": 8, "lines": 145, "collect_s": 0.135, "total_s": 0.193, "skipped": false, "files": 2, "data_rows": 143, "inserted": 137, "duplicates": 0, "conflicts": 3, "quarantined": 3, "committed_at": "2026-12-20T11:48:30.457027+00:00"}
+2026-12-20 11:48:35,332 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:48:35,663 INFO stream_events batch {"batch_id": 9, "lines": 218, "collect_s": 0.281, "total_s": 0.328, "skipped": false, "files": 2, "data_rows": 216, "inserted": 209, "duplicates": 1, "conflicts": 0, "quarantined": 6, "committed_at": "2026-12-20T11:48:35.649828+00:00"}
+2026-12-20 11:48:40,250 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:48:40,351 INFO stream_events batch {"batch_id": 10, "lines": 119, "collect_s": 0.08, "total_s": 0.099, "skipped": false, "files": 1, "data_rows": 118, "inserted": 118, "duplicates": 0, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T11:48:40.344054+00:00"}
+2026-12-20 11:48:45,261 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:48:45,451 INFO stream_events batch {"batch_id": 11, "lines": 108, "collect_s": 0.148, "total_s": 0.188, "skipped": false, "files": 2, "data_rows": 106, "inserted": 105, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T11:48:45.437287+00:00"}
+2026-12-20 11:48:50,302 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:48:50,462 INFO stream_events batch {"batch_id": 12, "lines": 146, "collect_s": 0.127, "total_s": 0.158, "skipped": false, "files": 2, "data_rows": 144, "inserted": 141, "duplicates": 0, "conflicts": 0, "quarantined": 3, "committed_at": "2026-12-20T11:48:50.451864+00:00"}
+2026-12-20 11:48:55,239 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:48:55,325 INFO stream_events batch {"batch_id": 13, "lines": 41, "collect_s": 0.068, "total_s": 0.084, "skipped": false, "files": 1, "data_rows": 40, "inserted": 40, "duplicates": 0, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T11:48:55.318975+00:00"}
+2026-12-20 11:49:00,233 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:49:00,451 INFO stream_events batch {"batch_id": 14, "lines": 177, "collect_s": 0.184, "total_s": 0.216, "skipped": false, "files": 2, "data_rows": 175, "inserted": 167, "duplicates": 6, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T11:49:00.439795+00:00"}
+2026-12-20 11:49:05,307 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:49:05,538 INFO stream_events batch {"batch_id": 15, "lines": 174, "collect_s": 0.209, "total_s": 0.229, "skipped": false, "files": 2, "data_rows": 172, "inserted": 168, "duplicates": 3, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T11:49:05.531579+00:00"}
+2026-12-20 11:49:10,242 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:49:10,322 INFO stream_events batch {"batch_id": 16, "lines": 89, "collect_s": 0.063, "total_s": 0.078, "skipped": false, "files": 1, "data_rows": 88, "inserted": 88, "duplicates": 0, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T11:49:10.316502+00:00"}
+2026-12-20 11:49:15,232 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:49:15,547 INFO stream_events batch {"batch_id": 17, "lines": 182, "collect_s": 0.256, "total_s": 0.313, "skipped": false, "files": 2, "data_rows": 180, "inserted": 176, "duplicates": 2, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T11:49:15.534854+00:00"}
+2026-12-20 11:49:20,212 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:49:20,475 INFO stream_events batch {"batch_id": 18, "lines": 196, "collect_s": 0.208, "total_s": 0.262, "skipped": false, "files": 2, "data_rows": 194, "inserted": 184, "duplicates": 4, "conflicts": 3, "quarantined": 3, "committed_at": "2026-12-20T11:49:20.460824+00:00"}
+2026-12-20 11:49:25,279 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:49:25,380 INFO stream_events batch {"batch_id": 19, "lines": 120, "collect_s": 0.076, "total_s": 0.099, "skipped": false, "files": 1, "data_rows": 120, "inserted": 119, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T11:49:25.371286+00:00"}
+2026-12-20 11:49:30,277 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:49:30,512 INFO stream_events batch {"batch_id": 20, "lines": 146, "collect_s": 0.2, "total_s": 0.224, "skipped": false, "files": 2, "data_rows": 145, "inserted": 143, "duplicates": 0, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T11:49:30.506220+00:00"}
+2026-12-20 11:49:35,219 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:49:35,352 INFO stream_events batch {"batch_id": 21, "lines": 135, "collect_s": 0.111, "total_s": 0.131, "skipped": false, "files": 2, "data_rows": 133, "inserted": 132, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T11:49:35.345821+00:00"}
+2026-12-20 11:49:40,240 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:49:40,315 INFO stream_events batch {"batch_id": 22, "lines": 80, "collect_s": 0.058, "total_s": 0.073, "skipped": false, "files": 1, "data_rows": 79, "inserted": 77, "duplicates": 0, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T11:49:40.310064+00:00"}
+2026-12-20 11:49:45,218 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:49:45,332 INFO stream_events batch {"batch_id": 23, "lines": 187, "collect_s": 0.09, "total_s": 0.112, "skipped": false, "files": 2, "data_rows": 185, "inserted": 184, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T11:49:45.326386+00:00"}
+2026-12-20 11:49:50,193 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:49:50,321 INFO stream_events batch {"batch_id": 24, "lines": 107, "collect_s": 0.102, "total_s": 0.127, "skipped": false, "files": 2, "data_rows": 105, "inserted": 103, "duplicates": 0, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T11:49:50.314226+00:00"}
+2026-12-20 11:49:55,240 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:49:55,360 INFO stream_events batch {"batch_id": 25, "lines": 113, "collect_s": 0.096, "total_s": 0.117, "skipped": false, "files": 1, "data_rows": 112, "inserted": 110, "duplicates": 0, "conflicts": 2, "quarantined": 0, "committed_at": "2026-12-20T11:49:55.352155+00:00"}
+2026-12-20 11:50:00,304 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:50:00,452 INFO stream_events batch {"batch_id": 26, "lines": 127, "collect_s": 0.125, "total_s": 0.146, "skipped": false, "files": 2, "data_rows": 125, "inserted": 125, "duplicates": 0, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T11:50:00.444926+00:00"}
+2026-12-20 11:50:05,244 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:50:05,387 INFO stream_events batch {"batch_id": 27, "lines": 134, "collect_s": 0.087, "total_s": 0.141, "skipped": false, "files": 2, "data_rows": 132, "inserted": 130, "duplicates": 0, "conflicts": 1, "quarantined": 1, "committed_at": "2026-12-20T11:50:05.347818+00:00"}
+2026-12-20 11:50:10,232 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:50:10,315 INFO stream_events batch {"batch_id": 28, "lines": 106, "collect_s": 0.063, "total_s": 0.082, "skipped": false, "files": 1, "data_rows": 105, "inserted": 104, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T11:50:10.308901+00:00"}
+2026-12-20 11:50:15,277 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:50:15,434 INFO stream_events batch {"batch_id": 29, "lines": 183, "collect_s": 0.124, "total_s": 0.154, "skipped": false, "files": 2, "data_rows": 181, "inserted": 177, "duplicates": 0, "conflicts": 1, "quarantined": 3, "committed_at": "2026-12-20T11:50:15.426552+00:00"}
+2026-12-20 11:50:20,229 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:50:20,332 INFO stream_events batch {"batch_id": 30, "lines": 145, "collect_s": 0.078, "total_s": 0.101, "skipped": false, "files": 2, "data_rows": 143, "inserted": 140, "duplicates": 0, "conflicts": 0, "quarantined": 3, "committed_at": "2026-12-20T11:50:20.325893+00:00"}
+2026-12-20 11:50:25,404 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:50:25,536 INFO stream_events batch {"batch_id": 31, "lines": 87, "collect_s": 0.115, "total_s": 0.13, "skipped": false, "files": 1, "data_rows": 86, "inserted": 85, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T11:50:25.532077+00:00"}
+2026-12-20 11:50:30,203 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:50:30,365 INFO stream_events batch {"batch_id": 32, "lines": 113, "collect_s": 0.099, "total_s": 0.16, "skipped": false, "files": 2, "data_rows": 111, "inserted": 111, "duplicates": 0, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T11:50:30.330235+00:00"}
+2026-12-20 11:50:35,200 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:50:35,337 INFO stream_events batch {"batch_id": 33, "lines": 147, "collect_s": 0.085, "total_s": 0.135, "skipped": false, "files": 2, "data_rows": 145, "inserted": 139, "duplicates": 4, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T11:50:35.325968+00:00"}
+2026-12-20 11:50:40,199 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:50:40,267 INFO stream_events batch {"batch_id": 34, "lines": 106, "collect_s": 0.048, "total_s": 0.066, "skipped": false, "files": 1, "data_rows": 105, "inserted": 105, "duplicates": 0, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T11:50:40.260408+00:00"}
+2026-12-20 11:50:45,208 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:50:45,320 INFO stream_events batch {"batch_id": 35, "lines": 145, "collect_s": 0.087, "total_s": 0.11, "skipped": false, "files": 2, "data_rows": 143, "inserted": 142, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T11:50:45.312862+00:00"}
+2026-12-20 11:50:50,214 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:50:50,279 INFO stream_events batch {"batch_id": 36, "lines": 51, "collect_s": 0.042, "total_s": 0.063, "skipped": false, "files": 1, "data_rows": 50, "inserted": 46, "duplicates": 0, "conflicts": 0, "quarantined": 4, "committed_at": "2026-12-20T11:50:50.267563+00:00"}
+2026-12-20 11:50:55,232 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:50:55,427 INFO stream_events batch {"batch_id": 37, "lines": 187, "collect_s": 0.156, "total_s": 0.192, "skipped": false, "files": 2, "data_rows": 186, "inserted": 182, "duplicates": 0, "conflicts": 2, "quarantined": 2, "committed_at": "2026-12-20T11:50:55.418237+00:00"}
+2026-12-20 11:51:00,273 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:51:00,422 INFO stream_events batch {"batch_id": 38, "lines": 225, "collect_s": 0.119, "total_s": 0.147, "skipped": false, "files": 2, "data_rows": 223, "inserted": 215, "duplicates": 3, "conflicts": 2, "quarantined": 3, "committed_at": "2026-12-20T11:51:00.416553+00:00"}
+2026-12-20 11:51:05,287 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:51:05,363 INFO stream_events batch {"batch_id": 39, "lines": 107, "collect_s": 0.053, "total_s": 0.074, "skipped": false, "files": 1, "data_rows": 106, "inserted": 105, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T11:51:05.354381+00:00"}
+2026-12-20 11:51:10,358 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:51:10,535 INFO stream_events batch {"batch_id": 40, "lines": 165, "collect_s": 0.135, "total_s": 0.174, "skipped": false, "files": 2, "data_rows": 163, "inserted": 157, "duplicates": 3, "conflicts": 2, "quarantined": 1, "committed_at": "2026-12-20T11:51:10.525825+00:00"}
+2026-12-20 11:51:15,190 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:51:15,275 INFO stream_events batch {"batch_id": 41, "lines": 145, "collect_s": 0.063, "total_s": 0.083, "skipped": false, "files": 2, "data_rows": 143, "inserted": 142, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T11:51:15.268188+00:00"}
+2026-12-20 11:51:20,196 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:51:20,260 INFO stream_events batch {"batch_id": 42, "lines": 65, "collect_s": 0.046, "total_s": 0.062, "skipped": false, "files": 1, "data_rows": 64, "inserted": 62, "duplicates": 1, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T11:51:20.254581+00:00"}
+2026-12-20 11:51:25,233 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:51:25,316 INFO stream_events batch {"batch_id": 43, "lines": 126, "collect_s": 0.06, "total_s": 0.082, "skipped": false, "files": 2, "data_rows": 124, "inserted": 123, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T11:51:25.308444+00:00"}
+2026-12-20 11:51:30,203 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:51:30,295 INFO stream_events batch {"batch_id": 44, "lines": 123, "collect_s": 0.071, "total_s": 0.091, "skipped": false, "files": 2, "data_rows": 121, "inserted": 121, "duplicates": 0, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T11:51:30.289308+00:00"}
+2026-12-20 11:51:35,195 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:51:35,286 INFO stream_events batch {"batch_id": 45, "lines": 44, "collect_s": 0.061, "total_s": 0.089, "skipped": false, "files": 1, "data_rows": 43, "inserted": 43, "duplicates": 0, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T11:51:35.280009+00:00"}
+2026-12-20 11:51:40,193 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:51:40,323 INFO stream_events batch {"batch_id": 46, "lines": 215, "collect_s": 0.095, "total_s": 0.128, "skipped": false, "files": 2, "data_rows": 213, "inserted": 204, "duplicates": 3, "conflicts": 0, "quarantined": 6, "committed_at": "2026-12-20T11:51:40.316616+00:00"}
+2026-12-20 11:51:45,208 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:51:45,301 INFO stream_events batch {"batch_id": 47, "lines": 163, "collect_s": 0.069, "total_s": 0.092, "skipped": false, "files": 2, "data_rows": 161, "inserted": 156, "duplicates": 3, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T11:51:45.296277+00:00"}
+2026-12-20 11:51:50,351 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:51:50,441 INFO stream_events batch {"batch_id": 48, "lines": 85, "collect_s": 0.064, "total_s": 0.087, "skipped": false, "files": 1, "data_rows": 84, "inserted": 84, "duplicates": 0, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T11:51:50.433713+00:00"}
+2026-12-20 11:51:55,218 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:51:55,310 INFO stream_events batch {"batch_id": 49, "lines": 164, "collect_s": 0.065, "total_s": 0.09, "skipped": false, "files": 2, "data_rows": 162, "inserted": 160, "duplicates": 0, "conflicts": 1, "quarantined": 1, "committed_at": "2026-12-20T11:51:55.303139+00:00"}
+2026-12-20 11:52:00,276 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:52:00,373 INFO stream_events batch {"batch_id": 50, "lines": 172, "collect_s": 0.067, "total_s": 0.094, "skipped": false, "files": 2, "data_rows": 170, "inserted": 166, "duplicates": 4, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T11:52:00.366447+00:00"}
+2026-12-20 11:52:05,215 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:52:05,286 INFO stream_events batch {"batch_id": 51, "lines": 69, "collect_s": 0.05, "total_s": 0.068, "skipped": false, "files": 1, "data_rows": 68, "inserted": 63, "duplicates": 4, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T11:52:05.278823+00:00"}
+2026-12-20 11:52:10,182 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:52:10,268 INFO stream_events batch {"batch_id": 52, "lines": 152, "collect_s": 0.064, "total_s": 0.084, "skipped": false, "files": 2, "data_rows": 150, "inserted": 145, "duplicates": 0, "conflicts": 2, "quarantined": 3, "committed_at": "2026-12-20T11:52:10.262096+00:00"}
+2026-12-20 11:52:15,251 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:52:15,358 INFO stream_events batch {"batch_id": 53, "lines": 174, "collect_s": 0.08, "total_s": 0.104, "skipped": false, "files": 2, "data_rows": 172, "inserted": 171, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T11:52:15.352340+00:00"}
+2026-12-20 11:52:20,253 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:52:20,324 INFO stream_events batch {"batch_id": 54, "lines": 46, "collect_s": 0.048, "total_s": 0.069, "skipped": false, "files": 1, "data_rows": 46, "inserted": 43, "duplicates": 3, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T11:52:20.314600+00:00"}
+2026-12-20 11:52:25,272 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:52:25,406 INFO stream_events batch {"batch_id": 55, "lines": 108, "collect_s": 0.093, "total_s": 0.132, "skipped": false, "files": 2, "data_rows": 106, "inserted": 103, "duplicates": 0, "conflicts": 2, "quarantined": 1, "committed_at": "2026-12-20T11:52:25.393861+00:00"}
+2026-12-20 11:52:30,185 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:52:30,271 INFO stream_events batch {"batch_id": 56, "lines": 132, "collect_s": 0.063, "total_s": 0.085, "skipped": false, "files": 2, "data_rows": 130, "inserted": 126, "duplicates": 2, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T11:52:30.264106+00:00"}
+2026-12-20 11:52:35,236 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:52:35,307 INFO stream_events batch {"batch_id": 57, "lines": 105, "collect_s": 0.048, "total_s": 0.068, "skipped": false, "files": 1, "data_rows": 104, "inserted": 104, "duplicates": 0, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T11:52:35.298992+00:00"}
+2026-12-20 11:52:40,250 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:52:40,344 INFO stream_events batch {"batch_id": 58, "lines": 181, "collect_s": 0.066, "total_s": 0.092, "skipped": false, "files": 2, "data_rows": 179, "inserted": 171, "duplicates": 4, "conflicts": 0, "quarantined": 4, "committed_at": "2026-12-20T11:52:40.332260+00:00"}
+2026-12-20 11:52:45,217 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:52:45,304 INFO stream_events batch {"batch_id": 59, "lines": 171, "collect_s": 0.06, "total_s": 0.085, "skipped": false, "files": 2, "data_rows": 169, "inserted": 165, "duplicates": 2, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T11:52:45.296402+00:00"}
+2026-12-20 11:52:50,192 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:52:50,254 INFO stream_events batch {"batch_id": 60, "lines": 92, "collect_s": 0.042, "total_s": 0.06, "skipped": false, "files": 1, "data_rows": 91, "inserted": 90, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T11:52:50.247181+00:00"}
+2026-12-20 11:52:55,484 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:52:55,619 INFO stream_events batch {"batch_id": 61, "lines": 175, "collect_s": 0.097, "total_s": 0.132, "skipped": false, "files": 2, "data_rows": 173, "inserted": 166, "duplicates": 0, "conflicts": 5, "quarantined": 2, "committed_at": "2026-12-20T11:52:55.610966+00:00"}
+2026-12-20 11:53:00,223 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:53:00,324 INFO stream_events batch {"batch_id": 62, "lines": 178, "collect_s": 0.075, "total_s": 0.1, "skipped": false, "files": 2, "data_rows": 176, "inserted": 172, "duplicates": 0, "conflicts": 0, "quarantined": 4, "committed_at": "2026-12-20T11:53:00.317328+00:00"}
+2026-12-20 11:53:05,404 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:53:05,530 INFO stream_events batch {"batch_id": 63, "lines": 120, "collect_s": 0.085, "total_s": 0.125, "skipped": false, "files": 1, "data_rows": 119, "inserted": 117, "duplicates": 0, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T11:53:05.517637+00:00"}
+2026-12-20 11:53:10,249 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:53:10,333 INFO stream_events batch {"batch_id": 64, "lines": 127, "collect_s": 0.059, "total_s": 0.083, "skipped": false, "files": 2, "data_rows": 125, "inserted": 123, "duplicates": 0, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T11:53:10.326176+00:00"}
+2026-12-20 11:53:15,184 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:53:15,281 INFO stream_events batch {"batch_id": 65, "lines": 109, "collect_s": 0.077, "total_s": 0.095, "skipped": false, "files": 2, "data_rows": 107, "inserted": 102, "duplicates": 3, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T11:53:15.276113+00:00"}
+2026-12-20 11:53:20,178 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:53:20,253 INFO stream_events batch {"batch_id": 66, "lines": 84, "collect_s": 0.051, "total_s": 0.074, "skipped": false, "files": 1, "data_rows": 83, "inserted": 83, "duplicates": 0, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T11:53:20.246576+00:00"}
+2026-12-20 11:53:25,228 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:53:25,337 INFO stream_events batch {"batch_id": 67, "lines": 179, "collect_s": 0.079, "total_s": 0.107, "skipped": false, "files": 2, "data_rows": 177, "inserted": 174, "duplicates": 0, "conflicts": 1, "quarantined": 2, "committed_at": "2026-12-20T11:53:25.330983+00:00"}
+2026-12-20 11:53:30,250 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:53:30,464 INFO stream_events batch {"batch_id": 68, "lines": 191, "collect_s": 0.121, "total_s": 0.213, "skipped": false, "files": 2, "data_rows": 190, "inserted": 185, "duplicates": 0, "conflicts": 2, "quarantined": 3, "committed_at": "2026-12-20T11:53:30.456827+00:00"}
+2026-12-20 11:53:35,369 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:53:35,443 INFO stream_events batch {"batch_id": 69, "lines": 54, "collect_s": 0.054, "total_s": 0.072, "skipped": false, "files": 1, "data_rows": 53, "inserted": 51, "duplicates": 2, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T11:53:35.438443+00:00"}
+2026-12-20 11:53:40,200 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:53:40,307 INFO stream_events batch {"batch_id": 70, "lines": 226, "collect_s": 0.079, "total_s": 0.106, "skipped": false, "files": 2, "data_rows": 224, "inserted": 223, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T11:53:40.299838+00:00"}
+2026-12-20 11:53:45,294 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:53:45,385 INFO stream_events batch {"batch_id": 71, "lines": 101, "collect_s": 0.068, "total_s": 0.089, "skipped": false, "files": 2, "data_rows": 99, "inserted": 95, "duplicates": 2, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T11:53:45.378789+00:00"}
+2026-12-20 11:53:50,203 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:53:50,268 INFO stream_events batch {"batch_id": 72, "lines": 80, "collect_s": 0.042, "total_s": 0.064, "skipped": false, "files": 1, "data_rows": 79, "inserted": 78, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T11:53:50.261920+00:00"}
+2026-12-20 11:53:55,315 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:53:55,454 INFO stream_events batch {"batch_id": 73, "lines": 184, "collect_s": 0.09, "total_s": 0.137, "skipped": false, "files": 2, "data_rows": 182, "inserted": 180, "duplicates": 0, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T11:53:55.435121+00:00"}
+2026-12-20 11:54:00,234 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:54:00,314 INFO stream_events batch {"batch_id": 74, "lines": 94, "collect_s": 0.059, "total_s": 0.078, "skipped": false, "files": 2, "data_rows": 92, "inserted": 88, "duplicates": 3, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T11:54:00.308342+00:00"}
+2026-12-20 11:54:05,432 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:54:05,510 INFO stream_events batch {"batch_id": 75, "lines": 98, "collect_s": 0.054, "total_s": 0.076, "skipped": false, "files": 1, "data_rows": 97, "inserted": 97, "duplicates": 0, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T11:54:05.502984+00:00"}
+2026-12-20 11:54:10,223 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:54:10,311 INFO stream_events batch {"batch_id": 76, "lines": 202, "collect_s": 0.06, "total_s": 0.086, "skipped": false, "files": 2, "data_rows": 200, "inserted": 193, "duplicates": 0, "conflicts": 2, "quarantined": 5, "committed_at": "2026-12-20T11:54:10.303024+00:00"}
+2026-12-20 11:54:15,224 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:54:15,309 INFO stream_events batch {"batch_id": 77, "lines": 144, "collect_s": 0.062, "total_s": 0.084, "skipped": false, "files": 2, "data_rows": 142, "inserted": 139, "duplicates": 1, "conflicts": 1, "quarantined": 1, "committed_at": "2026-12-20T11:54:15.301635+00:00"}
+2026-12-20 11:54:20,201 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:54:20,263 INFO stream_events batch {"batch_id": 78, "lines": 84, "collect_s": 0.045, "total_s": 0.061, "skipped": false, "files": 1, "data_rows": 83, "inserted": 83, "duplicates": 0, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T11:54:20.257844+00:00"}
+2026-12-20 11:54:25,516 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:54:25,716 INFO stream_events batch {"batch_id": 79, "lines": 162, "collect_s": 0.148, "total_s": 0.198, "skipped": false, "files": 2, "data_rows": 160, "inserted": 158, "duplicates": 0, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T11:54:25.704540+00:00"}
+2026-12-20 11:54:30,180 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:54:30,261 INFO stream_events batch {"batch_id": 80, "lines": 169, "collect_s": 0.057, "total_s": 0.078, "skipped": false, "files": 2, "data_rows": 167, "inserted": 160, "duplicates": 2, "conflicts": 3, "quarantined": 2, "committed_at": "2026-12-20T11:54:30.254822+00:00"}
+2026-12-20 11:54:35,181 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:54:35,283 INFO stream_events batch {"batch_id": 81, "lines": 101, "collect_s": 0.061, "total_s": 0.1, "skipped": false, "files": 1, "data_rows": 100, "inserted": 96, "duplicates": 3, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T11:54:35.270791+00:00"}
+2026-12-20 11:54:40,181 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:54:40,272 INFO stream_events batch {"batch_id": 82, "lines": 136, "collect_s": 0.055, "total_s": 0.089, "skipped": false, "files": 2, "data_rows": 134, "inserted": 131, "duplicates": 0, "conflicts": 3, "quarantined": 0, "committed_at": "2026-12-20T11:54:40.252508+00:00"}
+2026-12-20 11:54:45,263 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:54:45,352 INFO stream_events batch {"batch_id": 83, "lines": 158, "collect_s": 0.065, "total_s": 0.087, "skipped": false, "files": 2, "data_rows": 156, "inserted": 156, "duplicates": 0, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T11:54:45.345261+00:00"}
+2026-12-20 11:54:50,175 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:54:50,236 INFO stream_events batch {"batch_id": 84, "lines": 104, "collect_s": 0.042, "total_s": 0.06, "skipped": false, "files": 1, "data_rows": 103, "inserted": 102, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T11:54:50.229571+00:00"}
+2026-12-20 11:54:55,168 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:54:55,297 INFO stream_events batch {"batch_id": 85, "lines": 193, "collect_s": 0.075, "total_s": 0.128, "skipped": false, "files": 2, "data_rows": 191, "inserted": 186, "duplicates": 0, "conflicts": 4, "quarantined": 1, "committed_at": "2026-12-20T11:54:55.288272+00:00"}
+2026-12-20 11:55:00,190 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:55:00,276 INFO stream_events batch {"batch_id": 86, "lines": 165, "collect_s": 0.063, "total_s": 0.085, "skipped": false, "files": 2, "data_rows": 163, "inserted": 163, "duplicates": 0, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T11:55:00.270077+00:00"}
+2026-12-20 11:55:05,222 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:55:05,334 INFO stream_events batch {"batch_id": 87, "lines": 43, "collect_s": 0.08, "total_s": 0.11, "skipped": false, "files": 1, "data_rows": 42, "inserted": 42, "duplicates": 0, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T11:55:05.323487+00:00"}
+2026-12-20 11:55:10,211 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:55:10,298 INFO stream_events batch {"batch_id": 88, "lines": 149, "collect_s": 0.063, "total_s": 0.085, "skipped": false, "files": 2, "data_rows": 147, "inserted": 146, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T11:55:10.292907+00:00"}
+2026-12-20 11:55:15,306 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:55:15,398 INFO stream_events batch {"batch_id": 89, "lines": 152, "collect_s": 0.065, "total_s": 0.091, "skipped": false, "files": 2, "data_rows": 150, "inserted": 142, "duplicates": 6, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T11:55:15.392629+00:00"}
+2026-12-20 11:55:20,164 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:55:20,218 INFO stream_events batch {"batch_id": 90, "lines": 49, "collect_s": 0.037, "total_s": 0.053, "skipped": false, "files": 1, "data_rows": 48, "inserted": 46, "duplicates": 2, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T11:55:20.211679+00:00"}
+2026-12-20 11:55:25,224 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:55:25,302 INFO stream_events batch {"batch_id": 91, "lines": 132, "collect_s": 0.056, "total_s": 0.075, "skipped": false, "files": 2, "data_rows": 130, "inserted": 126, "duplicates": 2, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T11:55:25.295996+00:00"}
+2026-12-20 11:55:30,163 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:55:30,254 INFO stream_events batch {"batch_id": 92, "lines": 180, "collect_s": 0.063, "total_s": 0.089, "skipped": false, "files": 2, "data_rows": 178, "inserted": 171, "duplicates": 4, "conflicts": 0, "quarantined": 3, "committed_at": "2026-12-20T11:55:30.248257+00:00"}
+2026-12-20 11:55:35,170 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:55:35,230 INFO stream_events batch {"batch_id": 93, "lines": 95, "collect_s": 0.04, "total_s": 0.058, "skipped": false, "files": 1, "data_rows": 94, "inserted": 92, "duplicates": 1, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T11:55:35.224280+00:00"}
+2026-12-20 11:55:40,171 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:55:40,259 INFO stream_events batch {"batch_id": 94, "lines": 150, "collect_s": 0.065, "total_s": 0.086, "skipped": false, "files": 2, "data_rows": 148, "inserted": 148, "duplicates": 0, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T11:55:40.252710+00:00"}
+2026-12-20 11:55:45,196 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:55:45,271 INFO stream_events batch {"batch_id": 95, "lines": 129, "collect_s": 0.055, "total_s": 0.074, "skipped": false, "files": 2, "data_rows": 127, "inserted": 124, "duplicates": 1, "conflicts": 1, "quarantined": 1, "committed_at": "2026-12-20T11:55:45.265294+00:00"}
+2026-12-20 11:55:50,233 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:55:50,298 INFO stream_events batch {"batch_id": 96, "lines": 73, "collect_s": 0.045, "total_s": 0.064, "skipped": false, "files": 1, "data_rows": 72, "inserted": 72, "duplicates": 0, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T11:55:50.290876+00:00"}
+2026-12-20 11:55:55,218 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:55:55,302 INFO stream_events batch {"batch_id": 97, "lines": 140, "collect_s": 0.061, "total_s": 0.082, "skipped": false, "files": 2, "data_rows": 138, "inserted": 136, "duplicates": 0, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T11:55:55.294404+00:00"}
+2026-12-20 11:56:00,172 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:56:00,246 INFO stream_events batch {"batch_id": 98, "lines": 111, "collect_s": 0.053, "total_s": 0.071, "skipped": false, "files": 2, "data_rows": 109, "inserted": 108, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T11:56:00.239881+00:00"}
+2026-12-20 11:56:05,183 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:56:05,235 INFO stream_events batch {"batch_id": 99, "lines": 52, "collect_s": 0.034, "total_s": 0.051, "skipped": false, "files": 1, "data_rows": 51, "inserted": 48, "duplicates": 3, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T11:56:05.229209+00:00"}
+2026-12-20 11:56:10,206 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:56:10,300 INFO stream_events batch {"batch_id": 100, "lines": 197, "collect_s": 0.068, "total_s": 0.093, "skipped": false, "files": 2, "data_rows": 195, "inserted": 186, "duplicates": 4, "conflicts": 3, "quarantined": 2, "committed_at": "2026-12-20T11:56:10.292776+00:00"}
+2026-12-20 11:56:15,208 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:56:15,286 INFO stream_events batch {"batch_id": 101, "lines": 101, "collect_s": 0.056, "total_s": 0.077, "skipped": false, "files": 2, "data_rows": 99, "inserted": 97, "duplicates": 0, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T11:56:15.281146+00:00"}
+2026-12-20 11:56:20,175 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:56:20,233 INFO stream_events batch {"batch_id": 102, "lines": 60, "collect_s": 0.04, "total_s": 0.056, "skipped": false, "files": 1, "data_rows": 59, "inserted": 58, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T11:56:20.226850+00:00"}
+2026-12-20 11:56:25,176 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:56:25,259 INFO stream_events batch {"batch_id": 103, "lines": 163, "collect_s": 0.058, "total_s": 0.081, "skipped": false, "files": 2, "data_rows": 161, "inserted": 152, "duplicates": 7, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T11:56:25.253527+00:00"}
+2026-12-20 11:56:30,345 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:56:30,440 INFO stream_events batch {"batch_id": 104, "lines": 91, "collect_s": 0.072, "total_s": 0.093, "skipped": false, "files": 2, "data_rows": 89, "inserted": 85, "duplicates": 2, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T11:56:30.433354+00:00"}
+2026-12-20 11:56:35,187 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:56:35,250 INFO stream_events batch {"batch_id": 105, "lines": 110, "collect_s": 0.045, "total_s": 0.061, "skipped": false, "files": 1, "data_rows": 109, "inserted": 105, "duplicates": 3, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T11:56:35.244583+00:00"}
+2026-12-20 11:56:40,180 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:56:40,270 INFO stream_events batch {"batch_id": 106, "lines": 124, "collect_s": 0.072, "total_s": 0.089, "skipped": false, "files": 2, "data_rows": 123, "inserted": 119, "duplicates": 3, "conflicts": 1, "quarantined": 0, "committed_at": "2026-12-20T11:56:40.264925+00:00"}
+2026-12-20 11:56:45,172 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:56:45,247 INFO stream_events batch {"batch_id": 107, "lines": 139, "collect_s": 0.055, "total_s": 0.073, "skipped": false, "files": 2, "data_rows": 137, "inserted": 137, "duplicates": 0, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T11:56:45.242065+00:00"}
+2026-12-20 11:56:50,156 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:56:50,209 INFO stream_events batch {"batch_id": 108, "lines": 94, "collect_s": 0.036, "total_s": 0.051, "skipped": false, "files": 1, "data_rows": 93, "inserted": 92, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T11:56:50.203408+00:00"}
+2026-12-20 11:56:55,237 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:56:55,329 INFO stream_events batch {"batch_id": 109, "lines": 171, "collect_s": 0.067, "total_s": 0.09, "skipped": false, "files": 2, "data_rows": 169, "inserted": 166, "duplicates": 0, "conflicts": 0, "quarantined": 3, "committed_at": "2026-12-20T11:56:55.321958+00:00"}
+2026-12-20 11:57:00,266 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:57:00,374 INFO stream_events batch {"batch_id": 110, "lines": 168, "collect_s": 0.082, "total_s": 0.106, "skipped": false, "files": 2, "data_rows": 166, "inserted": 165, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T11:57:00.366749+00:00"}
+2026-12-20 11:57:05,323 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:57:05,388 INFO stream_events batch {"batch_id": 111, "lines": 89, "collect_s": 0.047, "total_s": 0.064, "skipped": false, "files": 1, "data_rows": 88, "inserted": 88, "duplicates": 0, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T11:57:05.383059+00:00"}
+2026-12-20 11:57:10,184 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:57:10,263 INFO stream_events batch {"batch_id": 112, "lines": 108, "collect_s": 0.058, "total_s": 0.078, "skipped": false, "files": 2, "data_rows": 106, "inserted": 101, "duplicates": 1, "conflicts": 2, "quarantined": 2, "committed_at": "2026-12-20T11:57:10.257554+00:00"}
+2026-12-20 11:57:15,203 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:57:15,300 INFO stream_events batch {"batch_id": 113, "lines": 170, "collect_s": 0.07, "total_s": 0.095, "skipped": false, "files": 2, "data_rows": 169, "inserted": 168, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T11:57:15.291446+00:00"}
+2026-12-20 11:57:20,242 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:57:20,314 INFO stream_events batch {"batch_id": 114, "lines": 61, "collect_s": 0.05, "total_s": 0.07, "skipped": false, "files": 1, "data_rows": 60, "inserted": 57, "duplicates": 3, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T11:57:20.307179+00:00"}
+2026-12-20 11:57:25,202 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:57:25,326 INFO stream_events batch {"batch_id": 115, "lines": 201, "collect_s": 0.067, "total_s": 0.123, "skipped": false, "files": 2, "data_rows": 199, "inserted": 192, "duplicates": 4, "conflicts": 0, "quarantined": 3, "committed_at": "2026-12-20T11:57:25.306019+00:00"}
+2026-12-20 11:57:30,196 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:57:30,282 INFO stream_events batch {"batch_id": 116, "lines": 158, "collect_s": 0.064, "total_s": 0.084, "skipped": false, "files": 2, "data_rows": 156, "inserted": 149, "duplicates": 4, "conflicts": 1, "quarantined": 2, "committed_at": "2026-12-20T11:57:30.276761+00:00"}
+2026-12-20 11:57:35,188 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:57:35,247 INFO stream_events batch {"batch_id": 117, "lines": 100, "collect_s": 0.042, "total_s": 0.058, "skipped": false, "files": 1, "data_rows": 99, "inserted": 96, "duplicates": 0, "conflicts": 0, "quarantined": 3, "committed_at": "2026-12-20T11:57:35.241738+00:00"}
+2026-12-20 11:57:40,175 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:57:40,270 INFO stream_events batch {"batch_id": 118, "lines": 227, "collect_s": 0.064, "total_s": 0.093, "skipped": false, "files": 2, "data_rows": 225, "inserted": 213, "duplicates": 7, "conflicts": 0, "quarantined": 5, "committed_at": "2026-12-20T11:57:40.264068+00:00"}
+2026-12-20 11:57:45,206 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:57:45,264 INFO stream_events batch {"batch_id": 119, "lines": 75, "collect_s": 0.039, "total_s": 0.055, "skipped": false, "files": 1, "data_rows": 74, "inserted": 73, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T11:57:45.256754+00:00"}
+2026-12-20 11:57:50,177 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:57:50,256 INFO stream_events batch {"batch_id": 120, "lines": 160, "collect_s": 0.056, "total_s": 0.077, "skipped": false, "files": 2, "data_rows": 158, "inserted": 157, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T11:57:50.251202+00:00"}
+2026-12-20 11:57:55,204 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:57:55,289 INFO stream_events batch {"batch_id": 121, "lines": 192, "collect_s": 0.06, "total_s": 0.083, "skipped": false, "files": 2, "data_rows": 190, "inserted": 185, "duplicates": 0, "conflicts": 0, "quarantined": 5, "committed_at": "2026-12-20T11:57:55.282548+00:00"}
+2026-12-20 11:58:00,188 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:58:00,251 INFO stream_events batch {"batch_id": 122, "lines": 112, "collect_s": 0.042, "total_s": 0.061, "skipped": false, "files": 1, "data_rows": 111, "inserted": 111, "duplicates": 0, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T11:58:00.242999+00:00"}
+2026-12-20 11:58:05,189 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:58:05,274 INFO stream_events batch {"batch_id": 123, "lines": 160, "collect_s": 0.064, "total_s": 0.083, "skipped": false, "files": 2, "data_rows": 158, "inserted": 157, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T11:58:05.268396+00:00"}
+2026-12-20 11:58:10,198 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:58:10,278 INFO stream_events batch {"batch_id": 124, "lines": 152, "collect_s": 0.056, "total_s": 0.078, "skipped": false, "files": 2, "data_rows": 150, "inserted": 149, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T11:58:10.268291+00:00"}
+2026-12-20 11:58:15,172 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:58:15,229 INFO stream_events batch {"batch_id": 125, "lines": 111, "collect_s": 0.038, "total_s": 0.055, "skipped": false, "files": 1, "data_rows": 110, "inserted": 108, "duplicates": 0, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T11:58:15.222654+00:00"}
+2026-12-20 11:58:20,184 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:58:20,258 INFO stream_events batch {"batch_id": 126, "lines": 144, "collect_s": 0.052, "total_s": 0.072, "skipped": false, "files": 2, "data_rows": 142, "inserted": 140, "duplicates": 0, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T11:58:20.250763+00:00"}
+2026-12-20 11:58:25,191 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:58:25,356 INFO stream_events batch {"batch_id": 127, "lines": 134, "collect_s": 0.118, "total_s": 0.164, "skipped": false, "files": 2, "data_rows": 132, "inserted": 129, "duplicates": 2, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T11:58:25.342738+00:00"}
+2026-12-20 11:58:30,195 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:58:30,257 INFO stream_events batch {"batch_id": 128, "lines": 119, "collect_s": 0.039, "total_s": 0.061, "skipped": false, "files": 1, "data_rows": 118, "inserted": 117, "duplicates": 0, "conflicts": 1, "quarantined": 0, "committed_at": "2026-12-20T11:58:30.250035+00:00"}
+2026-12-20 11:58:35,185 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:58:35,266 INFO stream_events batch {"batch_id": 129, "lines": 164, "collect_s": 0.059, "total_s": 0.079, "skipped": false, "files": 2, "data_rows": 162, "inserted": 157, "duplicates": 4, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T11:58:35.260317+00:00"}
+2026-12-20 11:58:40,173 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:58:40,249 INFO stream_events batch {"batch_id": 130, "lines": 116, "collect_s": 0.056, "total_s": 0.074, "skipped": false, "files": 2, "data_rows": 114, "inserted": 111, "duplicates": 0, "conflicts": 0, "quarantined": 3, "committed_at": "2026-12-20T11:58:40.241875+00:00"}
+2026-12-20 11:58:45,190 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:58:45,254 INFO stream_events batch {"batch_id": 131, "lines": 59, "collect_s": 0.047, "total_s": 0.062, "skipped": false, "files": 1, "data_rows": 58, "inserted": 54, "duplicates": 1, "conflicts": 0, "quarantined": 3, "committed_at": "2026-12-20T11:58:45.248440+00:00"}
+2026-12-20 11:58:50,183 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:58:50,272 INFO stream_events batch {"batch_id": 132, "lines": 123, "collect_s": 0.065, "total_s": 0.087, "skipped": false, "files": 2, "data_rows": 121, "inserted": 117, "duplicates": 4, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T11:58:50.265270+00:00"}
+2026-12-20 11:58:55,343 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:58:55,507 INFO stream_events batch {"batch_id": 133, "lines": 137, "collect_s": 0.099, "total_s": 0.162, "skipped": false, "files": 2, "data_rows": 135, "inserted": 128, "duplicates": 3, "conflicts": 2, "quarantined": 2, "committed_at": "2026-12-20T11:58:55.487745+00:00"}
+2026-12-20 11:59:00,180 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:59:00,237 INFO stream_events batch {"batch_id": 134, "lines": 74, "collect_s": 0.038, "total_s": 0.055, "skipped": false, "files": 1, "data_rows": 73, "inserted": 73, "duplicates": 0, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T11:59:00.228903+00:00"}
+2026-12-20 11:59:05,236 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:59:05,321 INFO stream_events batch {"batch_id": 135, "lines": 160, "collect_s": 0.062, "total_s": 0.083, "skipped": false, "files": 2, "data_rows": 158, "inserted": 152, "duplicates": 0, "conflicts": 3, "quarantined": 3, "committed_at": "2026-12-20T11:59:05.313165+00:00"}
+2026-12-20 11:59:10,180 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:59:10,255 INFO stream_events batch {"batch_id": 136, "lines": 144, "collect_s": 0.054, "total_s": 0.074, "skipped": false, "files": 2, "data_rows": 142, "inserted": 138, "duplicates": 0, "conflicts": 1, "quarantined": 3, "committed_at": "2026-12-20T11:59:10.249715+00:00"}
+2026-12-20 11:59:15,172 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:59:15,236 INFO stream_events batch {"batch_id": 137, "lines": 42, "collect_s": 0.042, "total_s": 0.061, "skipped": false, "files": 1, "data_rows": 41, "inserted": 41, "duplicates": 0, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T11:59:15.228390+00:00"}
+2026-12-20 11:59:20,184 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:59:20,280 INFO stream_events batch {"batch_id": 138, "lines": 228, "collect_s": 0.064, "total_s": 0.094, "skipped": false, "files": 2, "data_rows": 226, "inserted": 223, "duplicates": 0, "conflicts": 0, "quarantined": 3, "committed_at": "2026-12-20T11:59:20.273739+00:00"}
+2026-12-20 11:59:25,219 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:59:25,292 INFO stream_events batch {"batch_id": 139, "lines": 134, "collect_s": 0.054, "total_s": 0.071, "skipped": false, "files": 2, "data_rows": 132, "inserted": 131, "duplicates": 1, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T11:59:25.286228+00:00"}
+2026-12-20 11:59:30,242 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:59:30,300 INFO stream_events batch {"batch_id": 140, "lines": 103, "collect_s": 0.039, "total_s": 0.056, "skipped": false, "files": 1, "data_rows": 102, "inserted": 99, "duplicates": 3, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T11:59:30.293857+00:00"}
+2026-12-20 11:59:35,354 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:59:35,432 INFO stream_events batch {"batch_id": 141, "lines": 148, "collect_s": 0.055, "total_s": 0.077, "skipped": false, "files": 2, "data_rows": 146, "inserted": 143, "duplicates": 0, "conflicts": 1, "quarantined": 2, "committed_at": "2026-12-20T11:59:35.424951+00:00"}
+2026-12-20 11:59:40,342 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:59:40,455 INFO stream_events batch {"batch_id": 142, "lines": 140, "collect_s": 0.089, "total_s": 0.111, "skipped": false, "files": 2, "data_rows": 138, "inserted": 133, "duplicates": 4, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T11:59:40.449138+00:00"}
+2026-12-20 11:59:45,380 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:59:45,469 INFO stream_events batch {"batch_id": 143, "lines": 113, "collect_s": 0.06, "total_s": 0.087, "skipped": false, "files": 1, "data_rows": 112, "inserted": 110, "duplicates": 0, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T11:59:45.461361+00:00"}
+2026-12-20 11:59:50,159 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:59:50,244 INFO stream_events batch {"batch_id": 144, "lines": 159, "collect_s": 0.063, "total_s": 0.084, "skipped": false, "files": 2, "data_rows": 157, "inserted": 157, "duplicates": 0, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T11:59:50.237167+00:00"}
+2026-12-20 11:59:55,177 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 11:59:55,266 INFO stream_events batch {"batch_id": 145, "lines": 175, "collect_s": 0.066, "total_s": 0.088, "skipped": false, "files": 2, "data_rows": 173, "inserted": 171, "duplicates": 1, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T11:59:55.260223+00:00"}
+2026-12-20 12:00:00,185 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:00:00,248 INFO stream_events batch {"batch_id": 146, "lines": 118, "collect_s": 0.044, "total_s": 0.061, "skipped": false, "files": 1, "data_rows": 117, "inserted": 117, "duplicates": 0, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T12:00:00.242879+00:00"}
+2026-12-20 12:00:05,199 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:00:05,326 INFO stream_events batch {"batch_id": 147, "lines": 189, "collect_s": 0.105, "total_s": 0.126, "skipped": false, "files": 2, "data_rows": 187, "inserted": 181, "duplicates": 3, "conflicts": 0, "quarantined": 3, "committed_at": "2026-12-20T12:00:05.320903+00:00"}
+2026-12-20 12:00:10,186 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:00:10,261 INFO stream_events batch {"batch_id": 148, "lines": 115, "collect_s": 0.056, "total_s": 0.073, "skipped": false, "files": 2, "data_rows": 113, "inserted": 108, "duplicates": 5, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T12:00:10.255227+00:00"}
+2026-12-20 12:00:15,241 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:00:15,293 INFO stream_events batch {"batch_id": 149, "lines": 50, "collect_s": 0.037, "total_s": 0.05, "skipped": false, "files": 1, "data_rows": 49, "inserted": 49, "duplicates": 0, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T12:00:15.287317+00:00"}
+2026-12-20 12:00:20,197 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:00:20,263 INFO stream_events batch {"batch_id": 150, "lines": 94, "collect_s": 0.049, "total_s": 0.064, "skipped": false, "files": 2, "data_rows": 92, "inserted": 90, "duplicates": 2, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T12:00:20.257896+00:00"}
+2026-12-20 12:00:25,369 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:00:25,573 INFO stream_events batch {"batch_id": 151, "lines": 185, "collect_s": 0.173, "total_s": 0.201, "skipped": false, "files": 2, "data_rows": 183, "inserted": 180, "duplicates": 0, "conflicts": 0, "quarantined": 3, "committed_at": "2026-12-20T12:00:25.566040+00:00"}
+2026-12-20 12:00:30,216 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:00:30,276 INFO stream_events batch {"batch_id": 152, "lines": 116, "collect_s": 0.04, "total_s": 0.058, "skipped": false, "files": 1, "data_rows": 115, "inserted": 114, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T12:00:30.269138+00:00"}
+2026-12-20 12:00:35,196 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:00:35,304 INFO stream_events batch {"batch_id": 153, "lines": 100, "collect_s": 0.052, "total_s": 0.106, "skipped": false, "files": 2, "data_rows": 98, "inserted": 98, "duplicates": 0, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T12:00:35.292776+00:00"}
+2026-12-20 12:00:40,217 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:00:40,299 INFO stream_events batch {"batch_id": 154, "lines": 170, "collect_s": 0.059, "total_s": 0.081, "skipped": false, "files": 2, "data_rows": 168, "inserted": 159, "duplicates": 3, "conflicts": 5, "quarantined": 1, "committed_at": "2026-12-20T12:00:40.293110+00:00"}
+2026-12-20 12:00:45,251 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:00:45,332 INFO stream_events batch {"batch_id": 155, "lines": 99, "collect_s": 0.061, "total_s": 0.079, "skipped": false, "files": 1, "data_rows": 98, "inserted": 98, "duplicates": 0, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T12:00:45.323387+00:00"}
+2026-12-20 12:00:50,201 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:00:50,280 INFO stream_events batch {"batch_id": 156, "lines": 158, "collect_s": 0.056, "total_s": 0.078, "skipped": false, "files": 2, "data_rows": 156, "inserted": 154, "duplicates": 0, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T12:00:50.270755+00:00"}
+2026-12-20 12:00:55,217 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:00:55,318 INFO stream_events batch {"batch_id": 157, "lines": 177, "collect_s": 0.072, "total_s": 0.1, "skipped": false, "files": 2, "data_rows": 175, "inserted": 174, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T12:00:55.309429+00:00"}
+2026-12-20 12:01:00,198 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:01:00,265 INFO stream_events batch {"batch_id": 158, "lines": 108, "collect_s": 0.044, "total_s": 0.065, "skipped": false, "files": 1, "data_rows": 107, "inserted": 106, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T12:01:00.257999+00:00"}
+2026-12-20 12:01:05,210 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:01:05,310 INFO stream_events batch {"batch_id": 159, "lines": 180, "collect_s": 0.076, "total_s": 0.098, "skipped": false, "files": 2, "data_rows": 178, "inserted": 176, "duplicates": 0, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T12:01:05.303439+00:00"}
+2026-12-20 12:01:10,228 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:01:10,315 INFO stream_events batch {"batch_id": 160, "lines": 197, "collect_s": 0.061, "total_s": 0.085, "skipped": false, "files": 2, "data_rows": 195, "inserted": 195, "duplicates": 0, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T12:01:10.309453+00:00"}
+2026-12-20 12:01:15,240 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:01:15,299 INFO stream_events batch {"batch_id": 161, "lines": 108, "collect_s": 0.04, "total_s": 0.057, "skipped": false, "files": 1, "data_rows": 107, "inserted": 103, "duplicates": 0, "conflicts": 0, "quarantined": 4, "committed_at": "2026-12-20T12:01:15.292684+00:00"}
+2026-12-20 12:01:20,187 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:01:20,262 INFO stream_events batch {"batch_id": 162, "lines": 142, "collect_s": 0.053, "total_s": 0.073, "skipped": false, "files": 2, "data_rows": 140, "inserted": 136, "duplicates": 2, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T12:01:20.254129+00:00"}
+2026-12-20 12:01:25,219 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:01:25,304 INFO stream_events batch {"batch_id": 163, "lines": 239, "collect_s": 0.055, "total_s": 0.082, "skipped": false, "files": 2, "data_rows": 237, "inserted": 229, "duplicates": 3, "conflicts": 3, "quarantined": 2, "committed_at": "2026-12-20T12:01:25.294714+00:00"}
+2026-12-20 12:01:30,171 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:01:30,223 INFO stream_events batch {"batch_id": 164, "lines": 77, "collect_s": 0.034, "total_s": 0.05, "skipped": false, "files": 1, "data_rows": 76, "inserted": 75, "duplicates": 1, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T12:01:30.216951+00:00"}
+2026-12-20 12:01:35,198 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:01:35,270 INFO stream_events batch {"batch_id": 165, "lines": 127, "collect_s": 0.052, "total_s": 0.071, "skipped": false, "files": 2, "data_rows": 125, "inserted": 123, "duplicates": 0, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T12:01:35.262897+00:00"}
+2026-12-20 12:01:40,232 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:01:40,303 INFO stream_events batch {"batch_id": 166, "lines": 144, "collect_s": 0.05, "total_s": 0.069, "skipped": false, "files": 2, "data_rows": 142, "inserted": 136, "duplicates": 0, "conflicts": 3, "quarantined": 3, "committed_at": "2026-12-20T12:01:40.295113+00:00"}
+2026-12-20 12:01:45,212 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:01:45,310 INFO stream_events batch {"batch_id": 167, "lines": 85, "collect_s": 0.065, "total_s": 0.094, "skipped": false, "files": 1, "data_rows": 84, "inserted": 81, "duplicates": 3, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T12:01:45.298957+00:00"}
+2026-12-20 12:01:50,197 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:01:50,269 INFO stream_events batch {"batch_id": 168, "lines": 114, "collect_s": 0.052, "total_s": 0.07, "skipped": false, "files": 2, "data_rows": 112, "inserted": 110, "duplicates": 1, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T12:01:50.261308+00:00"}
+2026-12-20 12:01:55,235 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:01:55,312 INFO stream_events batch {"batch_id": 169, "lines": 176, "collect_s": 0.052, "total_s": 0.075, "skipped": false, "files": 2, "data_rows": 174, "inserted": 172, "duplicates": 0, "conflicts": 2, "quarantined": 0, "committed_at": "2026-12-20T12:01:55.303080+00:00"}
+2026-12-20 12:02:00,201 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:02:00,255 INFO stream_events batch {"batch_id": 170, "lines": 89, "collect_s": 0.037, "total_s": 0.053, "skipped": false, "files": 1, "data_rows": 88, "inserted": 87, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T12:02:00.249510+00:00"}
+2026-12-20 12:02:05,171 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:02:05,262 INFO stream_events batch {"batch_id": 171, "lines": 221, "collect_s": 0.063, "total_s": 0.089, "skipped": false, "files": 2, "data_rows": 219, "inserted": 209, "duplicates": 7, "conflicts": 0, "quarantined": 3, "committed_at": "2026-12-20T12:02:05.254628+00:00"}
+2026-12-20 12:02:10,216 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:02:10,303 INFO stream_events batch {"batch_id": 172, "lines": 213, "collect_s": 0.058, "total_s": 0.086, "skipped": false, "files": 2, "data_rows": 211, "inserted": 209, "duplicates": 1, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T12:02:10.293917+00:00"}
+2026-12-20 12:02:15,219 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:02:15,271 INFO stream_events batch {"batch_id": 173, "lines": 66, "collect_s": 0.035, "total_s": 0.05, "skipped": false, "files": 1, "data_rows": 65, "inserted": 63, "duplicates": 1, "conflicts": 1, "quarantined": 0, "committed_at": "2026-12-20T12:02:15.265434+00:00"}
+2026-12-20 12:02:20,201 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:02:20,279 INFO stream_events batch {"batch_id": 174, "lines": 197, "collect_s": 0.053, "total_s": 0.077, "skipped": false, "files": 2, "data_rows": 195, "inserted": 194, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T12:02:20.272646+00:00"}
+2026-12-20 12:02:25,250 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:02:25,333 INFO stream_events batch {"batch_id": 175, "lines": 103, "collect_s": 0.065, "total_s": 0.081, "skipped": false, "files": 2, "data_rows": 101, "inserted": 97, "duplicates": 0, "conflicts": 3, "quarantined": 1, "committed_at": "2026-12-20T12:02:25.326857+00:00"}
+2026-12-20 12:02:30,190 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:02:30,245 INFO stream_events batch {"batch_id": 176, "lines": 91, "collect_s": 0.035, "total_s": 0.054, "skipped": false, "files": 1, "data_rows": 90, "inserted": 89, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T12:02:30.236926+00:00"}
+2026-12-20 12:02:35,195 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:02:35,292 INFO stream_events batch {"batch_id": 177, "lines": 150, "collect_s": 0.076, "total_s": 0.096, "skipped": false, "files": 2, "data_rows": 148, "inserted": 142, "duplicates": 5, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T12:02:35.286640+00:00"}
+2026-12-20 12:02:40,189 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:02:40,271 INFO stream_events batch {"batch_id": 178, "lines": 228, "collect_s": 0.054, "total_s": 0.08, "skipped": false, "files": 2, "data_rows": 226, "inserted": 221, "duplicates": 0, "conflicts": 0, "quarantined": 5, "committed_at": "2026-12-20T12:02:40.262487+00:00"}
+2026-12-20 12:02:45,194 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:02:45,242 INFO stream_events batch {"batch_id": 179, "lines": 51, "collect_s": 0.032, "total_s": 0.046, "skipped": false, "files": 1, "data_rows": 50, "inserted": 49, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T12:02:45.235539+00:00"}
+2026-12-20 12:02:50,191 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:02:50,274 INFO stream_events batch {"batch_id": 180, "lines": 207, "collect_s": 0.056, "total_s": 0.081, "skipped": false, "files": 2, "data_rows": 205, "inserted": 201, "duplicates": 0, "conflicts": 1, "quarantined": 3, "committed_at": "2026-12-20T12:02:50.265849+00:00"}
+2026-12-20 12:02:55,234 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:02:55,322 INFO stream_events batch {"batch_id": 181, "lines": 159, "collect_s": 0.066, "total_s": 0.087, "skipped": false, "files": 2, "data_rows": 157, "inserted": 151, "duplicates": 4, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T12:02:55.314558+00:00"}
+2026-12-20 12:03:00,185 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:03:00,240 INFO stream_events batch {"batch_id": 182, "lines": 90, "collect_s": 0.035, "total_s": 0.053, "skipped": false, "files": 1, "data_rows": 89, "inserted": 89, "duplicates": 0, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T12:03:00.231570+00:00"}
+2026-12-20 12:03:05,370 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:03:05,509 INFO stream_events batch {"batch_id": 183, "lines": 163, "collect_s": 0.098, "total_s": 0.135, "skipped": false, "files": 2, "data_rows": 161, "inserted": 160, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T12:03:05.497872+00:00"}
+2026-12-20 12:03:10,160 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:03:10,240 INFO stream_events batch {"batch_id": 184, "lines": 162, "collect_s": 0.056, "total_s": 0.078, "skipped": false, "files": 2, "data_rows": 160, "inserted": 158, "duplicates": 0, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T12:03:10.232190+00:00"}
+2026-12-20 12:03:15,174 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:03:15,230 INFO stream_events batch {"batch_id": 185, "lines": 86, "collect_s": 0.038, "total_s": 0.054, "skipped": false, "files": 1, "data_rows": 85, "inserted": 82, "duplicates": 0, "conflicts": 1, "quarantined": 2, "committed_at": "2026-12-20T12:03:15.224081+00:00"}
+2026-12-20 12:03:20,179 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:03:20,260 INFO stream_events batch {"batch_id": 186, "lines": 149, "collect_s": 0.059, "total_s": 0.08, "skipped": false, "files": 2, "data_rows": 147, "inserted": 142, "duplicates": 1, "conflicts": 2, "quarantined": 2, "committed_at": "2026-12-20T12:03:20.253053+00:00"}
+2026-12-20 12:03:25,269 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:03:25,392 INFO stream_events batch {"batch_id": 187, "lines": 148, "collect_s": 0.099, "total_s": 0.122, "skipped": false, "files": 2, "data_rows": 146, "inserted": 144, "duplicates": 0, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T12:03:25.385710+00:00"}
+2026-12-20 12:03:30,167 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:03:30,226 INFO stream_events batch {"batch_id": 188, "lines": 113, "collect_s": 0.039, "total_s": 0.057, "skipped": false, "files": 1, "data_rows": 112, "inserted": 112, "duplicates": 0, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T12:03:30.219055+00:00"}
+2026-12-20 12:03:35,167 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:03:35,237 INFO stream_events batch {"batch_id": 189, "lines": 178, "collect_s": 0.048, "total_s": 0.068, "skipped": false, "files": 2, "data_rows": 176, "inserted": 175, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T12:03:35.231175+00:00"}
+2026-12-20 12:03:40,216 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:03:40,303 INFO stream_events batch {"batch_id": 190, "lines": 177, "collect_s": 0.064, "total_s": 0.085, "skipped": false, "files": 2, "data_rows": 175, "inserted": 172, "duplicates": 1, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T12:03:40.296950+00:00"}
+2026-12-20 12:03:45,233 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:03:45,309 INFO stream_events batch {"batch_id": 191, "lines": 45, "collect_s": 0.053, "total_s": 0.074, "skipped": false, "files": 1, "data_rows": 44, "inserted": 43, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T12:03:45.299285+00:00"}
+2026-12-20 12:03:50,165 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:03:50,248 INFO stream_events batch {"batch_id": 192, "lines": 164, "collect_s": 0.06, "total_s": 0.081, "skipped": false, "files": 2, "data_rows": 162, "inserted": 160, "duplicates": 0, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T12:03:50.242556+00:00"}
+2026-12-20 12:03:55,179 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:03:55,239 INFO stream_events batch {"batch_id": 193, "lines": 109, "collect_s": 0.041, "total_s": 0.059, "skipped": false, "files": 1, "data_rows": 108, "inserted": 107, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T12:03:55.231741+00:00"}
+2026-12-20 12:04:00,179 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:04:00,242 INFO stream_events batch {"batch_id": 194, "lines": 140, "collect_s": 0.041, "total_s": 0.061, "skipped": false, "files": 2, "data_rows": 138, "inserted": 137, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T12:04:00.236189+00:00"}
+2026-12-20 12:04:05,160 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:04:05,233 INFO stream_events batch {"batch_id": 195, "lines": 112, "collect_s": 0.054, "total_s": 0.071, "skipped": false, "files": 2, "data_rows": 110, "inserted": 108, "duplicates": 0, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T12:04:05.227938+00:00"}
+2026-12-20 12:04:10,171 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:04:10,228 INFO stream_events batch {"batch_id": 196, "lines": 61, "collect_s": 0.039, "total_s": 0.056, "skipped": false, "files": 1, "data_rows": 60, "inserted": 59, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T12:04:10.219787+00:00"}
+2026-12-20 12:04:15,160 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:04:15,238 INFO stream_events batch {"batch_id": 197, "lines": 160, "collect_s": 0.054, "total_s": 0.076, "skipped": false, "files": 2, "data_rows": 158, "inserted": 156, "duplicates": 0, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T12:04:15.230531+00:00"}
+2026-12-20 12:04:20,162 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:04:20,259 INFO stream_events batch {"batch_id": 198, "lines": 168, "collect_s": 0.058, "total_s": 0.095, "skipped": false, "files": 2, "data_rows": 166, "inserted": 162, "duplicates": 0, "conflicts": 2, "quarantined": 2, "committed_at": "2026-12-20T12:04:20.248663+00:00"}
+2026-12-20 12:04:25,185 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:04:25,257 INFO stream_events batch {"batch_id": 199, "lines": 67, "collect_s": 0.048, "total_s": 0.07, "skipped": false, "files": 1, "data_rows": 66, "inserted": 63, "duplicates": 0, "conflicts": 0, "quarantined": 3, "committed_at": "2026-12-20T12:04:25.247190+00:00"}
+2026-12-20 12:04:30,155 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:04:30,237 INFO stream_events batch {"batch_id": 200, "lines": 170, "collect_s": 0.058, "total_s": 0.081, "skipped": false, "files": 2, "data_rows": 168, "inserted": 156, "duplicates": 6, "conflicts": 3, "quarantined": 3, "committed_at": "2026-12-20T12:04:30.230354+00:00"}
+2026-12-20 12:04:35,155 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:04:35,237 INFO stream_events batch {"batch_id": 201, "lines": 198, "collect_s": 0.057, "total_s": 0.08, "skipped": false, "files": 2, "data_rows": 197, "inserted": 195, "duplicates": 0, "conflicts": 2, "quarantined": 0, "committed_at": "2026-12-20T12:04:35.231230+00:00"}
+2026-12-20 12:04:40,157 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:04:40,217 INFO stream_events batch {"batch_id": 202, "lines": 114, "collect_s": 0.039, "total_s": 0.059, "skipped": false, "files": 1, "data_rows": 113, "inserted": 111, "duplicates": 0, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T12:04:40.209338+00:00"}
+2026-12-20 12:04:45,166 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:04:45,239 INFO stream_events batch {"batch_id": 203, "lines": 143, "collect_s": 0.052, "total_s": 0.071, "skipped": false, "files": 2, "data_rows": 141, "inserted": 140, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T12:04:45.232718+00:00"}
+2026-12-20 12:04:50,235 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:04:50,314 INFO stream_events batch {"batch_id": 204, "lines": 173, "collect_s": 0.055, "total_s": 0.077, "skipped": false, "files": 2, "data_rows": 171, "inserted": 164, "duplicates": 3, "conflicts": 0, "quarantined": 4, "committed_at": "2026-12-20T12:04:50.306569+00:00"}
+2026-12-20 12:04:55,174 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:04:55,226 INFO stream_events batch {"batch_id": 205, "lines": 51, "collect_s": 0.034, "total_s": 0.05, "skipped": false, "files": 1, "data_rows": 50, "inserted": 49, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T12:04:55.218498+00:00"}
+2026-12-20 12:05:00,162 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:05:00,244 INFO stream_events batch {"batch_id": 206, "lines": 202, "collect_s": 0.056, "total_s": 0.08, "skipped": false, "files": 2, "data_rows": 200, "inserted": 194, "duplicates": 3, "conflicts": 0, "quarantined": 3, "committed_at": "2026-12-20T12:05:00.236705+00:00"}
+2026-12-20 12:05:05,177 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:05:05,270 INFO stream_events batch {"batch_id": 207, "lines": 176, "collect_s": 0.068, "total_s": 0.091, "skipped": false, "files": 2, "data_rows": 174, "inserted": 169, "duplicates": 0, "conflicts": 4, "quarantined": 1, "committed_at": "2026-12-20T12:05:05.262698+00:00"}
+2026-12-20 12:05:10,161 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:05:10,215 INFO stream_events batch {"batch_id": 208, "lines": 59, "collect_s": 0.035, "total_s": 0.052, "skipped": false, "files": 1, "data_rows": 58, "inserted": 56, "duplicates": 0, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T12:05:10.207138+00:00"}
+2026-12-20 12:05:15,302 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:05:15,358 INFO stream_events batch {"batch_id": 209, "lines": 105, "collect_s": 0.036, "total_s": 0.054, "skipped": false, "files": 2, "data_rows": 103, "inserted": 97, "duplicates": 5, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T12:05:15.351770+00:00"}
+2026-12-20 12:05:20,190 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:05:20,283 INFO stream_events batch {"batch_id": 210, "lines": 153, "collect_s": 0.066, "total_s": 0.091, "skipped": false, "files": 2, "data_rows": 151, "inserted": 147, "duplicates": 0, "conflicts": 2, "quarantined": 2, "committed_at": "2026-12-20T12:05:20.274101+00:00"}
+2026-12-20 12:05:25,266 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:05:25,320 INFO stream_events batch {"batch_id": 211, "lines": 89, "collect_s": 0.036, "total_s": 0.052, "skipped": false, "files": 1, "data_rows": 88, "inserted": 86, "duplicates": 0, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T12:05:25.314263+00:00"}
+2026-12-20 12:05:30,330 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:05:30,412 INFO stream_events batch {"batch_id": 212, "lines": 150, "collect_s": 0.056, "total_s": 0.079, "skipped": false, "files": 2, "data_rows": 148, "inserted": 146, "duplicates": 1, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T12:05:30.404238+00:00"}
+2026-12-20 12:05:35,210 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:05:35,382 INFO stream_events batch {"batch_id": 213, "lines": 192, "collect_s": 0.097, "total_s": 0.17, "skipped": false, "files": 2, "data_rows": 190, "inserted": 186, "duplicates": 1, "conflicts": 0, "quarantined": 3, "committed_at": "2026-12-20T12:05:35.369205+00:00"}
+2026-12-20 12:05:40,196 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:05:40,252 INFO stream_events batch {"batch_id": 214, "lines": 47, "collect_s": 0.04, "total_s": 0.054, "skipped": false, "files": 1, "data_rows": 46, "inserted": 46, "duplicates": 0, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T12:05:40.246958+00:00"}
+2026-12-20 12:05:45,189 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:05:45,259 INFO stream_events batch {"batch_id": 215, "lines": 171, "collect_s": 0.048, "total_s": 0.068, "skipped": false, "files": 2, "data_rows": 169, "inserted": 168, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T12:05:45.253783+00:00"}
+2026-12-20 12:05:50,206 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:05:50,279 INFO stream_events batch {"batch_id": 216, "lines": 93, "collect_s": 0.056, "total_s": 0.071, "skipped": false, "files": 2, "data_rows": 91, "inserted": 90, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T12:05:50.273846+00:00"}
+2026-12-20 12:05:55,189 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:05:55,243 INFO stream_events batch {"batch_id": 217, "lines": 107, "collect_s": 0.036, "total_s": 0.053, "skipped": false, "files": 1, "data_rows": 106, "inserted": 102, "duplicates": 0, "conflicts": 0, "quarantined": 4, "committed_at": "2026-12-20T12:05:55.237937+00:00"}
+2026-12-20 12:06:00,213 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:06:00,274 INFO stream_events batch {"batch_id": 218, "lines": 168, "collect_s": 0.039, "total_s": 0.06, "skipped": false, "files": 2, "data_rows": 166, "inserted": 164, "duplicates": 2, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T12:06:00.268670+00:00"}
+2026-12-20 12:06:05,201 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:06:05,278 INFO stream_events batch {"batch_id": 219, "lines": 103, "collect_s": 0.055, "total_s": 0.075, "skipped": false, "files": 2, "data_rows": 101, "inserted": 99, "duplicates": 0, "conflicts": 1, "quarantined": 1, "committed_at": "2026-12-20T12:06:05.272522+00:00"}
+2026-12-20 12:06:10,192 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:06:10,241 INFO stream_events batch {"batch_id": 220, "lines": 46, "collect_s": 0.034, "total_s": 0.048, "skipped": false, "files": 1, "data_rows": 45, "inserted": 45, "duplicates": 0, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T12:06:10.235827+00:00"}
+2026-12-20 12:06:15,196 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:06:15,255 INFO stream_events batch {"batch_id": 221, "lines": 141, "collect_s": 0.038, "total_s": 0.058, "skipped": false, "files": 2, "data_rows": 139, "inserted": 134, "duplicates": 0, "conflicts": 3, "quarantined": 2, "committed_at": "2026-12-20T12:06:15.249877+00:00"}
+2026-12-20 12:06:20,187 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:06:20,278 INFO stream_events batch {"batch_id": 222, "lines": 197, "collect_s": 0.064, "total_s": 0.09, "skipped": false, "files": 2, "data_rows": 195, "inserted": 191, "duplicates": 0, "conflicts": 0, "quarantined": 4, "committed_at": "2026-12-20T12:06:20.271239+00:00"}
+2026-12-20 12:06:25,200 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:06:25,254 INFO stream_events batch {"batch_id": 223, "lines": 118, "collect_s": 0.036, "total_s": 0.053, "skipped": false, "files": 1, "data_rows": 117, "inserted": 116, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T12:06:25.248600+00:00"}
+2026-12-20 12:06:30,181 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:06:30,242 INFO stream_events batch {"batch_id": 224, "lines": 147, "collect_s": 0.041, "total_s": 0.059, "skipped": false, "files": 2, "data_rows": 145, "inserted": 143, "duplicates": 0, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T12:06:30.236288+00:00"}
+2026-12-20 12:06:35,164 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:06:35,244 INFO stream_events batch {"batch_id": 225, "lines": 186, "collect_s": 0.057, "total_s": 0.078, "skipped": false, "files": 2, "data_rows": 184, "inserted": 181, "duplicates": 0, "conflicts": 0, "quarantined": 3, "committed_at": "2026-12-20T12:06:35.238075+00:00"}
+2026-12-20 12:06:40,182 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:06:40,240 INFO stream_events batch {"batch_id": 226, "lines": 105, "collect_s": 0.039, "total_s": 0.056, "skipped": false, "files": 1, "data_rows": 105, "inserted": 102, "duplicates": 0, "conflicts": 0, "quarantined": 3, "committed_at": "2026-12-20T12:06:40.235027+00:00"}
+2026-12-20 12:06:45,186 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:06:45,255 INFO stream_events batch {"batch_id": 227, "lines": 182, "collect_s": 0.043, "total_s": 0.067, "skipped": false, "files": 2, "data_rows": 180, "inserted": 176, "duplicates": 0, "conflicts": 0, "quarantined": 4, "committed_at": "2026-12-20T12:06:45.248767+00:00"}
+2026-12-20 12:06:50,210 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:06:50,280 INFO stream_events batch {"batch_id": 228, "lines": 146, "collect_s": 0.049, "total_s": 0.069, "skipped": false, "files": 2, "data_rows": 144, "inserted": 141, "duplicates": 2, "conflicts": 1, "quarantined": 0, "committed_at": "2026-12-20T12:06:50.271822+00:00"}
+2026-12-20 12:06:55,181 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:06:55,277 INFO stream_events batch {"batch_id": 229, "lines": 111, "collect_s": 0.068, "total_s": 0.095, "skipped": false, "files": 1, "data_rows": 110, "inserted": 109, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T12:06:55.265184+00:00"}
+2026-12-20 12:07:00,188 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:07:00,242 INFO stream_events batch {"batch_id": 230, "lines": 114, "collect_s": 0.035, "total_s": 0.052, "skipped": false, "files": 2, "data_rows": 112, "inserted": 111, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T12:07:00.236046+00:00"}
+2026-12-20 12:07:05,165 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:07:05,242 INFO stream_events batch {"batch_id": 231, "lines": 194, "collect_s": 0.052, "total_s": 0.074, "skipped": false, "files": 2, "data_rows": 192, "inserted": 190, "duplicates": 0, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T12:07:05.234174+00:00"}
+2026-12-20 12:07:10,203 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:07:10,286 INFO stream_events batch {"batch_id": 232, "lines": 111, "collect_s": 0.051, "total_s": 0.081, "skipped": false, "files": 1, "data_rows": 110, "inserted": 109, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T12:07:10.274189+00:00"}
+2026-12-20 12:07:15,201 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:07:15,263 INFO stream_events batch {"batch_id": 233, "lines": 162, "collect_s": 0.039, "total_s": 0.06, "skipped": false, "files": 2, "data_rows": 160, "inserted": 157, "duplicates": 2, "conflicts": 1, "quarantined": 0, "committed_at": "2026-12-20T12:07:15.255389+00:00"}
+2026-12-20 12:07:20,191 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:07:20,275 INFO stream_events batch {"batch_id": 234, "lines": 141, "collect_s": 0.057, "total_s": 0.082, "skipped": false, "files": 2, "data_rows": 139, "inserted": 138, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T12:07:20.267275+00:00"}
+2026-12-20 12:07:25,192 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:07:25,256 INFO stream_events batch {"batch_id": 235, "lines": 75, "collect_s": 0.046, "total_s": 0.063, "skipped": false, "files": 1, "data_rows": 74, "inserted": 71, "duplicates": 3, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T12:07:25.248834+00:00"}
+2026-12-20 12:07:30,161 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:07:30,223 INFO stream_events batch {"batch_id": 236, "lines": 158, "collect_s": 0.038, "total_s": 0.06, "skipped": false, "files": 2, "data_rows": 156, "inserted": 153, "duplicates": 3, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T12:07:30.215913+00:00"}
+2026-12-20 12:07:35,176 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:07:35,255 INFO stream_events batch {"batch_id": 237, "lines": 193, "collect_s": 0.055, "total_s": 0.078, "skipped": false, "files": 2, "data_rows": 191, "inserted": 189, "duplicates": 0, "conflicts": 1, "quarantined": 1, "committed_at": "2026-12-20T12:07:35.249436+00:00"}
+2026-12-20 12:07:40,175 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:07:40,245 INFO stream_events batch {"batch_id": 238, "lines": 65, "collect_s": 0.05, "total_s": 0.068, "skipped": false, "files": 1, "data_rows": 64, "inserted": 63, "duplicates": 0, "conflicts": 0, "quarantined": 1, "committed_at": "2026-12-20T12:07:40.237861+00:00"}
+2026-12-20 12:07:45,175 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:07:45,237 INFO stream_events batch {"batch_id": 239, "lines": 108, "collect_s": 0.043, "total_s": 0.061, "skipped": false, "files": 2, "data_rows": 106, "inserted": 106, "duplicates": 0, "conflicts": 0, "quarantined": 0, "committed_at": "2026-12-20T12:07:45.230301+00:00"}
+2026-12-20 12:07:50,170 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:07:50,249 INFO stream_events batch {"batch_id": 240, "lines": 174, "collect_s": 0.055, "total_s": 0.077, "skipped": false, "files": 2, "data_rows": 172, "inserted": 170, "duplicates": 0, "conflicts": 0, "quarantined": 2, "committed_at": "2026-12-20T12:07:50.241214+00:00"}
+2026-12-20 12:08:00,199 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:08:00,320 INFO stream_events batch {"batch_id": 241, "lines": 517, "collect_s": 0.079, "total_s": 0.119, "skipped": false, "files": 6, "data_rows": 511, "inserted": 0, "duplicates": 505, "conflicts": 0, "quarantined": 6, "committed_at": "2026-12-20T12:08:00.313513+00:00"}
+2026-12-20 12:08:05,190 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:08:05,389 INFO stream_events batch {"batch_id": 242, "lines": 999, "collect_s": 0.138, "total_s": 0.197, "skipped": false, "files": 13, "data_rows": 986, "inserted": 0, "duplicates": 972, "conflicts": 1, "quarantined": 13, "committed_at": "2026-12-20T12:08:05.378163+00:00"}
+2026-12-20 12:08:10,187 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:08:10,376 INFO stream_events batch {"batch_id": 243, "lines": 904, "collect_s": 0.137, "total_s": 0.187, "skipped": false, "files": 12, "data_rows": 892, "inserted": 0, "duplicates": 875, "conflicts": 6, "quarantined": 11, "committed_at": "2026-12-20T12:08:10.368567+00:00"}
+2026-12-20 12:08:15,208 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:08:15,383 INFO stream_events batch {"batch_id": 244, "lines": 1116, "collect_s": 0.12, "total_s": 0.174, "skipped": false, "files": 13, "data_rows": 1103, "inserted": 0, "duplicates": 1095, "conflicts": 1, "quarantined": 7, "committed_at": "2026-12-20T12:08:15.375365+00:00"}
+2026-12-20 12:08:20,184 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:08:20,333 INFO stream_events batch {"batch_id": 245, "lines": 821, "collect_s": 0.103, "total_s": 0.147, "skipped": false, "files": 12, "data_rows": 809, "inserted": 0, "duplicates": 800, "conflicts": 3, "quarantined": 6, "committed_at": "2026-12-20T12:08:20.325990+00:00"}
+2026-12-20 12:08:25,155 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:08:25,323 INFO stream_events batch {"batch_id": 246, "lines": 1150, "collect_s": 0.107, "total_s": 0.166, "skipped": false, "files": 12, "data_rows": 1138, "inserted": 0, "duplicates": 1125, "conflicts": 2, "quarantined": 11, "committed_at": "2026-12-20T12:08:25.315353+00:00"}
+2026-12-20 12:08:30,179 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:08:30,364 INFO stream_events batch {"batch_id": 247, "lines": 998, "collect_s": 0.127, "total_s": 0.183, "skipped": false, "files": 13, "data_rows": 985, "inserted": 0, "duplicates": 967, "conflicts": 8, "quarantined": 10, "committed_at": "2026-12-20T12:08:30.355166+00:00"}
+2026-12-20 12:08:35,183 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:08:35,350 INFO stream_events batch {"batch_id": 248, "lines": 1086, "collect_s": 0.115, "total_s": 0.165, "skipped": false, "files": 12, "data_rows": 1074, "inserted": 0, "duplicates": 1062, "conflicts": 4, "quarantined": 8, "committed_at": "2026-12-20T12:08:35.342759+00:00"}
+2026-12-20 12:08:40,210 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:08:40,481 INFO stream_events batch {"batch_id": 249, "lines": 1147, "collect_s": 0.193, "total_s": 0.269, "skipped": false, "files": 13, "data_rows": 1134, "inserted": 0, "duplicates": 1119, "conflicts": 1, "quarantined": 14, "committed_at": "2026-12-20T12:08:40.472267+00:00"}
+2026-12-20 12:08:45,200 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:08:45,355 INFO stream_events batch {"batch_id": 250, "lines": 959, "collect_s": 0.103, "total_s": 0.152, "skipped": false, "files": 12, "data_rows": 947, "inserted": 0, "duplicates": 933, "conflicts": 3, "quarantined": 11, "committed_at": "2026-12-20T12:08:45.345843+00:00"}
+2026-12-20 12:08:50,194 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:08:50,412 INFO stream_events batch {"batch_id": 251, "lines": 981, "collect_s": 0.138, "total_s": 0.216, "skipped": false, "files": 13, "data_rows": 968, "inserted": 0, "duplicates": 952, "conflicts": 2, "quarantined": 14, "committed_at": "2026-12-20T12:08:50.404042+00:00"}
+2026-12-20 12:08:55,189 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:08:55,340 INFO stream_events batch {"batch_id": 252, "lines": 1051, "collect_s": 0.099, "total_s": 0.149, "skipped": false, "files": 12, "data_rows": 1040, "inserted": 0, "duplicates": 1021, "conflicts": 5, "quarantined": 14, "committed_at": "2026-12-20T12:08:55.331288+00:00"}
+2026-12-20 12:09:00,197 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:09:00,354 INFO stream_events batch {"batch_id": 253, "lines": 971, "collect_s": 0.107, "total_s": 0.156, "skipped": false, "files": 13, "data_rows": 958, "inserted": 0, "duplicates": 940, "conflicts": 6, "quarantined": 12, "committed_at": "2026-12-20T12:09:00.345664+00:00"}
+2026-12-20 12:09:05,213 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:09:05,350 INFO stream_events batch {"batch_id": 254, "lines": 829, "collect_s": 0.09, "total_s": 0.135, "skipped": false, "files": 12, "data_rows": 817, "inserted": 0, "duplicates": 804, "conflicts": 4, "quarantined": 9, "committed_at": "2026-12-20T12:09:05.343409+00:00"}
+2026-12-20 12:09:10,193 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:09:10,347 INFO stream_events batch {"batch_id": 255, "lines": 1081, "collect_s": 0.101, "total_s": 0.152, "skipped": false, "files": 12, "data_rows": 1070, "inserted": 0, "duplicates": 1052, "conflicts": 1, "quarantined": 17, "committed_at": "2026-12-20T12:09:10.336879+00:00"}
+2026-12-20 12:09:15,193 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:09:15,370 INFO stream_events batch {"batch_id": 256, "lines": 1066, "collect_s": 0.118, "total_s": 0.175, "skipped": false, "files": 13, "data_rows": 1053, "inserted": 0, "duplicates": 1046, "conflicts": 1, "quarantined": 6, "committed_at": "2026-12-20T12:09:15.358994+00:00"}
+2026-12-20 12:09:20,279 INFO py4j.clientserver Received command c on object id p0
+2026-12-20 12:09:20,414 INFO stream_events batch {"batch_id": 257, "lines": 540, "collect_s": 0.09, "total_s": 0.133, "skipped": false, "files": 7, "data_rows": 533, "inserted": 0, "duplicates": 528, "conflicts": 1, "quarantined": 4, "committed_at": "2026-12-20T12:09:20.407222+00:00"}

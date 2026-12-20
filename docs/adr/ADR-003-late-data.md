@@ -2,13 +2,13 @@
 
 * Status: accepted
 * Date: 2026-12-17
-* Related: ADR-002, data_findings.md F-08, `results/diagnosis/profile_normal.json`
+* Related: ADR-002, data_findings.md F-08, `results/diagnosis/profile_e2e_run.json`
 
 ## Context
 
 An event can reach us long after it happened. Measured on a 20-minute normal
 feed (30,869 distinct events, `arrival_lag_bands_first_copies` in
-`results/diagnosis/profile_normal.json`), as the time between the event and
+`results/diagnosis/profile_e2e_run.json`), as the time between the event and
 its file landing:
 
 | Arrival delay | Events | Share |

@@ -1,20 +1,20 @@
 feed vs database reconciliation
-  checked_at             2026-12-17T12:58:04+00:00
-  files_read             600
+  checked_at             2026-12-19T22:18:28+00:00
+  files_read             598
   files_in_flight        0
-  lines                  48264
-  header_lines           589
+  lines                  48024
+  header_lines           587
   blank_lines            0
-  data_rows              47675
-  inserted               30987
-  duplicates             16023
+  data_rows              47437
+  inserted               30869
+  duplicates             15905
   conflicts              149
-  quarantined            516
-  events_in_table        30987
-  scoreboard_total       30859
-  events_counted_live    30859
-  purchases_by_day       [['2026-12-16', 1, 1, '2458.68'], ['2026-12-17', 873, 1223, '1893495.81']]
-  rows balance: 47675 = 30987 inserted + 16023 duplicates + 149 conflicts + 516 quarantined
+  quarantined            514
+  events_in_table        30869
+  scoreboard_total       30741
+  events_counted_live    30741
+  purchases_by_day       [['2026-12-18', 1, 1, '2458.68'], ['2026-12-19', 872, 1222, '1891250.34']]
+  rows balance: 47437 = 30869 inserted + 15905 duplicates + 149 conflicts + 514 quarantined
   [PASS] every file the database read is on disk  (0 missing)
   [PASS] per-file outcome counts match  (0 files differ)
   [PASS] no event lost  (0 expected ids not stored)
@@ -22,6 +22,6 @@ feed vs database reconciliation
   [PASS] stored content equals the first copy received  (0 differ)
   [PASS] event ids unique in the table  (primary key)
   [PASS] scoreboard equals counts re-derived from the files  (0 minute x category cells differ)
-  [PASS] scoreboard total equals events counted live  (scoreboard 30859 vs events 30859)
-  [PASS] quarantine reasons match  (expected {'bad_quantity': 268, 'truncated_row': 118, 'bad_event_time': 130} stored {'bad_event_time': 130, 'bad_quantity': 268, 'truncated_row': 118})
+  [PASS] scoreboard total equals events counted live  (scoreboard 30741 vs events 30741)
+  [PASS] quarantine reasons match  (expected {'bad_quantity': 268, 'truncated_row': 116, 'bad_event_time': 130} stored {'bad_event_time': 130, 'bad_quantity': 268, 'truncated_row': 116})
 RESULT: PASS

@@ -33,7 +33,7 @@ first batch. The alert inbox is http://localhost:8025.
 
 The landing folder and the checkpoint live in Docker volumes, not in folders
 you can open on your machine (a Windows shared folder is too slow: listing a
-day of files takes 35 s there). Look at them with `.\kk.ps1 ls` (newest feed
+day of files takes 22 s there). Look at them with `.\kk.ps1 ls` (newest feed
 files) and `.\kk.ps1 cat-log <name>` (logs).
 
 ## 2. Stop and restart
@@ -137,6 +137,10 @@ true` in the log). Either way: nothing lost, nothing counted twice.
 
 ## 7. Drill 2: a scoreboard change the checkpoint cannot absorb
 
+Rehearsed end to end on 2026-12-20 (scoreboard by 5 minutes and device, checkpoint
+kept, 30 s from `stop` to the first batch on the new code); outputs in
+`results/drill2_rehearsal/`.
+
 Nana asks for a different scoreboard (for example by 5 minutes and device
 instead of by minute). Principle: the scoreboard is always rebuildable from
 `live.events`, so history never has to be replayed from files; the switch
@@ -190,8 +194,8 @@ on. All counting is in PostgreSQL.
 
 * **Never delete it while the job is running.**
 * **Never edit, move or delete single files inside it.** Spark keeps a hidden
-  checksum beside each file; moving one without the other stopped the job in
-  rehearsal (postmortem.md). Move the whole folder or nothing.
+  checksum beside each file; moving one without the other can stop the job.
+  Move the whole folder or nothing.
 * Deleting it is **safe for the numbers** but costly: the next start re-reads
   every file in `landing/live/`, and each old line is checked and classified
   as a duplicate. Slow (proportional to the folder size), not wrong.

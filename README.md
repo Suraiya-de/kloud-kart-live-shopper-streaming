@@ -35,6 +35,10 @@ time); use new names or `-Reset`:
 
 Mail from both alerts lands in Mailpit: http://localhost:8025.
 
+On the machine in the Machine section below, the first run took 22 min 29 s from
+`containers up` to `done` (feed 20 min 9 s, re-upload and checks 1 min 31 s; a repeat run took 22 min 30 s), after a
+one-off image build of 6 min 52 s that depends on your connection.
+
 ## Run the unit tests
 
 The parsing contract has dependency-free regression tests. Use Python 3.10 or
@@ -77,7 +81,7 @@ The raw logs in `results/` were produced with the earlier bash version of these 
 python jobs\cart_stall_sizing.py 0.2148 48.95  # alert sizing (results/cart_stall/sizing.txt)
 .\kk.ps1 sql-file sql\90_diagnosis_queries.sql
 .\kk.ps1 sql-file sql\92_impact_if_uncaught.sql
-.\kk.ps1 sql-file sql\91_latency_summary.sql -v "from='2026-12-17 10:07:00+00'" -v "to='2026-12-17 10:30:00+00'"
+.\kk.ps1 sql-file sql\91_latency_summary.sql -v "from='2026-12-19 21:56:00+00'" -v "to='2026-12-19 22:19:00+00'"
 ```
 
 ## Where things are
@@ -88,8 +92,8 @@ python jobs\cart_stall_sizing.py 0.2148 48.95  # alert sizing (results/cart_stal
 | 2. Pipeline and SQL | `jobs/stream_events.py`, `jobs/kk_parse.py`, `jobs/kk_sink.py`, `sql/01_schema.sql`, `sql/02_views.sql`, `sql/03_roles.sql` |
 | 3. ADRs: writing to PostgreSQL, duplicate safety, late data; latency | `docs/adr/ADR-001..003`, `latency_report.md` |
 | 4. Load test and "Is Spark justified?" | `loadtest/`, `results/loadtest/`, `docs/adr/ADR-004-is-spark-justified.md` |
-| 5. Freshness alert | `jobs/freshness_alert.py`, `docs/adr/ADR-005-freshness-alert.md`, `results/alert/` |
-| 6. Runbook and post-mortem | `runbook.md`, `postmortem.md`, `results/drill1_rehearsal/`; Drill 2 prepared, not rehearsed: `results/drill2_rehearsal/README.md` |
+| 5. Freshness alert | `jobs/freshness_alert.py`, `docs/adr/ADR-005-freshness-alert.md`, `results/drill1_rehearsal/` |
+| 6. Runbook and post-mortem | `runbook.md`, `postmortem.md`, `results/drill1_rehearsal/`; Drill 2 rehearsed 2026-12-20: `results/drill2_rehearsal/README.md` |
 | 7. Memo to Nana | `docs/memo.md` |
 | 8. Improvement: cart-stall alert | `jobs/cart_stall_alert.py`, `docs/adr/ADR-007-cart-stall-alert.md`, `results/cart_stall/` |
 | Parser regression tests | `tests/test_kk_rules.py` |

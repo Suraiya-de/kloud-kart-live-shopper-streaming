@@ -1,62 +1,60 @@
-2026-12-17 12:36:12,569 INFO cart_stall_alert checking every 60 s; fire below 50% of normal, clear at 80%; mail to sales-ops@kloudkart.example
-2026-12-17 12:43:12,887 INFO cart_stall_alert Phones and Accessories window 12:36-12:41 cart_adds=300 purchases=75 per100=25.0 normal=21.5 limit=10.8
-2026-12-17 12:44:12,924 INFO cart_stall_alert Appliances window 12:36-12:42 cart_adds=259 purchases=75 per100=29.0 normal=21.5 limit=10.8
-2026-12-17 12:44:12,929 INFO cart_stall_alert Fashion window 12:36-12:42 cart_adds=250 purchases=51 per100=20.4 normal=21.5 limit=10.8
-2026-12-17 12:44:12,934 INFO cart_stall_alert Groceries window 12:36-12:42 cart_adds=266 purchases=55 per100=20.7 normal=21.5 limit=10.8
-2026-12-17 12:44:12,938 INFO cart_stall_alert Phones and Accessories window 12:37-12:42 cart_adds=302 purchases=68 per100=22.5 normal=21.5 limit=10.8
-2026-12-17 12:45:12,979 INFO cart_stall_alert Appliances window 12:37-12:43 cart_adds=257 purchases=72 per100=28.0 normal=21.5 limit=10.8
-2026-12-17 12:45:12,983 INFO cart_stall_alert Fashion window 12:37-12:43 cart_adds=270 purchases=59 per100=21.9 normal=21.5 limit=10.8
-2026-12-17 12:45:12,988 INFO cart_stall_alert Groceries window 12:37-12:43 cart_adds=282 purchases=57 per100=20.2 normal=21.5 limit=10.8
-2026-12-17 12:45:12,992 INFO cart_stall_alert Phones and Accessories window 12:38-12:43 cart_adds=306 purchases=70 per100=22.9 normal=21.5 limit=10.8
-2026-12-17 12:46:13,017 INFO cart_stall_alert Appliances window 12:38-12:44 cart_adds=255 purchases=64 per100=25.1 normal=21.5 limit=10.8
-2026-12-17 12:46:13,021 INFO cart_stall_alert Fashion window 12:38-12:44 cart_adds=268 purchases=59 per100=22.0 normal=21.5 limit=10.8
-2026-12-17 12:46:13,025 INFO cart_stall_alert Groceries window 12:38-12:44 cart_adds=285 purchases=54 per100=18.9 normal=21.5 limit=10.8
-2026-12-17 12:46:13,029 INFO cart_stall_alert Phones and Accessories window 12:39-12:44 cart_adds=296 purchases=70 per100=23.6 normal=21.5 limit=10.8
-2026-12-17 12:47:13,068 INFO cart_stall_alert Appliances window 12:39-12:45 cart_adds=255 purchases=62 per100=24.3 normal=21.5 limit=10.8
-2026-12-17 12:47:13,071 INFO cart_stall_alert Fashion window 12:39-12:45 cart_adds=275 purchases=63 per100=22.9 normal=21.5 limit=10.8
-2026-12-17 12:47:13,074 INFO cart_stall_alert Groceries window 12:39-12:45 cart_adds=275 purchases=57 per100=20.7 normal=21.5 limit=10.8
-2026-12-17 12:47:13,076 INFO cart_stall_alert Phones and Accessories window 12:40-12:45 cart_adds=286 purchases=68 per100=23.8 normal=21.5 limit=10.8
-2026-12-17 12:48:13,101 INFO cart_stall_alert Appliances window 12:39-12:46 cart_adds=290 purchases=73 per100=25.2 normal=21.5 limit=10.8
-2026-12-17 12:48:13,103 INFO cart_stall_alert Fashion window 12:40-12:46 cart_adds=286 purchases=62 per100=21.7 normal=21.5 limit=10.8
-2026-12-17 12:48:13,106 INFO cart_stall_alert Groceries window 12:40-12:46 cart_adds=276 purchases=60 per100=21.7 normal=21.5 limit=10.8
-2026-12-17 12:48:13,108 INFO cart_stall_alert Phones and Accessories window 12:41-12:46 cart_adds=284 purchases=62 per100=21.8 normal=21.5 limit=10.8
-2026-12-17 12:49:13,157 INFO cart_stall_alert Appliances window 12:40-12:47 cart_adds=279 purchases=63 per100=22.6 normal=21.5 limit=10.8
-2026-12-17 12:49:13,160 INFO cart_stall_alert Fashion window 12:41-12:47 cart_adds=288 purchases=63 per100=21.9 normal=21.5 limit=10.8
-2026-12-17 12:49:13,163 INFO cart_stall_alert Groceries window 12:41-12:47 cart_adds=280 purchases=58 per100=20.7 normal=21.5 limit=10.8
-2026-12-17 12:49:13,166 INFO cart_stall_alert Phones and Accessories window 12:42-12:47 cart_adds=276 purchases=63 per100=22.8 normal=21.5 limit=10.8
-2026-12-17 12:50:13,210 INFO cart_stall_alert Appliances window 12:41-12:48 cart_adds=297 purchases=56 per100=18.9 normal=21.5 limit=10.8
-2026-12-17 12:50:13,213 INFO cart_stall_alert Fashion window 12:42-12:48 cart_adds=280 purchases=62 per100=22.1 normal=21.5 limit=10.8
-2026-12-17 12:50:13,215 INFO cart_stall_alert Groceries window 12:42-12:48 cart_adds=271 purchases=51 per100=18.8 normal=21.5 limit=10.8
-2026-12-17 12:50:13,217 INFO cart_stall_alert Phones and Accessories window 12:43-12:48 cart_adds=277 purchases=64 per100=23.1 normal=21.5 limit=10.8
-2026-12-17 12:51:13,280 INFO cart_stall_alert Appliances window 12:43-12:49 cart_adds=255 purchases=50 per100=19.6 normal=21.5 limit=10.8
-2026-12-17 12:51:13,290 INFO cart_stall_alert Fashion window 12:43-12:49 cart_adds=266 purchases=62 per100=23.3 normal=21.5 limit=10.8
-2026-12-17 12:51:13,296 INFO cart_stall_alert Groceries window 12:43-12:49 cart_adds=266 purchases=52 per100=19.5 normal=21.5 limit=10.8
-2026-12-17 12:51:13,302 INFO cart_stall_alert Phones and Accessories window 12:44-12:49 cart_adds=283 purchases=62 per100=21.9 normal=23.1 limit=11.6
-2026-12-17 12:52:13,323 INFO cart_stall_alert Appliances window 12:44-12:50 cart_adds=262 purchases=50 per100=19.1 normal=21.5 limit=10.8
-2026-12-17 12:52:13,325 INFO cart_stall_alert Fashion window 12:44-12:50 cart_adds=278 purchases=66 per100=23.7 normal=21.5 limit=10.8
-2026-12-17 12:52:13,327 INFO cart_stall_alert Groceries window 12:44-12:50 cart_adds=270 purchases=56 per100=20.7 normal=21.5 limit=10.8
-2026-12-17 12:52:13,330 INFO cart_stall_alert Phones and Accessories window 12:45-12:50 cart_adds=310 purchases=64 per100=20.6 normal=23.6 limit=11.8
-2026-12-17 12:53:13,374 INFO cart_stall_alert Appliances window 12:45-12:51 cart_adds=274 purchases=56 per100=20.4 normal=21.5 limit=10.8
-2026-12-17 12:53:13,377 INFO cart_stall_alert Fashion window 12:45-12:51 cart_adds=266 purchases=65 per100=24.4 normal=21.5 limit=10.8
-2026-12-17 12:53:13,379 INFO cart_stall_alert Groceries window 12:46-12:51 cart_adds=251 purchases=45 per100=17.9 normal=21.5 limit=10.8
-2026-12-17 12:53:13,382 INFO cart_stall_alert Phones and Accessories window 12:47-12:51 cart_adds=252 purchases=58 per100=23.0 normal=22.6 limit=11.3
-2026-12-17 12:54:13,437 INFO cart_stall_alert Appliances window 12:47-12:52 cart_adds=259 purchases=55 per100=21.2 normal=21.5 limit=10.8
-2026-12-17 12:54:13,444 INFO cart_stall_alert Fashion window 12:46-12:52 cart_adds=257 purchases=62 per100=24.1 normal=21.5 limit=10.8
-2026-12-17 12:54:13,450 INFO cart_stall_alert Groceries window 12:46-12:52 cart_adds=295 purchases=61 per100=20.7 normal=21.5 limit=10.8
-2026-12-17 12:54:13,455 INFO cart_stall_alert Phones and Accessories window 12:47-12:52 cart_adds=311 purchases=71 per100=22.8 normal=22.8 limit=11.4
-2026-12-17 12:55:13,489 INFO cart_stall_alert Appliances window 12:48-12:53 cart_adds=251 purchases=56 per100=22.3 normal=24.3 limit=12.2
-2026-12-17 12:55:13,493 INFO cart_stall_alert Fashion window 12:46-12:53 cart_adds=303 purchases=71 per100=23.4 normal=21.5 limit=10.8
-2026-12-17 12:55:13,497 INFO cart_stall_alert Groceries window 12:47-12:53 cart_adds=288 purchases=60 per100=20.8 normal=19.5 limit=9.8
-2026-12-17 12:55:13,501 INFO cart_stall_alert Phones and Accessories window 12:48-12:53 cart_adds=309 purchases=62 per100=20.1 normal=22.8 limit=11.4
-2026-12-17 12:56:13,549 INFO cart_stall_alert Appliances window 12:48-12:54 cart_adds=294 purchases=64 per100=21.8 normal=24.4 limit=12.2
-2026-12-17 12:56:13,558 INFO cart_stall_alert Fashion window 12:48-12:54 cart_adds=259 purchases=59 per100=22.8 normal=21.3 limit=10.7
-2026-12-17 12:56:13,566 INFO cart_stall_alert Groceries window 12:48-12:54 cart_adds=286 purchases=57 per100=19.9 normal=19.7 limit=9.8
-2026-12-17 12:56:13,573 INFO cart_stall_alert Phones and Accessories window 12:49-12:54 cart_adds=300 purchases=64 per100=21.3 normal=22.6 limit=11.3
-2026-12-17 12:57:13,594 INFO cart_stall_alert Appliances window 12:49-12:55 cart_adds=289 purchases=60 per100=20.8 normal=24.3 limit=12.2
-2026-12-17 12:57:13,595 INFO cart_stall_alert Fashion window 12:49-12:55 cart_adds=258 purchases=57 per100=22.1 normal=21.9 limit=10.9
-2026-12-17 12:57:13,597 INFO cart_stall_alert Groceries window 12:49-12:55 cart_adds=286 purchases=56 per100=19.6 normal=19.7 limit=9.8
-2026-12-17 12:57:13,598 INFO cart_stall_alert Phones and Accessories window 12:50-12:55 cart_adds=290 purchases=58 per100=20.0 normal=22.5 limit=11.2
-2026-12-17 12:58:13,647 INFO cart_stall_alert Appliances window 12:50-12:56 cart_adds=301 purchases=63 per100=20.9 normal=23.7 limit=11.8
-2026-12-17 12:58:13,651 INFO cart_stall_alert Fashion window 12:49-12:56 cart_adds=303 purchases=68 per100=22.4 normal=21.9 limit=10.9
-2026-12-17 12:58:13,656 INFO cart_stall_alert Groceries window 12:50-12:56 cart_adds=284 purchases=52 per100=18.3 normal=20.1 limit=10.1
-2026-12-17 12:58:13,659 INFO cart_stall_alert Phones and Accessories window 12:51-12:56 cart_adds=303 purchases=61 per100=20.1 normal=22.8 limit=11.4
+2026-12-19 21:56:49,710 INFO cart_stall_alert checking every 60 s; fire below 50% of normal, clear at 80%; mail to sales-ops@kloudkart.example
+2026-12-19 22:03:50,044 INFO cart_stall_alert Phones and Accessories window 21:56-22:01 cart_adds=262 purchases=58 per100=22.1 normal=21.5 limit=10.8
+2026-12-19 22:04:50,092 INFO cart_stall_alert Groceries window 21:36-22:02 cart_adds=250 purchases=48 per100=19.2 normal=21.5 limit=10.8
+2026-12-19 22:04:50,096 INFO cart_stall_alert Phones and Accessories window 21:58-22:02 cart_adds=253 purchases=59 per100=23.3 normal=21.5 limit=10.8
+2026-12-19 22:05:50,142 INFO cart_stall_alert Appliances window 21:57-22:03 cart_adds=261 purchases=74 per100=28.4 normal=21.5 limit=10.8
+2026-12-19 22:05:50,146 INFO cart_stall_alert Fashion window 21:57-22:03 cart_adds=256 purchases=51 per100=19.9 normal=21.5 limit=10.8
+2026-12-19 22:05:50,150 INFO cart_stall_alert Groceries window 21:57-22:03 cart_adds=271 purchases=57 per100=21.0 normal=21.5 limit=10.8
+2026-12-19 22:05:50,153 INFO cart_stall_alert Phones and Accessories window 21:58-22:03 cart_adds=313 purchases=67 per100=21.4 normal=21.5 limit=10.8
+2026-12-19 22:06:50,152 INFO cart_stall_alert Appliances window 21:58-22:04 cart_adds=250 purchases=68 per100=27.2 normal=21.5 limit=10.8
+2026-12-19 22:06:50,155 INFO cart_stall_alert Fashion window 21:58-22:04 cart_adds=272 purchases=59 per100=21.7 normal=21.5 limit=10.8
+2026-12-19 22:06:50,159 INFO cart_stall_alert Groceries window 21:58-22:04 cart_adds=276 purchases=55 per100=19.9 normal=21.5 limit=10.8
+2026-12-19 22:06:50,163 INFO cart_stall_alert Phones and Accessories window 21:59-22:04 cart_adds=301 purchases=67 per100=22.3 normal=21.5 limit=10.8
+2026-12-19 22:07:50,200 INFO cart_stall_alert Appliances window 21:59-22:05 cart_adds=254 purchases=62 per100=24.4 normal=21.5 limit=10.8
+2026-12-19 22:07:50,203 INFO cart_stall_alert Fashion window 21:59-22:05 cart_adds=274 purchases=59 per100=21.5 normal=21.5 limit=10.8
+2026-12-19 22:07:50,206 INFO cart_stall_alert Groceries window 21:59-22:05 cart_adds=276 purchases=56 per100=20.3 normal=21.5 limit=10.8
+2026-12-19 22:07:50,210 INFO cart_stall_alert Phones and Accessories window 22:00-22:05 cart_adds=289 purchases=71 per100=24.6 normal=21.5 limit=10.8
+2026-12-19 22:08:50,250 INFO cart_stall_alert Appliances window 22:00-22:06 cart_adds=253 purchases=62 per100=24.5 normal=21.5 limit=10.8
+2026-12-19 22:08:50,253 INFO cart_stall_alert Fashion window 22:00-22:06 cart_adds=267 purchases=64 per100=24.0 normal=21.5 limit=10.8
+2026-12-19 22:08:50,257 INFO cart_stall_alert Groceries window 22:00-22:06 cart_adds=277 purchases=56 per100=20.2 normal=21.5 limit=10.8
+2026-12-19 22:08:50,260 INFO cart_stall_alert Phones and Accessories window 22:01-22:06 cart_adds=285 purchases=69 per100=24.2 normal=21.5 limit=10.8
+2026-12-19 22:09:50,308 INFO cart_stall_alert Appliances window 22:00-22:07 cart_adds=284 purchases=69 per100=24.3 normal=21.5 limit=10.8
+2026-12-19 22:09:50,313 INFO cart_stall_alert Fashion window 22:01-22:07 cart_adds=282 purchases=62 per100=22.0 normal=21.5 limit=10.8
+2026-12-19 22:09:50,318 INFO cart_stall_alert Groceries window 22:01-22:07 cart_adds=277 purchases=57 per100=20.6 normal=21.5 limit=10.8
+2026-12-19 22:09:50,323 INFO cart_stall_alert Phones and Accessories window 22:02-22:07 cart_adds=283 purchases=65 per100=23.0 normal=21.5 limit=10.8
+2026-12-19 22:10:50,367 INFO cart_stall_alert Appliances window 22:01-22:08 cart_adds=277 purchases=59 per100=21.3 normal=21.5 limit=10.8
+2026-12-19 22:10:50,378 INFO cart_stall_alert Fashion window 22:02-22:08 cart_adds=285 purchases=61 per100=21.4 normal=21.5 limit=10.8
+2026-12-19 22:10:50,388 INFO cart_stall_alert Groceries window 22:02-22:08 cart_adds=272 purchases=56 per100=20.6 normal=21.5 limit=10.8
+2026-12-19 22:10:50,395 INFO cart_stall_alert Phones and Accessories window 22:03-22:08 cart_adds=278 purchases=62 per100=22.3 normal=21.5 limit=10.8
+2026-12-19 22:11:50,427 INFO cart_stall_alert Appliances window 22:02-22:09 cart_adds=292 purchases=58 per100=19.9 normal=21.5 limit=10.8
+2026-12-19 22:11:50,436 INFO cart_stall_alert Fashion window 22:03-22:09 cart_adds=276 purchases=66 per100=23.9 normal=21.5 limit=10.8
+2026-12-19 22:11:50,444 INFO cart_stall_alert Groceries window 22:03-22:09 cart_adds=274 purchases=52 per100=19.0 normal=21.5 limit=10.8
+2026-12-19 22:11:50,451 INFO cart_stall_alert Phones and Accessories window 22:04-22:09 cart_adds=274 purchases=63 per100=23.0 normal=21.5 limit=10.8
+2026-12-19 22:12:50,465 INFO cart_stall_alert Appliances window 22:04-22:10 cart_adds=268 purchases=50 per100=18.7 normal=21.5 limit=10.8
+2026-12-19 22:12:50,469 INFO cart_stall_alert Fashion window 22:04-22:10 cart_adds=272 purchases=60 per100=22.1 normal=21.5 limit=10.8
+2026-12-19 22:12:50,473 INFO cart_stall_alert Groceries window 22:04-22:10 cart_adds=271 purchases=52 per100=19.2 normal=21.5 limit=10.8
+2026-12-19 22:12:50,476 INFO cart_stall_alert Phones and Accessories window 22:05-22:10 cart_adds=292 purchases=62 per100=21.2 normal=23.7 limit=11.8
+2026-12-19 22:13:50,473 INFO cart_stall_alert Appliances window 22:05-22:11 cart_adds=267 purchases=52 per100=19.5 normal=21.5 limit=10.8
+2026-12-19 22:13:50,478 INFO cart_stall_alert Fashion window 22:05-22:11 cart_adds=273 purchases=66 per100=24.2 normal=21.5 limit=10.8
+2026-12-19 22:13:50,482 INFO cart_stall_alert Groceries window 22:05-22:11 cart_adds=281 purchases=57 per100=20.3 normal=21.5 limit=10.8
+2026-12-19 22:13:50,486 INFO cart_stall_alert Phones and Accessories window 22:06-22:11 cart_adds=307 purchases=66 per100=21.5 normal=23.3 limit=11.7
+2026-12-19 22:14:50,521 INFO cart_stall_alert Appliances window 22:07-22:12 cart_adds=251 purchases=48 per100=19.1 normal=21.5 limit=10.8
+2026-12-19 22:14:50,524 INFO cart_stall_alert Fashion window 22:06-22:12 cart_adds=267 purchases=63 per100=23.6 normal=21.5 limit=10.8
+2026-12-19 22:14:50,528 INFO cart_stall_alert Groceries window 22:06-22:12 cart_adds=292 purchases=56 per100=19.2 normal=21.5 limit=10.8
+2026-12-19 22:14:50,531 INFO cart_stall_alert Phones and Accessories window 22:07-22:12 cart_adds=299 purchases=67 per100=22.4 normal=23.4 limit=11.7
+2026-12-19 22:15:50,575 INFO cart_stall_alert Appliances window 22:08-22:13 cart_adds=255 purchases=58 per100=22.7 normal=24.6 limit=12.3
+2026-12-19 22:15:50,579 INFO cart_stall_alert Fashion window 22:07-22:13 cart_adds=253 purchases=62 per100=24.5 normal=21.5 limit=10.8
+2026-12-19 22:15:50,584 INFO cart_stall_alert Groceries window 22:07-22:13 cart_adds=287 purchases=60 per100=20.9 normal=21.5 limit=10.8
+2026-12-19 22:15:50,588 INFO cart_stall_alert Phones and Accessories window 22:09-22:13 cart_adds=250 purchases=52 per100=20.8 normal=22.8 limit=11.4
+2026-12-19 22:16:50,572 INFO cart_stall_alert Appliances window 22:08-22:14 cart_adds=303 purchases=66 per100=21.8 normal=24.8 limit=12.4
+2026-12-19 22:16:50,577 INFO cart_stall_alert Fashion window 22:08-22:14 cart_adds=253 purchases=60 per100=23.7 normal=21.1 limit=10.6
+2026-12-19 22:16:50,583 INFO cart_stall_alert Groceries window 22:08-22:14 cart_adds=284 purchases=58 per100=20.4 normal=19.6 limit=9.8
+2026-12-19 22:16:50,588 INFO cart_stall_alert Phones and Accessories window 22:09-22:14 cart_adds=303 purchases=63 per100=20.8 normal=22.8 limit=11.4
+2026-12-19 22:17:50,637 INFO cart_stall_alert Appliances window 22:09-22:15 cart_adds=292 purchases=62 per100=21.2 normal=24.5 limit=12.2
+2026-12-19 22:17:50,644 INFO cart_stall_alert Fashion window 22:09-22:15 cart_adds=258 purchases=55 per100=21.3 normal=21.9 limit=10.9
+2026-12-19 22:17:50,650 INFO cart_stall_alert Groceries window 22:09-22:15 cart_adds=281 purchases=58 per100=20.6 normal=19.8 limit=9.9
+2026-12-19 22:17:50,655 INFO cart_stall_alert Phones and Accessories window 22:10-22:15 cart_adds=302 purchases=62 per100=20.5 normal=22.8 limit=11.4
+2026-12-19 22:18:50,675 INFO cart_stall_alert Appliances window 22:10-22:16 cart_adds=284 purchases=58 per100=20.4 normal=23.8 limit=11.9
+2026-12-19 22:18:50,680 INFO cart_stall_alert Fashion window 22:10-22:16 cart_adds=257 purchases=59 per100=23.0 normal=21.4 limit=10.7
+2026-12-19 22:18:50,686 INFO cart_stall_alert Groceries window 22:10-22:16 cart_adds=282 purchases=54 per100=19.1 normal=19.7 limit=9.8
+2026-12-19 22:18:50,690 INFO cart_stall_alert Phones and Accessories window 22:11-22:16 cart_adds=295 purchases=57 per100=19.3 normal=22.8 limit=11.4

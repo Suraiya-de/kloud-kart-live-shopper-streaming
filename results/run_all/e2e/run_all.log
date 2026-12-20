@@ -1,7 +1,7 @@
-2026-12-17T12:35:33Z containers up
-2026-12-17T12:35:45Z start job and alerts
-2026-12-17T12:36:12Z feed 20 min
-2026-12-17T12:56:25Z drained (resumed by hand after the run_all shell was stopped for host memory at ~12:51; job, alerts and generator kept running)
-2026-12-17T12:56:35Z re-upload half of the feed
-2026-12-17T12:58:05Z re-upload changed nothing: 30987|871|a4917736336db90cebe309d95b7c52fd
-2026-12-17T12:58:43Z done; job and alerts stopped after collecting logs
+2026-12-19T21:56:01Z containers up
+2026-12-19T21:56:20Z start job and alerts
+2026-12-19T21:56:49Z feed 20 min
+2026-12-19T22:16:58Z re-upload half of the feed
+2026-12-19T22:18:29Z re-upload changed nothing: 30869|870|91c72cdda0602b975b3f4ff2d7b9b4f2
+2026-12-19T22:18:29Z latency
+2026-12-19T22:18:30Z done; job and alerts keep running (.\kk.ps1 stop, alert-stop, cart-alert-stop)

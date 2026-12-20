@@ -2,7 +2,7 @@
 
 * Status: accepted
 * Date: 2026-12-17
-* Related: ADR-001 (one transaction per batch), ADR-003 (late data), data_findings.md F-01, F-02, `results/proof/`
+* Related: ADR-001 (one transaction per batch), ADR-003 (late data), data_findings.md F-01, F-02, `results/run_all/e2e/`
 
 ## Context
 
@@ -11,9 +11,9 @@ Copies of the same event reach us four ways, all measured:
 | How | Measured | Where |
 |---|---|---|
 | Whole files re-sent under new names (last month's outage, `--replay`) | baseline: one re-upload of 30 files added 2,260 repeat rows | `results/baseline/naive_counts.txt`, `results/diagnosis/profile_baseline_folder.json` |
-| The same row twice inside one file | 227 rows in a 20-minute feed | `results/diagnosis/profile_normal.json` (`repeat_rows`) |
+| The same row twice inside one file | 227 rows in a 20-minute feed | `results/diagnosis/profile_e2e_run.json` (`repeat_rows`) |
 | An old event id re-sent with *different* content | 100 rows in the same 20 minutes | same file |
-| Spark re-running a batch after a crash (at-least-once `foreachBatch`) | rehearsed: batch 55 redone after a kill | `results/drill1_rehearsal/timeline.txt` |
+| Spark re-running a batch after a crash (at-least-once `foreachBatch`) | rehearsed: batch 33 redone after a kill | `results/drill1_rehearsal/timeline.txt` |
 
 Nana wants a plain yes or no, with a reason, for raw events **and** for the
 scoreboard's counts.

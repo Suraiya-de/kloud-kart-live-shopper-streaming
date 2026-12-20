@@ -1,0 +1,12 @@
+﻿2026-12-20 10:48:19,515 INFO freshness_alert checking /opt/kloudkart/landing/drill1 every 10 s; limit 30 s; mail to data-oncall@kloudkart.example via mailpit:1025
+2026-12-20 10:49:09,567 INFO freshness_alert check worst_s=4.8 waiting=1 feed_silent_s=2.9
+2026-12-20 10:50:09,634 INFO freshness_alert check worst_s=4.4 waiting=1 feed_silent_s=2.8
+2026-12-20 10:51:09,668 INFO freshness_alert check worst_s=5.2 waiting=1 feed_silent_s=2.6
+2026-12-20 10:51:49,704 WARNING alert.freshness FIRE value=42.6 15 file(s) waiting, oldest events_000057_20261220T105107.csv (42.6 s); worst committed since last check 0.0 s; last commit 2026-12-20 10:51:05.242836+00:00
+2026-12-20 10:52:09,715 INFO freshness_alert check worst_s=62.6 waiting=21 feed_silent_s=2.5
+2026-12-20 10:53:09,768 INFO freshness_alert check worst_s=5.3 waiting=1 feed_silent_s=2.4
+2026-12-20 10:53:49,789 WARNING alert.freshness CLEAR value=5.0 2 file(s) waiting, oldest events_000110_20261220T105346.csv (3.3 s); worst committed since last check 5.0 s; last commit 2026-12-20 10:53:45.415361+00:00
+2026-12-20 10:54:09,802 INFO freshness_alert check worst_s=4.9 waiting=1 feed_silent_s=2.3
+2026-12-20 10:55:09,844 INFO freshness_alert check worst_s=4.7 waiting=1 feed_silent_s=2.2
+2026-12-20 10:56:09,912 INFO freshness_alert check worst_s=4.5 waiting=1 feed_silent_s=2.1
+2026-12-20 10:57:09,962 INFO freshness_alert check worst_s=0.0 waiting=0 feed_silent_s=50.1

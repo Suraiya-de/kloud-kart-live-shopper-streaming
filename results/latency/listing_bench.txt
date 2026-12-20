@@ -1,10 +1,19 @@
-path=/opt/kloudkart/landing
-  files=   500 list+stat median_ms=   646.9
-  files=  2000 list+stat median_ms=  2194.9
-  files=  8000 list+stat median_ms= 11410.1
-  files= 28800 list+stat median_ms= 35084.8
+captured_utc: 2026-12-20T11:06:51Z
+# Windows bind mount (a Windows folder shared into a container)
+path=/bind
+  files=   500 list+stat median_ms=   316.9
+  files=  2000 list+stat median_ms=  1238.8
+  files=  8000 list+stat median_ms=  4946.8
+  files= 28800 list+stat median_ms= 21963.5
+# Docker volume (the landing volume the job uses now)
+path=/vol
+  files=   500 list+stat median_ms=     1.4
+  files=  2000 list+stat median_ms=     6.7
+  files=  8000 list+stat median_ms=    22.9
+  files= 28800 list+stat median_ms=    75.0
+# Container file system
 path=/tmp
-  files=   500 list+stat median_ms=     2.2
-  files=  2000 list+stat median_ms=     7.0
-  files=  8000 list+stat median_ms=    28.3
-  files= 28800 list+stat median_ms=   147.2
+  files=   500 list+stat median_ms=     1.4
+  files=  2000 list+stat median_ms=     6.1
+  files=  8000 list+stat median_ms=    26.7
+  files= 28800 list+stat median_ms=    89.3

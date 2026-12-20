@@ -1,2 +1,2 @@
-2026-12-17T10:16:44.063Z [Kloud Kart live] RESOLVED freshness after 3.5 min
-2026-12-17T10:13:13.975Z [Kloud Kart live] FIRING freshness: Live shopper numbers are 47 s behind the feed (limit 30 s).
+﻿2026-12-20T10:51:49.7010000Z [Kloud Kart live] FIRING freshness: Live shopper numbers are 43 s behind the feed (limit 30 s).
+2026-12-20T10:53:49.7860000Z [Kloud Kart live] RESOLVED freshness after 2.0 min
