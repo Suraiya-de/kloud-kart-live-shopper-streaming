@@ -6,19 +6,20 @@ PostgreSQL, and does that stay within 30 seconds?
 **Short answer.** Yes, in normal running: on the full 20-minute rebuild every
 file was queryable within 14.4 seconds (median 2.8 s; within 6.6 s once the
 job had warmed up; 7.9 s at worst in a repeat run), and at every load step up
-to 2,000 events per second, about 75 times today's feed. It does
-not hold in three situations, each covered below: while the job is down (by
-design, and the freshness alert fires), in the first minute after a cold start
-at higher rates, and above about 2,000 events per second.
+to 3,000 events per second for Spark (8,000 for the simpler loader), about 116 times
+(309 times) today's feed of 25.9 events per second. It does not hold in three
+situations, each covered below: while the job is down (by design, and the
+freshness alert fires), in the first minute after a restart at high rates (close
+to the limit at 3,000/s), and above about 3,000 events per second for Spark.
 
 ## Machine every number here was measured on
 
 | | |
 |---|---|
 | Host | Intel Core i7-10510U, 4 cores / 8 threads, 31.8 GB RAM, Windows 11 |
-| Docker | 29.9.2 for sections 1 and 1b (29.7.2 for the load test in section 2), WSL2 VM with 8 vCPU and 15.5 GiB |
+| Docker | 29.9.2 for every section, WSL2 VM with 8 vCPU and 15.5 GiB |
 | Spark container (job, poll loader, alert checkers) | **2 CPUs, 4 GiB** (`SPARK_CPUS=2`, `SPARK_MEM_LIMIT=4g`, driver 2 GiB), Spark 4.1.3 `local[2]`, Python 3.10.12 |
-| PostgreSQL container | PostgreSQL 16.15 for sections 1 and 1b (16.16 for the load test in section 2), no CPU or memory limit (shares the VM) |
+| PostgreSQL container | PostgreSQL 16.15 for every section, no CPU or memory limit (shares the VM) |
 | Generator | its own short-lived container (`.\kk.ps1 feed`), so it never takes CPU from the job |
 
 Source: `results/env/hardware.txt`.
@@ -125,44 +126,51 @@ figures after the first minute (5.5-6.6 s) as the steady state.
 
 ## 2. Load test: the same job at rising rates (Docker volumes)
 
+Run on 20 December 2026, 17:41-19:00 UTC, on the machine above (Docker 29.9.2,
+PostgreSQL 16.15; the container limits are in `results/env/hardware.txt`).
 Each step: 3 minutes of feed at the rate asked for, then up to 5 minutes to
-drain. "After warm-up" leaves out files landing in the first 60 s.
+drain. "Files" and the latency columns leave out files landing in the first 60 s
+("after warm-up"). The ladder stops at the first step where 30 s is not held.
 Raw: `results/loadtest/steps.jsonl`, per-file `*.files.csv`, CPU and memory
-samples `*.stats`, job log `*.loader.log`.
+samples `*.stats`, job log `*.loader.log`, console `ladder.log`.
 
 ### Spark job
 
-| Step | Asked (events/s) | Achieved | Files | p50 | p95 | max | 30 s held | Spark container CPU mean / max | Memory max |
+| Step | Asked (events/s) | Achieved | Files | p50 | p95 | max | 30 s held | Container CPU mean / max | Memory max |
 |---|---|---|---|---|---|---|---|---|---|
-| normal feed | (as generated) | 25.6 | 40 | 3.83 s | 5.72 s | 6.25 s | yes | 64 % / 218 % | 1,289 MiB |
-| flash sale | (as generated) | 62.6 | 40 | 3.65 s | 5.46 s | 6.12 s | yes | 54 % / 207 % | 1,368 MiB |
-| r100 | 100 | 100 | 155 | 3.71 s | 6.23 s | 7.01 s | yes | 84 % / 220 % | 1,293 MiB |
-| r250 | 250 | 250 | 370 | 3.24 s | 5.47 s | 6.16 s | yes | 72 % / 238 % | 1,430 MiB |
-| r500 | 500 | 500 | 746 | 3.93 s | 6.49 s | 7.48 s | yes | 86 % / 205 % | 1,268 MiB |
-| r1000 | 1,000 | 1,000 | 1,477 | 4.88 s | 7.21 s | 8.26 s | yes | 112 % / 207 % | 1,337 MiB |
-| r2000 | 2,000 | 2,000 | 2,963 | 7.24 s | 14.20 s | 18.26 s | yes | 145 % / 209 % | 1,733 MiB |
-| r3000 | 3,000 | 3,000 | 4,444 | 54.06 s | 66.61 s | 70.49 s | **no** | 155 % / 220 % | 1,645 MiB |
-| r4000 | 4,000 | 4,000 | 5,923 | 89.70 s | 124.02 s | 130.10 s | **no** | 148 % / 208 % | 2,089 MiB |
+| normal feed | (as generated) | 25.9 | 40 | 3.11 s | 5.19 s | 5.43 s | yes | 48.7 % / 197.22 % | 1,104 MiB |
+| flash sale | (as generated) | 63.3 | 40 | 3.02 s | 5.15 s | 5.31 s | yes | 29.5 % / 191.11 % | 1,190 MiB |
+| r100 | 100 | 100 | 155 | 2.85 s | 5.05 s | 5.33 s | yes | 39.1 % / 196.11 % | 1,320 MiB |
+| r250 | 250 | 250 | 370 | 3.07 s | 5.33 s | 6.45 s | yes | 59.5 % / 208.03 % | 1,355 MiB |
+| r500 | 500 | 500 | 746 | 3.17 s | 5.38 s | 6.01 s | yes | 69.6 % / 187.13 % | 1,340 MiB |
+| r1000 | 1,000 | 1,000 | 1,477 | 3.80 s | 6.04 s | 6.67 s | yes | 100.2 % / 202.04 % | 1,323 MiB |
+| r2000 | 2,000 | 2,000 | 2,963 | 4.91 s | 7.21 s | 8.55 s | yes | 135.7 % / 200.61 % | 1,443 MiB |
+| r3000 | 3,000 | 3,000 | 4,443 | 6.70 s | 14.22 s | 19.21 s | yes | 135.1 % / 208.27 % | 1,675 MiB |
+| r4000 | 4,000 | 4,000 | 5,923 | 68.94 s | 94.54 s | 99.30 s | **no** | 152.2 % / 206.47 % | 1,745 MiB |
 
 CPU is a percentage of one core; the container's quota is 200 %.
 
-**Where it breaks: between 2,000 and 3,000 events per second.** Every step
-drained eventually (nothing was lost), but from 3,000/s the backlog grew
-faster than the job could clear it. Why, from the job's own batch log
-(`results/loadtest/spark_batch_breakdown.txt`, warm-up batches left out):
+**Where it breaks: between 3,000 and 4,000 events per second.** It held 30 s
+through 3,000/s (worst file 19.2 s) and failed at 4,000/s (worst file 99.3 s,
+median 68.9 s). Every step drained eventually (nothing was lost), but at
+4,000/s the backlog grew faster than the job could clear it. Why, from the job's
+own batch log (`results/loadtest/spark_batch_breakdown.txt`, made by
+`python loadtest/batch_breakdown.py`, batches in the first minute left out):
 
 | Step | Files per batch | Rows per batch | Time between commits | Spark read + parse | PostgreSQL write | Rest of the cycle |
 |---|---|---|---|---|---|---|
-| normal | 2 | 128 | 4.8 s | 0.33 s | 0.08 s | 4.4 s (mostly waiting for the next 5 s trigger) |
-| r1000 | 65 | 5,229 | 4.8 s | 0.79 s | 0.47 s | 3.5 s (mostly waiting) |
-| r2000 | 173 | 14,047 | 5.8 s | 1.76 s | 1.00 s | 3.1 s |
-| r3000 | 408 | 33,023 | 13.2 s | 4.50 s | 2.26 s | 6.5 s |
-| r4000 | 442 | 35,791 | 14.2 s | 4.17 s | 3.06 s | 7.0 s |
+| normal | 2 | 131 | 5.0 s | 0.09 s | 0.03 s | 4.9 s |
+| r1000 | 60 | 4,952 | 5.0 s | 0.37 s | 0.24 s | 4.4 s |
+| r2000 | 121 | 9,891 | 4.9 s | 0.64 s | 0.55 s | 3.7 s |
+| r3000 | 182 | 14,941 | 5.5 s | 1.18 s | 1.15 s | 3.2 s |
+| r4000 | 468 | 38,387 | 12.9 s | 3.75 s | 3.11 s | 6.0 s |
 
-At 3,000/s files arrive at about 37 per second (about 81 rows each), so a
-13-second cycle has to take about 480 files to keep up; it took 408 on
-average, and each larger batch takes longer still, so the queue grows. The database write is the smallest part;
-most of the cycle is Spark's own work on 2 CPUs.
+"Rest of the cycle" is the time between commits minus the time inside the batch:
+waiting for the next 5 s trigger, listing the folder, planning and writing
+checkpoint files. Up to 3,000/s a cycle fits inside the 5 s trigger (4.9-5.5 s).
+At 4,000/s a batch carries about 468 files and 38,000 rows, the cycle stretches
+to 12.9 s, and the queue grows. The database write is the smaller part; most of
+the cycle is Spark's own work on 2 CPUs.
 
 ### The simpler design: a plain Python loader, same database logic
 
@@ -171,33 +179,43 @@ same rules (`jobs/kk_rules.py`, the independent implementation reconcile uses)
 and writes through the same transaction (`jobs/kk_sink.py`). Same container,
 same 2-CPU limit.
 
-| Step | Asked | Achieved | Files | p50 | p95 | max | 30 s held | Container CPU mean / max | Memory max |
+| Step | Asked (events/s) | Achieved | Files | p50 | p95 | max | 30 s held | Container CPU mean / max | Memory max |
 |---|---|---|---|---|---|---|---|---|---|
-| normal feed | | 25.8 | 40 | 2.17 s | 4.21 s | 4.23 s | yes | 0.5 % / 4 % | 22 MiB |
-| flash sale | | 63.0 | 40 | 2.83 s | 4.90 s | 5.02 s | yes | 0.7 % / 5 % | 22 MiB |
-| r100 | 100 | 100 | 155 | 2.60 s | 4.86 s | 5.28 s | yes | 1.3 % / 9 % | 23 MiB |
-| r250 | 250 | 250 | 370 | 2.62 s | 4.87 s | 5.16 s | yes | 2.0 % / 14 % | 24 MiB |
-| r500 | 500 | 500 | 747 | 2.77 s | 5.02 s | 6.07 s | yes | 3.2 % / 15 % | 26 MiB |
-| r1000 | 1,000 | 1,000 | 1,477 | 3.16 s | 5.41 s | 7.20 s | yes | 9.3 % / 114 % | 30 MiB |
-| r2000 | 2,000 | 2,000 | 2,963 | 3.72 s | 6.06 s | 7.90 s | yes | 13.9 % / 67 % | 37 MiB |
-| r3000 | 3,000 | 3,000 | 4,444 | 5.22 s | 8.62 s | 10.77 s | yes | 36.2 % / 109 % | 47 MiB |
-| r4000 | 4,000 | 4,000 | 5,923 | 5.67 s | 10.61 s | 14.95 s | yes | 35.0 % / 102 % | 78 MiB |
-| r8000 | 8,000 | 8,000 | 11,878 | 32.71 s | 37.74 s | 41.62 s | **no** | 62.5 % / 114 % | 84 MiB |
+| normal feed |  | 25.9 | 40 | 2.82 s | 4.90 s | 4.93 s | yes | 0.9 % / 3.7 % | 161 MiB |
+| flash sale |  | 63.3 | 40 | 2.85 s | 4.97 s | 5.09 s | yes | 1.7 % / 6.2 % | 160 MiB |
+| r100 | 100 | 100 | 155 | 2.65 s | 4.85 s | 5.09 s | yes | 2.2 % / 6.54 % | 161 MiB |
+| r250 | 250 | 250 | 370 | 2.65 s | 4.91 s | 5.16 s | yes | 0.6 % / 11.52 % | 162 MiB |
+| r500 | 500 | 500 | 747 | 2.73 s | 5.02 s | 5.29 s | yes | 5.2 % / 17.53 % | 164 MiB |
+| r1000 | 1,000 | 1,000 | 1,477 | 3.01 s | 5.24 s | 5.74 s | yes | 1.5 % / 27.73 % | 168 MiB |
+| r2000 | 2,000 | 2,000 | 2,963 | 3.56 s | 5.82 s | 6.37 s | yes | 22.5 % / 81.04 % | 176 MiB |
+| r3000 | 3,000 | 3,000 | 4,444 | 3.85 s | 6.10 s | 6.80 s | yes | 16.9 % / 64.6 % | 183 MiB |
+| r4000 | 4,000 | 4,000 | 5,923 | 4.35 s | 6.68 s | 8.69 s | yes | 7.9 % / 75.68 % | 190 MiB |
+| r8000 | 8,000 | 8,000 | 11,878 | 9.91 s | 14.72 s | 17.53 s | yes | 18.6 % / 111.48 % | 228 MiB |
+| r16000 | 16,000 | 16,000 | 23,809 | 134.76 s | 193.93 s | 200.00 s | **no** | 50.1 % / 140.7 % | 240 MiB |
 
-**Where it breaks: between 4,000 and 8,000 events per second.** It has no
-start-up cost, so its first minute is as fast as the rest.
+**Where it breaks: between 8,000 and 16,000 events per second.** It held 30 s
+through 8,000/s (worst file 17.5 s) and failed at 16,000/s (worst file 200 s).
+It has no start-up cost, so its first minute is as fast as the rest.
 
-The generator reached every rate asked for, up to 8,000/s, so in both
-ladders the pipeline broke first, not the generator.
+The generator reached every rate asked for, up to 16,000/s, so in both ladders
+the pipeline broke first, not the generator.
+
+**Memory.** The poll loader's container peaked at 161 MiB at the normal feed
+and 240 MiB at 16,000/s; Spark's at 1,104 MiB and up to 1,745 MiB. Both were
+read the same way (`docker stats` on the whole container, sampled every 4 s).
+The earlier author's run reported 22 MiB for the loader; this run measured 160
+MiB or more at every step, and I did not isolate the difference.
 
 ## 3. The first minute after a start
 
-Including the first 60 s, Spark's worst file in a step was 25.0 s (normal),
-32.1 s (r100), 28.6 s (r250), 23.6 s (r500), 30.8 s (r1000) and 38.7 s
-(r2000) (`latency_s_all` in `steps.jsonl`). The JVM takes 20-30 s to start,
-plan the query and run its first batch; files that land meanwhile wait.
-So **a restart of the Spark job can briefly exceed 30 s**, even at normal
-volume when a backlog has built up. The freshness alert needs two checks over
+Including the first 60 s, Spark's worst file in a step was 11.3 s (normal),
+9.1 s (flash), 9.3 s (r100), 7.1 s (r250), 10.8 s (r500), 12.3 s (r1000),
+20.3 s (r2000) and 28.7 s (r3000) (`latency_s_all` in `steps.jsonl`). From the
+engine starting to the first batch being saved took 20-28 s in the steps checked
+(normal 25 s, r1000 20 s, r3000 28 s, from the job logs); files that land
+meanwhile wait.
+So **a restart of the Spark job can briefly exceed 30 s** when a backlog has
+built up or the rate is high (28.7 s at 3,000/s is already close). The freshness alert needs two checks over
 30 s ten seconds apart before it mails. In the Drill 1 rehearsal (section 1) the
 files that landed during the outage and restart were up to 81.9 s late; the alert
 mailed 28 s after the kill and cleared 2.0 minutes after the restart
@@ -205,7 +223,7 @@ mailed 28 s after the kill and cleared 2.0 minutes after the restart
 after the first minute was 6.6 s and 5.5 s, and in the two cart-stall runs the
 freshness alert did not fire. Expect one short
 page per cold start with files waiting; runbook section 2 says to warn the channel first. The poll loader's worst first-minute file
-was 4.3 s at the normal feed.
+was 5.0 s at the normal feed, and no worse than its steady state at any step.
 
 ## Did 30 seconds hold?
 
@@ -213,15 +231,16 @@ was 4.3 s at the normal feed.
 |---|---|---|
 | Normal running, real 20-minute feed | **Yes**: max 14.4 s, 6.6 s after the first minute (p50 2.8 s) | section 1b |
 | Re-upload of half a run at once | **Yes**, max 5.4 s | section 1b |
-| Flash sale (2.4 times the traffic) | **Yes**, max 6.1 s | spark_flash |
-| Tripled volume plus a flash sale on top (26.3 x 3 x 2.4 = about 190 events/s) | **Yes**: the 250/s step held at max 6.2 s | spark_r250 |
+| Flash sale (2.4 times the traffic) | **Yes**, max 5.3 s | spark_flash |
+| Tripled volume plus a flash sale on top (25.9 x 3 x 2.4 = about 190 events/s) | **Yes**: the 250/s step held at max 6.5 s | spark_r250 |
 | Job down or stuck | **No**, by definition; detected 28 s after the kill (43 s behind) by the freshness alert | section 1, ADR-005 |
-| First minute after a cold start | **Not always**: up to 38.7 s at 2,000/s | section 3 |
-| Above about 2,000 events/s (Spark) / 4,000 (poll loader) | **No** | section 2 |
+| First minute after a restart | **Not always**: up to 28.7 s at 3,000/s (under the bar, but only just) | section 3 |
+| Above about 3,000 events/s (Spark) / 8,000 (poll loader) | **No** | section 2 |
 
 ## What I couldn't verify
 
 * **PostgreSQL's own CPU and memory** were not measured: only the Spark container was sampled. The database does the duplicate check and scoreboard work for both loaders, so it is part of the cost at high rates.
 * **A full day of files** was not run. Listing cost at one day's file count was measured on its own (75 ms on a volume) and archiving keeps the folder small, but latency after 24 hours of continuous running is not measured.
 * **Other hardware.** Every number is from this one laptop. A server with faster disks and more cores will differ, in both directions for Spark (more cores help it; the start-up cost stays).
+* **The load ladder ran once** (one run per rate, one machine); the two 20-minute runs were repeated, the ladder was not. The 4,000/s Spark and 16,000/s loader failures each ended their ladder, so nothing was run above them.
 * **Each step lasted 3 minutes.** Slow drift over hours (memory, checkpoint growth) is not measured beyond the 20-minute full run (section 1b).

@@ -36,11 +36,11 @@ kept in the day's totals, so the morning report stays complete.
 ## Is the system you are paying for the right size? **It is bigger than you need.**
 
 Today the storefront sends about 26 actions a second (2.4 times that during a flash
-sale). We tested to 150 times today's volume. The engine we built on, a large-scale
-processing tool, kept within 30 seconds up to about 75 times today's volume, which covers
+sale). We tested to over 600 times today's volume. The engine we built on, a large-scale
+processing tool, kept within 30 seconds up to about 115 times today's volume, which covers
 your expected tripling plus a flash sale with room to spare. A much simpler loader we also
-built does the same job with the same safeguards. It kept within 30 seconds up to 150 times
-today's volume and needs about a sixtieth of the memory. Both run on ordinary hardware with
+built does the same job with the same safeguards. It kept within 30 seconds up to about 300 times
+today's volume and needs about a seventh of the memory. Both run on ordinary hardware with
 no cloud costs. **Our decision:** keep the larger engine. It meets your target with ample room, and it is
 the one that moves to a message queue later without a rebuild, which is the rework you want
 to avoid. The simpler loader stays tested and ready: if running costs ever matter more than
