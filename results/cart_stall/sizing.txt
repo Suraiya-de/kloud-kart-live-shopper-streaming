@@ -1,31 +1,31 @@
-# measured: proof run 10:08-10:26 UTC, 195.8 cart-adds/min over 4 categories, p = 0.2148
-normal purchases per cart-add p = 0.2148; cart-adds per minute per category = 48.95
+# measured on the first full run (20-minute feed, 19 Dec 2026): 4,005 cart-adds and 870 purchases on the live scoreboard, 200.4 cart-adds/min over 4 categories (50.1 per category), p = 0.2172
+normal purchases per cart-add p = 0.2172; cart-adds per minute per category = 50.1
 min cart-adds window min fire ratio  P(false) per window false fires per day (4 cats)
-          100        2.0        0.5             2.05e-03                        5.793
-          100        2.0        0.4             2.62e-04                        0.738
-          150        3.1        0.5             4.06e-04                        0.763
-          150        3.1        0.4             7.68e-06                        0.014
-          200        4.1        0.5             3.51e-05                        0.049
-          200        4.1        0.4             7.26e-07                        0.001
-          250        5.1        0.5             3.12e-06                        0.004
-          250        5.1        0.4             2.33e-08                        0.000
-          300        6.1        0.5             6.65e-07                        0.001
-          300        6.1        0.4             7.61e-10                        0.000
-          400        8.2        0.5             5.68e-09                        0.000
-          400        8.2        0.4             2.52e-12                        0.000
+          100        2.0        0.5             1.73e-03                        4.991
+          100        2.0        0.4             2.15e-04                        0.619
+          150        3.0        0.5             3.19e-04                        0.613
+          150        3.0        0.4             1.75e-05                        0.034
+          200        4.0        0.5             2.54e-05                        0.037
+          200        4.0        0.4             4.98e-07                        0.001
+          250        5.0        0.5             4.92e-06                        0.006
+          250        5.0        0.4             1.45e-08                        0.000
+          300        6.0        0.5             4.14e-07                        0.000
+          300        6.0        0.4             1.29e-09                        0.000
+          400        8.0        0.5             7.06e-09                        0.000
+          400        8.0        0.4             1.19e-12                        0.000
 
 # same, at Kloud Kart's real order volume (feed / 15.6)
-normal purchases per cart-add p = 0.2148; cart-adds per minute per category = 3.14
+normal purchases per cart-add p = 0.2172; cart-adds per minute per category = 3.21
 min cart-adds window min fire ratio  P(false) per window false fires per day (4 cats)
-          100       31.8        0.5             2.05e-03                        0.372
-          100       31.8        0.4             2.62e-04                        0.047
-          150       47.8        0.5             4.06e-04                        0.049
-          150       47.8        0.4             7.68e-06                        0.001
-          200       63.7        0.5             3.51e-05                        0.003
-          200       63.7        0.4             7.26e-07                        0.000
-          250       79.6        0.5             3.12e-06                        0.000
-          250       79.6        0.4             2.33e-08                        0.000
-          300       95.5        0.5             6.65e-07                        0.000
-          300       95.5        0.4             7.61e-10                        0.000
-          400      127.4        0.5             5.68e-09                        0.000
-          400      127.4        0.4             2.52e-12                        0.000
+          100       31.2        0.5             1.73e-03                        0.320
+          100       31.2        0.4             2.15e-04                        0.040
+          150       46.7        0.5             3.19e-04                        0.039
+          150       46.7        0.4             1.75e-05                        0.002
+          200       62.3        0.5             2.54e-05                        0.002
+          200       62.3        0.4             4.98e-07                        0.000
+          250       77.9        0.5             4.92e-06                        0.000
+          250       77.9        0.4             1.45e-08                        0.000
+          300       93.5        0.5             4.14e-07                        0.000
+          300       93.5        0.4             1.29e-09                        0.000
+          400      124.6        0.5             7.06e-09                        0.000
+          400      124.6        0.4             1.19e-12                        0.000

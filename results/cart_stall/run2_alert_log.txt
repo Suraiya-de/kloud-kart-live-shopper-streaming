@@ -1,5 +1,3 @@
-freshness|fire|2026-12-17 13:31:35.027348+00|41.1||2 file(s) waiting, oldest events_000017_20261217T133131.csv (3.3 s); worst committed since last check 41.1 s; last commit 2026-12-17 13:31:32.096514+00:00
-freshness|clear|2026-12-17 13:32:45.076787+00|4.4||2 file(s) waiting, oldest events_000040_20261217T133240.csv (4.4 s); worst committed since last check 3.8 s; last commit 2026-12-17 13:32:40.308418+00:00
-cart_stall:Phones and Accessories|fire|2026-12-17 13:45:38.816415+00|2.9|2026-12-17 13:38:00+00|window 13:38-13:43 cart_adds=279 purchases=8 per100=2.9 normal=21.5 limit=10.8
-cart_stall:Phones and Accessories|clear|2026-12-17 13:58:39.35966+00|22.6|2026-12-17 13:51:00+00|window 13:51-13:56 cart_adds=283 purchases=64 per100=22.6 normal=21.5 limit=17.2
-feed_silent|fire|2026-12-17 13:58:46.442973+00|122.6||last file landed 122.6 s ago
+cart_stall:Phones and Accessories|fire|2026-12-20 16:54:56.652682+00|4.1|2026-12-20 16:47:00+00|window 16:47-16:52 cart_adds=269 purchases=11 per100=4.1 normal=21.5 limit=10.8
+feed_silent|fire|2026-12-20 17:08:04.69855+00|127.1||last file landed 127.1 s ago
+cart_stall:Phones and Accessories|clear|2026-12-20 17:08:57.181538+00|22.5|2026-12-20 17:01:00+00|window 17:01-17:06 cart_adds=284 purchases=64 per100=22.5 normal=21.5 limit=17.2

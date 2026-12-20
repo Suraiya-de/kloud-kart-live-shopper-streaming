@@ -1,9 +1,0 @@
-Date: 2026-12-17T13:27:20.196Z
-To: sales-ops@kloudkart.example
-Subject: [Kloud Kart live] RESOLVED Phones and Accessories: shoppers are buying again
-
-Phones and Accessories: 67 purchases per 296 cart-adds (22.6 per 100) in 13:20-13:25 UTC (Accra time); normal is 12.2 per 100.
-The stall lasted about 13 min.
-
-Detail: window 13:20-13:25 cart_adds=296 purchases=67 per100=22.6 normal=12.2 limit=9.8
-
